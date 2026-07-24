@@ -1,0 +1,8 @@
+{
+  "id": "north-central-demo-graph-v1",
+  "input_path": "data/demo/north-central-demo.v1.json",
+  "expected_input_checksum": "9edca044173e1ce160cc4e85ac5f7d44b8b08da3114559f245d2c5f5aa46b14c",
+  "output_path": "data/builds/north-central-demo.graph.v1.json",
+  "coverage_label": "bounded demo corridor",
+  "coverage_note": "This ODbL-derived fixture covers only the New Delhi demo corridor. It is not a national network extract or an authoritative station master."
+}

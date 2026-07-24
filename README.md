@@ -27,6 +27,12 @@ Read [implementation plan](docs/IMPLEMENTATION_PLAN.md),
 [data policy](data/POLICY.md), [demo-data boundary](data/README.md), and
 [contributing guide](CONTRIBUTING.md).
 
+Build the checksum-pinned demo graph with:
+
+```powershell
+uv run python scripts/build_graph_snapshot.py
+```
+
 ## Verification
 
 ```powershell

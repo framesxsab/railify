@@ -6,11 +6,19 @@ connecting section is a Railify-derived straight-line test link, not track
 geometry or route distance. It must not be used for railway operations,
 traveller advice, or national coverage claims.
 
+Its committed build declaration pins a canonical input checksum and writes an
+ignored, reproducible graph artifact.
+
 Validate it from repository root:
 
 ```powershell
 uv run python scripts/validate_demo_data.py
+uv run python scripts/build_graph_snapshot.py
 ```
+
+The graph build writes `data/builds/north-central-demo.graph.v1.json` and
+prints its input and artifact checksums. See [build declarations](MANIFESTS.md)
+for the containment and coverage rules.
 
 The next data milestone replaces this bounded source-derived fixture with a
 reproducibly downloaded, licence-reviewed OSM/Geofabrik extract. Only then may
