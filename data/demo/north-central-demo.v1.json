@@ -1,0 +1,48 @@
+{
+  "dataset": {
+    "dataset": {"id": "railify-new-delhi-demo", "name": "New Delhi OSM demo corridor"},
+    "version": "1.0.0",
+    "classification": "open",
+    "provenance": {
+      "source_name": "OpenStreetMap via Overpass API",
+      "source_url": "https://www.openstreetmap.org/copyright",
+      "license": "ODbL-1.0",
+      "retrieved_at": "2026-07-24T16:31:36Z",
+      "confidence": "OSM station nodes; derived demo link is non-operational"
+    }
+  },
+  "stations": [
+    {
+      "id": "station:NDLS",
+      "code": "NDLS",
+      "name": "New Delhi",
+      "state": {"code": "DL", "name": "Delhi"},
+      "zone": {"code": "NR", "name": "Northern"},
+      "latitude": 28.6419258,
+      "longitude": 77.2217499,
+      "provenance": {"source_name": "OpenStreetMap node 6131069513", "source_url": "https://www.openstreetmap.org/node/6131069513", "license": "ODbL-1.0", "retrieved_at": "2026-07-24T16:31:36Z", "confidence": "railway=station; ref=NDLS; train=yes"}
+    },
+    {
+      "id": "station:CSB",
+      "code": "CSB",
+      "name": "Shivaji Bridge",
+      "state": {"code": "DL", "name": "Delhi"},
+      "zone": {"code": "NR", "name": "Northern"},
+      "latitude": 28.6334521,
+      "longitude": 77.2266682,
+      "provenance": {"source_name": "OpenStreetMap node 1988513598", "source_url": "https://www.openstreetmap.org/node/1988513598", "license": "ODbL-1.0", "retrieved_at": "2026-07-24T16:31:36Z", "confidence": "railway=station; ref=CSB; train=yes"}
+    }
+  ],
+  "sections": [
+    {
+      "id": "section:NDLS-CSB",
+      "from_code": "NDLS",
+      "to_code": "CSB",
+      "gauge": "broad",
+      "direction": "bidirectional",
+      "distance_km": 1.1,
+      "geometry": {"coordinates": [[77.2217499, 28.6419258], [77.2266682, 28.6334521]]},
+      "provenance": {"source_name": "Railify derived demo connection from OSM station nodes", "source_url": "https://www.openstreetmap.org/copyright", "license": "ODbL-1.0", "retrieved_at": "2026-07-24T16:31:36Z", "confidence": "straight-line visual/testing link; not validated track geometry or route distance"}
+    }
+  ]
+}

@@ -1,0 +1,14 @@
+# Graphify artifacts are local navigation aids, not product source.
+graphify-out/
+
+# Runtime and local secrets
+.env
+.venv/
+node_modules/
+dist/
+coverage/
+__pycache__/
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+.coverage
