@@ -3,9 +3,9 @@
 Open-source graph intelligence for Indian Railways: reproducible station and
 section graphs, explainable routing, and provenance-aware analytics.
 
-> Status: Phase 1 data-contract foundation. No source-derived national network,
-> live operational data, delay forecasts, or planning recommendations are
-> shipped yet.
+> Status: Phase 2 static graph pipeline with a bounded demo corridor. No
+> source-derived national network, live operational data, delay forecasts, or
+> planning recommendations are shipped yet.
 
 ## Run locally
 
