@@ -25,7 +25,9 @@ a disabled controlled-data connector are not live operational coverage.
 - Local verification passed: frontend lint/build, Python Ruff/mypy, deterministic graph build, Compose configuration, and pytest (34 passed).
 - A locked multi-stage Docker image builds successfully, runs as non-root, reports healthy, serves `/`, `/api/health`, and `/api/ready`, and packages the frontend from `frontend/dist` rather than source-tree generated assets.
 - The local route benchmark on Windows 11 / Python 3.14.3 measured 100 bounded requests at p50 1.409 ms and p95 2.629 ms. This is fixture-only evidence, not a national or production latency claim.
-- A real-browser snapshot on the final source-build layout showed the rendered explorer, interactive map controls, bounded-coverage notice, station profile, and station provenance. The browser runner was unable to complete a later post-search snapshot because the environment exhausted external tool usage, not because of an application error.
+- Current Playwright CLI smoke passed the rendered explorer, interactive map,
+  route evidence (NDLS to CSB, 1.1 km), station provenance, analytics, and
+  scenario estimate (75% to 80%) with its safety limitation.
 - Phase 5 provides versioned GTFS-like `RouteVariant`, `Trip`, `ServiceDay`, and
   `StopTime` contracts alongside versioned historical event and capacity snapshots.
   The reproducible synthetic fixture drives section utilisation, station density,
@@ -53,7 +55,7 @@ a disabled controlled-data connector are not live operational coverage.
 - Phase 9 adds operations/release, backup/restore, rollback, and SBOM-generation
   documentation tied to the locked manifests and bounded default deployment.
 - Phase 9 local verification passed: `pip-audit` reported no known
-  vulnerabilities after upgrading locked pytest to 9.1.1; pytest (65 passed),
+  vulnerabilities after upgrading locked pytest to 9.1.1; pytest (67 passed),
   Ruff, mypy, frontend lint/build, and Compose configuration also passed.
 - Frontend `npm audit` reported no vulnerabilities after upgrading the ESLint
   chain; the upgraded rules exposed and fixed a render-time MapLibre callback-ref
@@ -85,6 +87,10 @@ a disabled controlled-data connector are not live operational coverage.
   proves health, readiness, homepage, graph metadata, deployed mode,
   non-synthetic state, dataset identity, graph checksum, and security headers.
   Local proof passed all four endpoints against the built source service.
+- Process-local rate-limit state is LRU-bounded to prevent rotating-client
+  memory growth. `/api/metrics` provides low-cardinality Prometheus uptime,
+  response-status, duration, and rate-limit evidence; pilot SLO/alert targets
+  are documented without claiming deployed attainment.
 
 ## Open verification and release gates
 

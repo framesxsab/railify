@@ -13,6 +13,11 @@ from app.main import RATE_LIMIT_MAX_REQUESTS, SECURITY_HEADERS, STATIC_DIR, app,
 @pytest.fixture(autouse=True)
 def clear_rate_limit_state() -> None:
     request_times.clear()
+    with main_module.METRICS_LOCK:
+        main_module.REQUEST_STATUS_COUNTS.clear()
+        main_module.REQUEST_DURATION_SECONDS = 0.0
+        main_module.REQUEST_OBSERVATION_COUNT = 0
+        main_module.RATE_LIMITED_COUNT = 0
     yield
     request_times.clear()
 
@@ -37,6 +42,20 @@ def test_readiness_reports_verified_graph_state() -> None:
     assert response.json()["data_use_scope"] == "demo"
     assert response.json()["synthetic_inputs"] is True
     assert response.json()["snapshot_source"] in {"materialized_snapshot", "in_memory_rebuild"}
+
+
+def test_metrics_exposes_bounded_low_cardinality_runtime_evidence() -> None:
+    client = TestClient(app)
+    assert client.get("/api/health").status_code == 200
+
+    response = client.get("/api/metrics")
+
+    assert response.status_code == 200
+    assert response.headers["content-type"].startswith("text/plain")
+    assert 'railify_http_requests_total{status="200"} 1' in response.text
+    assert "railify_http_request_duration_seconds_count 1" in response.text
+    assert "railify_rate_limited_total 0" in response.text
+    assert "path=" not in response.text
 
 
 def test_configured_dataset_mismatch_fails_closed() -> None:
@@ -242,6 +261,18 @@ def test_rate_limit_logs_only_path_and_returns_retry_after(
     assert limited.headers["retry-after"].isdigit()
     assert "do-not-log-this-value" not in caplog.text
     assert "status=429" in caplog.text
+
+
+def test_rate_limit_client_state_is_lru_bounded(
+    monkeypatch: pytest.MonkeyPatch,
+) -> None:
+    monkeypatch.setattr(main_module, "RATE_LIMIT_MAX_CLIENTS", 2)
+
+    main_module.rate_limit_window("first").append(1.0)
+    main_module.rate_limit_window("second").append(2.0)
+    main_module.rate_limit_window("third").append(3.0)
+
+    assert list(request_times) == ["second", "third"]
 
 
 def test_unknown_host_is_rejected() -> None:

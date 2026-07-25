@@ -29,3 +29,5 @@
   deterministic track compression, and explicit unknown-gauge handling.
 - Release verification: machine-readable live endpoint, deployment-mode,
   dataset/checksum, HTTPS/HSTS, and security-header proof.
+- Operations resilience: bounded LRU client-rate state, low-cardinality
+  Prometheus metrics, and explicit pilot SLO/alert targets.

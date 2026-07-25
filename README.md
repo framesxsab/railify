@@ -55,6 +55,10 @@ Read [implementation plan](docs/IMPLEMENTATION_PLAN.md),
 Use `scripts/verify_deployment.py` to capture live dataset, checksum, endpoint,
 and security-header evidence from a release.
 
+`GET /api/metrics` exposes low-cardinality Prometheus text for uptime, response
+status totals, aggregate duration count/sum, and local rate-limit events. It
+contains no query values, client identifiers, or path labels.
+
 ## Declared graph API
 
 - `GET /api/graph` - graph checksum, source provenance, and coverage limits.

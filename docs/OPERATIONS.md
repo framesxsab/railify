@@ -42,6 +42,26 @@ dataset/checksum drift, non-200 health/readiness/graph/homepage responses, and
 missing CSP, permissions, referrer, MIME, frame, or HSTS headers. Save emitted
 JSON with release records. `--allow-local` exists only for local smoke proof.
 
+## Observability and pilot SLOs
+
+Scrape `GET /api/metrics` only from the monitoring network. The endpoint has no
+application credential and must not be exposed as a substitute for edge access
+control. Metrics use bounded labels and contain no request path, query value,
+client identity, or railway payload. Structured logs provide method, path,
+status, and duration without query values.
+
+Pilot targets after deployment:
+
+- monthly API availability at least 99.5%, excluding recorded maintenance;
+- p95 declared-route response below two seconds on the deployed approved
+  dataset and hardware;
+- 5xx response rate below 1% over five minutes;
+- readiness failure, graph-checksum drift, or an enabled connector becoming
+  stale/unavailable alerts the maintainer.
+
+These are targets until deployed monitoring records evidence. The local
+fixture benchmark does not prove production SLO attainment.
+
 ## Production mode
 
 Set `RAILIFY_DEPLOYMENT_MODE=production`, list only deployed hostnames in

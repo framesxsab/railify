@@ -1,7 +1,8 @@
 import logging
 import os
+import threading
 import time
-from collections import defaultdict, deque
+from collections import Counter, OrderedDict, deque
 from pathlib import Path
 from typing import Literal, cast
 
@@ -51,6 +52,7 @@ STATIC_ASSET_DIR = STATIC_DIR / "assets"
 LOGGER = logging.getLogger("railify.requests")
 RATE_LIMIT_WINDOW_SECONDS = 60
 RATE_LIMIT_MAX_REQUESTS = 120
+RATE_LIMIT_MAX_CLIENTS = 10_000
 
 
 def configured_project_path(variable: str, default: str) -> Path:
@@ -168,7 +170,13 @@ SCENARIO_ENGINE = ScenarioEngine(
         for edge in DEMO_GRAPH.snapshot.edges
     ],
 )
-request_times: dict[str, deque[float]] = defaultdict(deque)
+request_times: OrderedDict[str, deque[float]] = OrderedDict()
+METRICS_STARTED_AT = time.monotonic()
+METRICS_LOCK = threading.Lock()
+REQUEST_STATUS_COUNTS: Counter[int] = Counter()
+REQUEST_DURATION_SECONDS = 0.0
+REQUEST_OBSERVATION_COUNT = 0
+RATE_LIMITED_COUNT = 0
 
 
 class HealthResponse(BaseModel):
@@ -391,6 +399,61 @@ def apply_security_headers(response: Response) -> None:
         response.headers.setdefault(header, value)
 
 
+def rate_limit_window(client: str) -> deque[float]:
+    window = request_times.get(client)
+    if window is not None:
+        request_times.move_to_end(client)
+        return window
+    if len(request_times) >= RATE_LIMIT_MAX_CLIENTS:
+        request_times.popitem(last=False)
+    window = deque()
+    request_times[client] = window
+    return window
+
+
+def record_request(status: int, duration_seconds: float, *, limited: bool = False) -> None:
+    global RATE_LIMITED_COUNT, REQUEST_DURATION_SECONDS, REQUEST_OBSERVATION_COUNT
+    with METRICS_LOCK:
+        REQUEST_STATUS_COUNTS[status] += 1
+        REQUEST_DURATION_SECONDS += duration_seconds
+        REQUEST_OBSERVATION_COUNT += 1
+        if limited:
+            RATE_LIMITED_COUNT += 1
+
+
+def render_metrics() -> str:
+    with METRICS_LOCK:
+        counts = sorted(REQUEST_STATUS_COUNTS.items())
+        duration = REQUEST_DURATION_SECONDS
+        observations = REQUEST_OBSERVATION_COUNT
+        limited = RATE_LIMITED_COUNT
+    lines = [
+        "# HELP railify_uptime_seconds Process uptime in seconds.",
+        "# TYPE railify_uptime_seconds gauge",
+        f"railify_uptime_seconds {time.monotonic() - METRICS_STARTED_AT:.6f}",
+        "# HELP railify_http_requests_total HTTP responses by status code.",
+        "# TYPE railify_http_requests_total counter",
+    ]
+    lines.extend(
+        f'railify_http_requests_total{{status="{status}"}} {count}'
+        for status, count in counts
+    )
+    lines.extend(
+        [
+            "# HELP railify_http_request_duration_seconds_sum Total HTTP response time.",
+            "# TYPE railify_http_request_duration_seconds_sum counter",
+            f"railify_http_request_duration_seconds_sum {duration:.6f}",
+            "# HELP railify_http_request_duration_seconds_count Timed HTTP responses.",
+            "# TYPE railify_http_request_duration_seconds_count counter",
+            f"railify_http_request_duration_seconds_count {observations}",
+            "# HELP railify_rate_limited_total Requests rejected by local rate limiting.",
+            "# TYPE railify_rate_limited_total counter",
+            f"railify_rate_limited_total {limited}",
+        ]
+    )
+    return "\n".join(lines) + "\n"
+
+
 @app.middleware("http")
 async def enforce_public_api_limits_and_log(
     request: Request, call_next: RequestResponseEndpoint
@@ -402,7 +465,7 @@ async def enforce_public_api_limits_and_log(
     if is_public_api_request:
         client = request.client.host if request.client else "unknown"
         now = time.monotonic()
-        window = request_times[client]
+        window = rate_limit_window(client)
         while window and window[0] <= now - RATE_LIMIT_WINDOW_SECONDS:
             window.popleft()
         if len(window) >= RATE_LIMIT_MAX_REQUESTS:
@@ -413,24 +476,28 @@ async def enforce_public_api_limits_and_log(
                 headers={"Retry-After": str(retry_after)},
             )
             apply_security_headers(limited_response)
+            duration_seconds = time.perf_counter() - started
+            record_request(429, duration_seconds, limited=True)
             LOGGER.info(
                 "request_complete method=%s path=%s status=%s duration_ms=%.3f",
                 request.method,
                 request.url.path,
                 limited_response.status_code,
-                (time.perf_counter() - started) * 1000,
+                duration_seconds * 1000,
             )
             return limited_response
         window.append(now)
 
     response = await call_next(request)
     apply_security_headers(response)
+    duration_seconds = time.perf_counter() - started
+    record_request(response.status_code, duration_seconds)
     LOGGER.info(
         "request_complete method=%s path=%s status=%s duration_ms=%.3f",
         request.method,
         request.url.path,
         response.status_code,
-        (time.perf_counter() - started) * 1000,
+        duration_seconds * 1000,
     )
     return response
 
@@ -460,6 +527,14 @@ def readiness() -> ReadinessResponse:
             )
         ),
         snapshot_source=LOADED_DEMO_GRAPH.source,
+    )
+
+
+@app.get("/api/metrics", tags=["operations"], response_class=PlainTextResponse)
+def metrics() -> PlainTextResponse:
+    return PlainTextResponse(
+        render_metrics(),
+        media_type="text/plain; version=0.0.4",
     )
 
 
