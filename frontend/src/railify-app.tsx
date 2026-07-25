@@ -78,6 +78,7 @@ type OperationalSummary = {
   bottlenecks: Array<{ kind: string; id: string; score: number; reason: string }>;
 };
 type ConnectorStatus = { state: string; detail: string; retention_minutes: number };
+type ForecastEvaluation = { release_status: string; candidate: string; reason: string; metrics: { historical_median_mae: number; rolling_mean_mae: number } };
 
 async function getJson<T>(path: string): Promise<T> {
   const response = await fetch(path);
@@ -128,6 +129,7 @@ export function App() {
   const [metadata, setMetadata] = useState<GraphMetadata | null>(null);
   const [analytics, setAnalytics] = useState<OperationalSummary | null>(null);
   const [connector, setConnector] = useState<ConnectorStatus | null>(null);
+  const [forecast, setForecast] = useState<ForecastEvaluation | null>(null);
   const [profile, setProfile] = useState<StationProfile | null>(null);
   const [fromCode, setFromCode] = useState("NDLS");
   const [toCode, setToCode] = useState("CSB");
@@ -162,13 +164,15 @@ export function App() {
       getJson<GraphMetadata>("/api/graph"),
       getJson<OperationalSummary>("/api/analytics/summary"),
       getJson<ConnectorStatus>("/api/connectors/status"),
+      getJson<ForecastEvaluation>("/api/forecasts/evaluation"),
     ])
-      .then(([nextNetwork, nextMetadata, nextAnalytics, nextConnector]) => {
+      .then(([nextNetwork, nextMetadata, nextAnalytics, nextConnector, nextForecast]) => {
         if (!isCurrent) return;
         setNetwork(nextNetwork);
         setMetadata(nextMetadata);
         setAnalytics(nextAnalytics);
         setConnector(nextConnector);
+        setForecast(nextForecast);
         setMessage("Declared demo graph ready. Select a station or compare a route.");
         void loadProfile(nextNetwork.stations[0]?.code ?? "NDLS");
       })
@@ -451,6 +455,11 @@ export function App() {
               {connector && (
                 <p className="connector-note">
                   Live connector: {connector.state}. {connector.detail} Retention policy: {connector.retention_minutes} minutes.
+                </p>
+              )}
+              {forecast && (
+                <p className="connector-note">
+                  Forecast candidate: {forecast.candidate} · {forecast.release_status}. {forecast.reason} Median MAE: {forecast.metrics.historical_median_mae.toFixed(2)}; rolling MAE: {forecast.metrics.rolling_mean_mae.toFixed(2)}.
                 </p>
               )}
             </>

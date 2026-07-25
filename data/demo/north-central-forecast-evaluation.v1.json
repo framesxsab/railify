@@ -1,0 +1,18 @@
+{
+  "dataset": {
+    "dataset": {"id": "north-central-forecast-evaluation", "name": "North Central synthetic forecast evaluation"},
+    "version": "1.0.0",
+    "classification": "derived",
+    "provenance": {"source_name": "Railify synthetic Phase 7 fixture", "source_url": "https://github.com/framesxsab/Railify", "license": "CC0-1.0", "retrieved_at": "2026-07-25T00:00:00Z", "confidence": "synthetic evaluation data; not operational evidence"}
+  },
+  "train": [
+    {"station_code": "NDLS", "zone_code": "NR", "horizon_minutes": 60, "delay_minutes": 1},
+    {"station_code": "NDLS", "zone_code": "NR", "horizon_minutes": 60, "delay_minutes": 3},
+    {"station_code": "CSB", "zone_code": "NR", "horizon_minutes": 60, "delay_minutes": 4},
+    {"station_code": "CSB", "zone_code": "NR", "horizon_minutes": 60, "delay_minutes": 6}
+  ],
+  "holdout": [
+    {"station_code": "NDLS", "zone_code": "NR", "horizon_minutes": 60, "delay_minutes": 2},
+    {"station_code": "CSB", "zone_code": "NR", "horizon_minutes": 60, "delay_minutes": 5}
+  ]
+}

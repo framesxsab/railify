@@ -1,4 +1,4 @@
-# Phase 1-6 data dictionary
+# Phase 1-7 data dictionary
 
 | Entity | Required identity | Purpose |
 |---|---|---|
@@ -24,6 +24,7 @@
 | Operational analytics | history checksum, formulae, uncertainty | Fixture-only density, utilisation, and bottleneck read model. |
 | ControlledEvent | provider event ID, timestamp, private payload | Internal-only connector payload; never a public API response. |
 | Connector status | state, provider label, retention, retry policy | Secret-free health surface for a controlled provider boundary. |
+| Forecast evaluation | train/holdout observations, MAE, zone breakdown | Offline release gate; no operational prediction surface. |
 
 The importer rejects duplicate station codes, duplicate section IDs, unknown section endpoints, invalid geometry types, and invalid source URLs. Valid imports use a canonical content hash, so re-importing identical data is idempotent.
 

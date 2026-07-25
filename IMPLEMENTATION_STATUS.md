@@ -2,7 +2,7 @@
 
 ## Current phase
 
-Phase 6 is implemented and locally verified in this working tree. Alpha-release
+Phase 7 is implemented and locally verified in this working tree. Alpha-release
 acceptance remains open; history is synthetic and the controlled-data connector
 is disabled by default, so this is not a claim of live operational coverage.
 
@@ -42,6 +42,10 @@ is disabled by default, so this is not a claim of live operational coverage.
   controlled response is implemented, stored in source, or exposed publicly.
 - Phase 6 local verification passed: Python Ruff/mypy, pytest (42 passed),
   frontend lint/build, and Compose configuration.
+- Phase 7 provides a versioned synthetic train/holdout evaluation, historical
+  median and rolling-mean MAE, zone breakdown, and an explicit release gate.
+  The tied fixture candidate is correctly marked `not_released`; no prediction
+  endpoint presents a forecast as operational truth.
 
 ## Open verification and release gates
 
@@ -59,5 +63,5 @@ is disabled by default, so this is not a claim of live operational coverage.
 ## Next phase
 
 Close the remaining Alpha gates, especially an axe-core audit, `pip-audit`, a
-clean-clone run, and deployment/rollback proof. Phase 7 forecasting must stay
-offline and fixture-backed until reproducible approved history exists.
+clean-clone run, and deployment/rollback proof. Phase 8 scenarios must remain
+immutable, fixture-backed estimates until reproducible approved history exists.

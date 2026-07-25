@@ -166,3 +166,10 @@ def test_connector_status_is_safe_and_disabled_by_default() -> None:
     assert response.status_code == 200
     assert response.json()["state"] == "disabled"
     assert response.json()["provider"] is None
+
+
+def test_forecast_evaluation_refuses_to_release_tied_fixture_candidate() -> None:
+    response = TestClient(app).get("/api/forecasts/evaluation")
+
+    assert response.status_code == 200
+    assert response.json()["release_status"] == "not_released"

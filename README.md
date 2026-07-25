@@ -90,6 +90,12 @@ state, retention and retry policy; it never returns credentials or controlled
 payloads. No approved provider integration ships in this repository, so static
 graph and synthetic-history functionality remains the default deployment.
 
+## Forecast evaluation
+
+`GET /api/forecasts/evaluation` compares historical-median and rolling-mean
+baselines on a versioned synthetic holdout. Candidates are not released unless
+they beat historical median; the shipped fixture candidate is `not_released`.
+
 For frontend development, run the API in one terminal and Vite in another:
 
 ```powershell

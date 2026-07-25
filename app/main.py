@@ -22,9 +22,11 @@ from app.data_contracts import (
     Station,
     ValidationIssue,
     load_bundle,
+    load_forecast_evaluation,
     load_operational_history,
     validate_bundle,
 )
+from app.forecasting import ForecastEvaluation
 from app.graph_intelligence import RouteNotFoundError, RouteResult
 from app.graph_snapshots import GraphNode, GraphStatistics
 from app.operational_analytics import OperationalAnalytics
@@ -48,6 +50,11 @@ LOADED_DEMO_GRAPH = load_declared_graph(
 DEMO_GRAPH = LOADED_DEMO_GRAPH.intelligence
 OPERATIONAL_ANALYTICS = OperationalAnalytics(
     load_operational_history(PROJECT_ROOT / "data" / "demo" / "north-central-history.v1.json")
+)
+FORECAST_EVALUATION = ForecastEvaluation(
+    load_forecast_evaluation(
+        PROJECT_ROOT / "data" / "demo" / "north-central-forecast-evaluation.v1.json"
+    )
 )
 request_times: dict[str, deque[float]] = defaultdict(deque)
 ALLOWED_HOSTS = tuple(
@@ -194,6 +201,29 @@ class ConnectorStatusResponse(BaseModel):
     retry_policy: RetryPolicyResponse
     detail: str
     last_success_at: str | None
+
+
+class ForecastMetricsResponse(BaseModel):
+    historical_median_mae: float
+    rolling_mean_mae: float
+    holdout_count: int | None = None
+
+
+class ZoneForecastMetricsResponse(BaseModel):
+    zone_code: str
+    historical_median_mae: float
+    rolling_mean_mae: float
+
+
+class ForecastEvaluationResponse(BaseModel):
+    dataset_id: str
+    dataset_version: str
+    candidate: str
+    release_status: Literal["candidate", "not_released"]
+    reason: str
+    metrics: ForecastMetricsResponse
+    by_zone: list[ZoneForecastMetricsResponse]
+    limitation: str
 
 
 SECURITY_HEADERS = {
@@ -404,6 +434,15 @@ def connector_status() -> ConnectorStatusResponse:
         detail=status.detail,
         last_success_at=status.last_success_at.isoformat() if status.last_success_at else None,
     )
+
+
+@app.get(
+    "/api/forecasts/evaluation",
+    tags=["forecasting"],
+    response_model=ForecastEvaluationResponse,
+)
+def forecast_evaluation() -> ForecastEvaluationResponse:
+    return ForecastEvaluationResponse.model_validate(FORECAST_EVALUATION.summary())
 
 
 @app.get("/", include_in_schema=False)

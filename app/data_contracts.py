@@ -185,6 +185,19 @@ class OperationalHistory(BaseModel):
         return self
 
 
+class ForecastObservation(BaseModel):
+    station_code: str = Field(pattern=r"^[A-Z0-9]{2,8}$")
+    zone_code: str = Field(pattern=r"^[A-Z]{2,6}$")
+    horizon_minutes: int = Field(gt=0, le=1_440)
+    delay_minutes: float = Field(ge=0)
+
+
+class ForecastEvaluationDataset(BaseModel):
+    dataset: DatasetVersion
+    train: list[ForecastObservation] = Field(min_length=2)
+    holdout: list[ForecastObservation] = Field(min_length=1)
+
+
 class ValidationIssue(BaseModel):
     severity: Severity
     code: str
@@ -275,3 +288,7 @@ def load_bundle(path: Path) -> ImportBundle:
 
 def load_operational_history(path: Path) -> OperationalHistory:
     return OperationalHistory.model_validate(json.loads(path.read_text(encoding="utf-8")))
+
+
+def load_forecast_evaluation(path: Path) -> ForecastEvaluationDataset:
+    return ForecastEvaluationDataset.model_validate(json.loads(path.read_text(encoding="utf-8")))
