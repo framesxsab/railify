@@ -7,8 +7,9 @@ import json
 from dataclasses import dataclass, field
 from enum import StrEnum
 from pathlib import Path
+from typing import Literal
 
-from pydantic import BaseModel, Field, field_validator, model_validator
+from pydantic import AnyHttpUrl, BaseModel, Field, field_validator, model_validator
 
 
 class DataClassification(StrEnum):
@@ -36,7 +37,7 @@ class Severity(StrEnum):
 
 class Provenance(BaseModel):
     source_name: str = Field(min_length=1)
-    source_url: str = Field(min_length=1)
+    source_url: AnyHttpUrl
     license: str = Field(min_length=1)
     retrieved_at: str = Field(min_length=1)
     confidence: str = Field(min_length=1)
@@ -65,7 +66,7 @@ class Zone(BaseModel):
 
 
 class Geometry(BaseModel):
-    type: str = "LineString"
+    type: Literal["LineString"] = "LineString"
     coordinates: list[tuple[float, float]] = Field(min_length=2)
 
     @field_validator("coordinates")

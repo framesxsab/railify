@@ -6,3 +6,13 @@
 - Phase 1 versioned data contracts and deterministic ODbL demo corridor.
 - Phase 2 source-station reconciliation, declared checksum-pinned graph builds,
   deterministic snapshot validation, and bounded-coverage documentation.
+- Phase 3 bounded public graph API: station discovery/profiles, nearby lookup,
+  checksum metadata, deterministic routes, explainable metrics, and safe
+  request limits/telemetry.
+- Phase 4 Alpha explorer: MapLibre bounded-corridor view, station discovery,
+  profiles, route comparison, source evidence, accessibility baseline, and
+  frontend build/CI wiring.
+- Completion hardening: deterministic loopless alternatives and metrics,
+  validated runtime snapshots, pagination, provenance-rich explorer output,
+  locked/non-root container builds, readiness/security controls, and measured
+  route-latency tooling.

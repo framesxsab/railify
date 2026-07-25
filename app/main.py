@@ -1,36 +1,318 @@
+import logging
+import os
+import time
+from collections import defaultdict, deque
 from pathlib import Path
+from typing import Literal
 
-from fastapi import FastAPI
-from fastapi.responses import FileResponse
+from fastapi import FastAPI, HTTPException, Query, Request
+from fastapi import Path as FastAPIPath
+from fastapi.responses import FileResponse, JSONResponse, PlainTextResponse
+from fastapi.staticfiles import StaticFiles
+from pydantic import BaseModel
+from starlette.middleware.base import RequestResponseEndpoint
+from starlette.middleware.trustedhost import TrustedHostMiddleware
+from starlette.responses import Response
 
-from app.data_contracts import load_bundle, validate_bundle
+from app.data_contracts import (
+    DatasetVersion,
+    Provenance,
+    Section,
+    Station,
+    ValidationIssue,
+    load_bundle,
+    validate_bundle,
+)
+from app.graph_intelligence import RouteNotFoundError, RouteResult
+from app.graph_snapshots import GraphNode, GraphStatistics
+from app.runtime import load_declared_graph
 
 APP_DIR = Path(__file__).parent
-DEMO_BUNDLE = load_bundle(APP_DIR.parent / "data" / "demo" / "north-central-demo.v1.json")
+PROJECT_ROOT = APP_DIR.parent
+FRONTEND_SOURCE_DIR = PROJECT_ROOT / "frontend"
+STATIC_DIR = (
+    FRONTEND_SOURCE_DIR / "dist" if FRONTEND_SOURCE_DIR.is_dir() else APP_DIR / "static"
+)
+STATIC_ASSET_DIR = STATIC_DIR / "assets"
+LOGGER = logging.getLogger("railify.requests")
+RATE_LIMIT_WINDOW_SECONDS = 60
+RATE_LIMIT_MAX_REQUESTS = 120
+DEMO_BUNDLE = load_bundle(PROJECT_ROOT / "data" / "demo" / "north-central-demo.v1.json")
+LOADED_DEMO_GRAPH = load_declared_graph(
+    PROJECT_ROOT,
+    PROJECT_ROOT / "data" / "manifests" / "north-central-demo.graph.v1.json",
+)
+DEMO_GRAPH = LOADED_DEMO_GRAPH.intelligence
+request_times: dict[str, deque[float]] = defaultdict(deque)
+ALLOWED_HOSTS = tuple(
+    host.strip()
+    for host in os.getenv("RAILIFY_ALLOWED_HOSTS", "localhost,127.0.0.1,testserver").split(",")
+    if host.strip()
+)
+if not ALLOWED_HOSTS:
+    raise RuntimeError("RAILIFY_ALLOWED_HOSTS must contain at least one host")
+
+
+class HealthResponse(BaseModel):
+    status: Literal["ok"]
+    service: Literal["railify"]
+    phase: Literal["4"]
+
+
+class ReadinessResponse(BaseModel):
+    status: Literal["ready"]
+    graph_checksum: str
+    snapshot_source: Literal["materialized_snapshot", "in_memory_rebuild"]
+
+
+class NetworkValidationResponse(BaseModel):
+    is_valid: bool
+    issues: list[ValidationIssue]
+
+
+class DemoNetworkResponse(BaseModel):
+    dataset: DatasetVersion
+    stations: list[Station]
+    sections: list[Section]
+    validation: NetworkValidationResponse
+
+
+class CoverageResponse(BaseModel):
+    label: str
+    limitation: str
+
+
+class GraphMetadataResponse(BaseModel):
+    dataset_id: str
+    dataset_version: str
+    graph_checksum: str
+    statistics: GraphStatistics
+    provenance: Provenance
+    coverage: CoverageResponse
+
+
+class StationSearchResponse(BaseModel):
+    items: list[GraphNode]
+    offset: int
+    limit: int
+    next_offset: int | None
+
+
+class NearbyStationResponse(BaseModel):
+    station: GraphNode
+    distance_km: float
+
+
+class NearbyStationsResponse(BaseModel):
+    items: list[NearbyStationResponse]
+    offset: int
+    limit: int
+    next_offset: int | None
+
+
+class StationConnectionsResponse(BaseModel):
+    outgoing: list[str]
+    incoming: list[str]
+
+
+class StationMetricsResponse(BaseModel):
+    in_degree: int
+    out_degree: int
+    degree_centrality: float
+    betweenness_centrality: float
+    corridor_importance: float
+    formula: str
+    limitation: str
+
+
+class StationProfileResponse(BaseModel):
+    station: GraphNode
+    connections: StationConnectionsResponse
+    metrics: StationMetricsResponse
+
+
+class RouteQueryResponse(BaseModel):
+    routes: list[RouteResult]
+    coverage: CoverageResponse
+
+
+SECURITY_HEADERS = {
+    "Content-Security-Policy": (
+        "default-src 'self'; base-uri 'self'; form-action 'self'; frame-ancestors 'none'; "
+        "object-src 'none'; script-src 'self'; style-src 'self' 'unsafe-inline'; "
+        "img-src 'self' data: blob:; connect-src 'self'; font-src 'self' data:; worker-src blob:"
+    ),
+    "Permissions-Policy": "camera=(), geolocation=(), microphone=()",
+    "Referrer-Policy": "no-referrer",
+    "X-Content-Type-Options": "nosniff",
+    "X-Frame-Options": "DENY",
+}
 
 app = FastAPI(
     title="Railify",
     version="0.0.1",
     description="Open-source, provenance-aware railway graph intelligence.",
 )
+app.add_middleware(TrustedHostMiddleware, allowed_hosts=list(ALLOWED_HOSTS))
+app.mount("/assets", StaticFiles(directory=STATIC_ASSET_DIR, check_dir=False), name="assets")
 
 
-@app.get("/api/health", tags=["operations"])
-def health() -> dict[str, str]:
-    return {"status": "ok", "service": "railify", "phase": "1"}
+def apply_security_headers(response: Response) -> None:
+    for header, value in SECURITY_HEADERS.items():
+        response.headers.setdefault(header, value)
 
 
-@app.get("/api/network/demo", tags=["network"])
-def demo_network() -> dict[str, object]:
+@app.middleware("http")
+async def enforce_public_api_limits_and_log(
+    request: Request, call_next: RequestResponseEndpoint
+) -> Response:
+    """Apply a process-local public API ceiling without logging query values."""
+
+    started = time.perf_counter()
+    is_public_api_request = request.url.path.startswith("/api/")
+    if is_public_api_request:
+        client = request.client.host if request.client else "unknown"
+        now = time.monotonic()
+        window = request_times[client]
+        while window and window[0] <= now - RATE_LIMIT_WINDOW_SECONDS:
+            window.popleft()
+        if len(window) >= RATE_LIMIT_MAX_REQUESTS:
+            retry_after = max(1, int(window[0] + RATE_LIMIT_WINDOW_SECONDS - now) + 1)
+            limited_response = JSONResponse(
+                status_code=429,
+                content={"detail": "rate limit exceeded"},
+                headers={"Retry-After": str(retry_after)},
+            )
+            apply_security_headers(limited_response)
+            LOGGER.info(
+                "request_complete method=%s path=%s status=%s duration_ms=%.3f",
+                request.method,
+                request.url.path,
+                limited_response.status_code,
+                (time.perf_counter() - started) * 1000,
+            )
+            return limited_response
+        window.append(now)
+
+    response = await call_next(request)
+    apply_security_headers(response)
+    LOGGER.info(
+        "request_complete method=%s path=%s status=%s duration_ms=%.3f",
+        request.method,
+        request.url.path,
+        response.status_code,
+        (time.perf_counter() - started) * 1000,
+    )
+    return response
+
+
+@app.get("/api/health", tags=["operations"], response_model=HealthResponse)
+def health() -> HealthResponse:
+    return HealthResponse(status="ok", service="railify", phase="4")
+
+
+@app.get("/api/ready", tags=["operations"], response_model=ReadinessResponse)
+def readiness() -> ReadinessResponse:
+    return ReadinessResponse(
+        status="ready",
+        graph_checksum=DEMO_GRAPH.snapshot.manifest.graph_checksum,
+        snapshot_source=LOADED_DEMO_GRAPH.source,
+    )
+
+
+@app.get("/api/network/demo", tags=["network"], response_model=DemoNetworkResponse)
+def demo_network() -> DemoNetworkResponse:
     report = validate_bundle(DEMO_BUNDLE)
-    return {
-        "dataset": DEMO_BUNDLE.dataset.model_dump(mode="json"),
-        "stations": [station.model_dump(mode="json") for station in DEMO_BUNDLE.stations],
-        "sections": [section.model_dump(mode="json") for section in DEMO_BUNDLE.sections],
-        "validation": {"is_valid": report.is_valid, "issues": []},
-    }
+    return DemoNetworkResponse(
+        dataset=DEMO_BUNDLE.dataset,
+        stations=DEMO_BUNDLE.stations,
+        sections=DEMO_BUNDLE.sections,
+        validation=NetworkValidationResponse(is_valid=report.is_valid, issues=report.issues),
+    )
+
+
+@app.get("/api/graph", tags=["graph"], response_model=GraphMetadataResponse)
+def graph_metadata() -> GraphMetadataResponse:
+    return GraphMetadataResponse.model_validate(DEMO_GRAPH.metadata())
+
+
+@app.get("/api/stations", tags=["stations"], response_model=StationSearchResponse)
+def station_search(
+    q: str = Query(min_length=1, max_length=80, pattern=r".*\S.*"),
+    limit: int = Query(default=20, ge=1, le=50),
+    offset: int = Query(default=0, ge=0),
+) -> StationSearchResponse:
+    matches = DEMO_GRAPH.search_stations(q, limit + 1, offset)
+    return StationSearchResponse(
+        items=matches[:limit],
+        offset=offset,
+        limit=limit,
+        next_offset=offset + limit if len(matches) > limit else None,
+    )
+
+
+@app.get("/api/stations/nearby", tags=["stations"], response_model=NearbyStationsResponse)
+def nearby_stations(
+    latitude: float = Query(ge=-90, le=90),
+    longitude: float = Query(ge=-180, le=180),
+    radius_km: float = Query(default=10, gt=0, le=100),
+    limit: int = Query(default=20, ge=1, le=50),
+    offset: int = Query(default=0, ge=0),
+) -> NearbyStationsResponse:
+    matches = DEMO_GRAPH.nearby_stations(latitude, longitude, radius_km, limit + 1, offset)
+    return NearbyStationsResponse(
+        items=[
+            NearbyStationResponse(station=station, distance_km=round(distance, 3))
+            for station, distance in matches[:limit]
+        ],
+        offset=offset,
+        limit=limit,
+        next_offset=offset + limit if len(matches) > limit else None,
+    )
+
+
+@app.get("/api/stations/{code}", tags=["stations"], response_model=StationProfileResponse)
+def station_profile(
+    code: str = FastAPIPath(min_length=2, max_length=8, pattern=r"^[A-Za-z0-9]+$")
+) -> StationProfileResponse:
+    profile = DEMO_GRAPH.station_profile(code)
+    if profile is None:
+        raise HTTPException(
+            status_code=404, detail="station not found in the declared graph snapshot"
+        )
+    return StationProfileResponse.model_validate(profile)
+
+
+@app.get("/api/routes", tags=["routing"], response_model=RouteQueryResponse)
+def route_query(
+    from_code: str = Query(min_length=2, max_length=8, pattern=r"^[A-Za-z0-9]+$"),
+    to_code: str = Query(min_length=2, max_length=8, pattern=r"^[A-Za-z0-9]+$"),
+    alternatives: int = Query(default=1, ge=1, le=3),
+) -> RouteQueryResponse:
+    try:
+        routes = DEMO_GRAPH.routes(from_code, to_code, alternatives)
+    except RouteNotFoundError as error:
+        raise HTTPException(status_code=404, detail=str(error)) from error
+    return RouteQueryResponse(
+        routes=routes,
+        coverage=CoverageResponse.model_validate(DEMO_GRAPH.metadata()["coverage"]),
+    )
 
 
 @app.get("/", include_in_schema=False)
-def home() -> FileResponse:
-    return FileResponse(APP_DIR / "static" / "index.html")
+def home() -> Response:
+    index_path = STATIC_DIR / "index.html"
+    if not index_path.is_file():
+        return PlainTextResponse(
+            "The explorer bundle is not built. Run npm ci and npm run build from frontend.",
+            status_code=503,
+        )
+    return FileResponse(index_path)
+
+
+@app.get("/favicon.svg", include_in_schema=False)
+def favicon() -> FileResponse:
+    favicon_path = STATIC_DIR / "favicon.svg"
+    if not favicon_path.is_file():
+        raise HTTPException(status_code=404, detail="frontend favicon is not built")
+    return FileResponse(favicon_path, media_type="image/svg+xml")

@@ -1,20 +1,74 @@
+import logging
+import re
+from pathlib import Path
+
+import pytest
 from fastapi.testclient import TestClient
 
-from app.main import app
+import app.main as main_module
+from app.main import RATE_LIMIT_MAX_REQUESTS, SECURITY_HEADERS, STATIC_DIR, app, request_times
+
+
+@pytest.fixture(autouse=True)
+def clear_rate_limit_state() -> None:
+    request_times.clear()
+    yield
+    request_times.clear()
 
 
 def test_health_reports_service_state() -> None:
     response = TestClient(app).get("/api/health")
 
     assert response.status_code == 200
-    assert response.json() == {"status": "ok", "service": "railify", "phase": "1"}
+    assert response.json() == {"status": "ok", "service": "railify", "phase": "4"}
+    for header, value in SECURITY_HEADERS.items():
+        assert response.headers[header] == value
 
 
-def test_home_serves_foundation_page() -> None:
-    response = TestClient(app).get("/")
+def test_readiness_reports_verified_graph_state() -> None:
+    response = TestClient(app).get("/api/ready")
 
     assert response.status_code == 200
-    assert "<h1>Railify</h1>" in response.text
+    assert response.json()["status"] == "ready"
+    assert response.json()["snapshot_source"] in {"materialized_snapshot", "in_memory_rebuild"}
+
+
+def test_home_serves_explorer_bundle() -> None:
+    response = TestClient(app).get("/")
+
+    if not (STATIC_DIR / "index.html").is_file():
+        assert response.status_code == 503
+        assert "npm run build" in response.text
+        return
+
+    assert response.status_code == 200
+    assert "Railify · Graph Explorer" in response.text
+    bundle = re.search(r'src="(?P<path>/assets/[^\"]+\.js)"', response.text)
+    assert bundle is not None
+    assert TestClient(app).get(bundle.group("path")).status_code == 200
+
+
+def test_home_explains_when_the_source_frontend_has_not_been_built(
+    monkeypatch: pytest.MonkeyPatch,
+    tmp_path: Path,
+) -> None:
+    monkeypatch.setattr(main_module, "STATIC_DIR", tmp_path)
+
+    response = TestClient(app).get("/")
+
+    assert response.status_code == 503
+    assert "npm run build" in response.text
+
+
+def test_favicon_is_served_with_the_explorer() -> None:
+    response = TestClient(app).get("/favicon.svg")
+
+    if not (STATIC_DIR / "favicon.svg").is_file():
+        assert response.status_code == 404
+        return
+
+    assert response.status_code == 200
+    assert response.headers["content-type"].startswith("image/svg+xml")
 
 
 def test_demo_network_exposes_provenance_and_licence() -> None:
@@ -27,3 +81,67 @@ def test_demo_network_exposes_provenance_and_licence() -> None:
     assert body["stations"][0]["provenance"]["license"] == "ODbL-1.0"
     assert body["stations"][0]["provenance"]["source_url"].endswith("6131069513")
     assert "straight-line" in body["sections"][0]["provenance"]["confidence"]
+
+
+def test_demo_network_exposes_validation_issues(monkeypatch: pytest.MonkeyPatch) -> None:
+    original = main_module.DEMO_BUNDLE
+    invalid_section = original.sections[0].model_copy(
+        update={"id": "section:NDLS-ZZ", "to_code": "ZZ"}
+    )
+    monkeypatch.setattr(
+        main_module,
+        "DEMO_BUNDLE",
+        original.model_copy(update={"sections": [invalid_section]}),
+    )
+
+    response = TestClient(app).get("/api/network/demo")
+
+    assert response.status_code == 200
+    assert response.json()["validation"] == {
+        "is_valid": False,
+        "issues": [
+            {
+                "severity": "error",
+                "code": "unknown_section_endpoint",
+                "message": "section references unknown station code(s): ZZ",
+                "record_id": "section:NDLS-ZZ",
+            }
+        ],
+    }
+
+
+def test_station_code_input_is_bounded() -> None:
+    response = TestClient(app).get(f"/api/stations/{'A' * 9}")
+
+    assert response.status_code == 422
+
+
+def test_static_requests_do_not_consume_public_api_quota() -> None:
+    client = TestClient(app)
+    for _ in range(RATE_LIMIT_MAX_REQUESTS):
+        assert client.get("/").status_code == 200
+
+    assert client.get("/api/health").status_code == 200
+
+
+def test_rate_limit_logs_only_path_and_returns_retry_after(
+    caplog: pytest.LogCaptureFixture,
+) -> None:
+    client = TestClient(app)
+    caplog.set_level(logging.INFO, logger="railify.requests")
+    assert client.get("/api/stations", params={"q": "do-not-log-this-value"}).status_code == 200
+    for _ in range(RATE_LIMIT_MAX_REQUESTS - 1):
+        assert client.get("/api/health").status_code == 200
+
+    limited = client.get("/api/health")
+
+    assert limited.status_code == 429
+    assert limited.headers["retry-after"].isdigit()
+    assert "do-not-log-this-value" not in caplog.text
+    assert "status=429" in caplog.text
+
+
+def test_unknown_host_is_rejected() -> None:
+    response = TestClient(app).get("/api/health", headers={"host": "untrusted.example"})
+
+    assert response.status_code == 400

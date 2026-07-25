@@ -1,6 +1,15 @@
 from pathlib import Path
 
-from app.data_contracts import ImportRegistry, Severity, load_bundle, validate_bundle
+import pytest
+
+from app.data_contracts import (
+    Geometry,
+    ImportRegistry,
+    Provenance,
+    Severity,
+    load_bundle,
+    validate_bundle,
+)
 
 DEMO_PATH = Path("data/demo/north-central-demo.v1.json")
 
@@ -43,3 +52,19 @@ def test_duplicate_station_code_is_reported() -> None:
 
     assert not report.is_valid
     assert {issue.code for issue in report.issues} == {"duplicate_station_code"}
+
+
+def test_geometry_requires_a_line_string() -> None:
+    with pytest.raises(ValueError, match="LineString"):
+        Geometry(type="Polygon", coordinates=[(77.0, 28.0), (77.1, 28.1)])
+
+
+def test_provenance_requires_an_http_source_url() -> None:
+    with pytest.raises(ValueError, match="URL scheme"):
+        Provenance(
+            source_name="Unsafe fixture",
+            source_url="javascript:alert(1)",
+            license="test",
+            retrieved_at="2026-07-25T00:00:00Z",
+            confidence="test",
+        )

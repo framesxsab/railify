@@ -17,6 +17,9 @@ forecasting, or planning claims. It is decision support, never dispatch control.
   NetworkX, React + TypeScript + MapLibre. Containerise with Docker Compose.
 - Add a dependency only after native platform or current stack cannot meet a
   measured requirement.
+- UI: every visible element must support an action, communicate data scope or
+  provenance, present a result/state, or improve accessibility; avoid
+  decorative-only interface elements.
 - Run Graphify before a new phase and after architecture changes:
   `graphify update . --force`. Keep `graphify-out/` local-only.
 - Phase closes only with tests, lint/type checks, docs/status update, migration

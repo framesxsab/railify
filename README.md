@@ -3,7 +3,7 @@
 Open-source graph intelligence for Indian Railways: reproducible station and
 section graphs, explainable routing, and provenance-aware analytics.
 
-> Status: Phase 2 static graph pipeline with a bounded demo corridor. No
+> Status: pre-release Phase 4 graph explorer with a bounded demo corridor. No
 > source-derived national network, live operational data, delay forecasts, or
 > planning recommendations are shipped yet.
 
@@ -11,10 +11,31 @@ section graphs, explainable routing, and provenance-aware analytics.
 
 ```powershell
 uv sync --all-groups
+Set-Location frontend
+npm.cmd ci
+npm.cmd run build
+Set-Location ..
+uv run python scripts/build_graph_snapshot.py
 uv run uvicorn app.main:app --reload
 ```
 
-Open `http://127.0.0.1:8000`. API health: `GET /api/health`.
+Open `http://127.0.0.1:8000`. API liveness: `GET /api/health`; graph
+readiness: `GET /api/ready`.
+
+The frontend build intentionally stays in `frontend/dist` for source checkouts
+and is copied into the runtime image by Docker. If it has not been built, `/`
+returns a clear build-required response rather than serving a misleading stale
+page. The graph-build command materialises the declared artifact; a clean
+checkout can still validate and rebuild the same graph in memory at startup.
+
+For the containerised path:
+
+```powershell
+docker compose up --build
+```
+
+Set `RAILIFY_ALLOWED_HOSTS` to the public hostname(s), comma-separated, before
+deploying beyond local development. The default accepts only local/test hosts.
 
 ## Principles
 
@@ -27,10 +48,40 @@ Read [implementation plan](docs/IMPLEMENTATION_PLAN.md),
 [data policy](data/POLICY.md), [demo-data boundary](data/README.md), and
 [contributing guide](CONTRIBUTING.md).
 
-Build the checksum-pinned demo graph with:
+## Graph API (bounded demo only)
+
+- `GET /api/graph` - graph checksum, source provenance, and coverage limits.
+- `GET /api/stations?q=delhi&limit=20&offset=0` and `GET /api/stations/{code}`
+  - provenance-aware station search and profiles.
+- `GET /api/stations/nearby?latitude=28.64&longitude=77.22&limit=20&offset=0`
+  - radius-limited nearby station lookup.
+- `GET /api/routes?from_code=NDLS&to_code=CSB&alternatives=1` - deterministic,
+  declared-distance routing. Responses explain their method and retain section
+  provenance.
+
+All public API queries are bounded. The process-local rate limiter and request
+telemetry record only method, path, status, and duration; they never record
+search or route query values. These endpoints describe the declared demo graph,
+not timetables, passenger demand, or live operations. Search and nearby
+responses provide `offset`, `limit`, and `next_offset` for deterministic
+continuation. Public responses carry baseline browser security headers; CORS is
+not enabled because the explorer and API share one origin.
+
+## Alpha explorer
+
+The `/` explorer uses MapLibre to pan and inspect only the coordinates and
+links in Railify's declared snapshot. It provides station search, state/zone
+filters, profiles, route comparison, record-level source evidence, keyboard
+focus, and clear loading/error states. It intentionally loads no external map
+tiles, so it cannot imply broader geographic coverage than the fixture.
+
+For frontend development, run the API in one terminal and Vite in another:
 
 ```powershell
-uv run python scripts/build_graph_snapshot.py
+uv run uvicorn app.main:app --reload
+Set-Location frontend
+npm.cmd ci
+npm.cmd run dev
 ```
 
 ## Verification
@@ -39,4 +90,11 @@ uv run python scripts/build_graph_snapshot.py
 uv run ruff check .
 uv run mypy app
 uv run pytest
+uv run python scripts/benchmark_route_api.py --runs 100
+Set-Location frontend
+npm.cmd run lint
+npm.cmd run build
 ```
+
+See [performance evidence](docs/PERFORMANCE.md) for the scope and methodology
+of the local route-latency measurement.

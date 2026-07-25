@@ -14,9 +14,24 @@ jobs:
     steps:
       - uses: actions/checkout@v4
       - uses: astral-sh/setup-uv@v6
-      - run: uv sync --all-groups
+        with:
+          version: "0.11.21"
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+          cache-dependency-path: frontend/package-lock.json
+      - run: npm ci
+        working-directory: frontend
+      - run: npm run lint
+        working-directory: frontend
+      - run: npm run build
+        working-directory: frontend
+      - run: uv sync --all-groups --frozen
       - run: uv run ruff check .
       - run: uv run mypy app
+      - run: uv run python scripts/build_graph_snapshot.py
       - run: uv run pytest
       - run: uv run pip-audit
+      - run: docker compose config --quiet
       - run: docker build -t railify:ci .

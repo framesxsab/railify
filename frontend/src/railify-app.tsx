@@ -1,0 +1,484 @@
+import { FormEvent, useCallback, useEffect, useMemo, useState } from "react";
+import { RailMap } from "./rail-map";
+
+type Provenance = {
+  source_name: string;
+  source_url: string;
+  license: string;
+  retrieved_at: string;
+  confidence: string;
+};
+
+export type Station = {
+  code: string;
+  name: string;
+  latitude: number;
+  longitude: number;
+  state_code: string;
+  zone_code: string;
+  provenance: Provenance;
+};
+
+export type NetworkStation = {
+  code: string;
+  name: string;
+  latitude: number;
+  longitude: number;
+  state: { code: string; name: string };
+  zone: { code: string; name: string };
+  provenance: Provenance;
+};
+
+export type Section = {
+  id: string;
+  from_code: string;
+  to_code: string;
+  distance_km: number;
+  provenance: Provenance;
+};
+
+export type Network = { stations: NetworkStation[]; sections: Section[] };
+type GraphMetadata = {
+  dataset_id: string;
+  dataset_version: string;
+  graph_checksum: string;
+  statistics: { station_count: number; directed_edge_count: number };
+  provenance: Provenance;
+  coverage: { label: string; limitation: string };
+};
+type StationProfile = {
+  station: Station;
+  connections: { incoming: string[]; outgoing: string[] };
+  metrics: {
+    in_degree: number;
+    out_degree: number;
+    corridor_importance: number;
+    formula: string;
+    limitation: string;
+  };
+};
+type Route = {
+  stations: string[];
+  distance_km: number;
+  explanation: string;
+  steps: Array<{
+    from_code: string;
+    to_code: string;
+    distance_km: number;
+    section_id: string;
+    provenance: Provenance;
+  }>;
+};
+
+async function getJson<T>(path: string): Promise<T> {
+  const response = await fetch(path);
+  if (!response.ok) {
+    const payload = (await response.json().catch(() => null)) as { detail?: string } | null;
+    throw new Error(payload?.detail ?? `Request failed (${response.status})`);
+  }
+  return (await response.json()) as T;
+}
+
+function sourceUrl(provenance: Provenance): string {
+  try {
+    return new URL(provenance.source_url).hostname;
+  } catch {
+    return provenance.source_url;
+  }
+}
+
+function ProvenanceDetails({ provenance }: { provenance: Provenance }) {
+  return (
+    <dl className="provenance-list">
+      <div>
+        <dt>Source</dt>
+        <dd>
+          <a href={provenance.source_url}>{provenance.source_name}</a>
+        </dd>
+      </div>
+      <div>
+        <dt>Licence</dt>
+        <dd>{provenance.license}</dd>
+      </div>
+      <div>
+        <dt>Retrieved</dt>
+        <dd>
+          <time dateTime={provenance.retrieved_at}>{provenance.retrieved_at}</time>
+        </dd>
+      </div>
+      <div>
+        <dt>Confidence</dt>
+        <dd>{provenance.confidence}</dd>
+      </div>
+    </dl>
+  );
+}
+
+export function App() {
+  const [network, setNetwork] = useState<Network | null>(null);
+  const [metadata, setMetadata] = useState<GraphMetadata | null>(null);
+  const [profile, setProfile] = useState<StationProfile | null>(null);
+  const [fromCode, setFromCode] = useState("NDLS");
+  const [toCode, setToCode] = useState("CSB");
+  const [routes, setRoutes] = useState<Route[]>([]);
+  const [search, setSearch] = useState("");
+  const [stateFilter, setStateFilter] = useState("all");
+  const [zoneFilter, setZoneFilter] = useState("all");
+  const [message, setMessage] = useState("Loading the declared graph snapshot…");
+  const [isInitialLoading, setIsInitialLoading] = useState(true);
+  const [isProfileLoading, setIsProfileLoading] = useState(false);
+  const [isRouteLoading, setIsRouteLoading] = useState(false);
+  const [error, setError] = useState("");
+
+  const loadProfile = useCallback(async (code: string) => {
+    setIsProfileLoading(true);
+    try {
+      const nextProfile = await getJson<StationProfile>(`/api/stations/${encodeURIComponent(code)}`);
+      setProfile(nextProfile);
+      setMessage(`Station selected: ${nextProfile.station.name}.`);
+      setError("");
+    } catch (requestError) {
+      setError(requestError instanceof Error ? requestError.message : "Could not load station profile.");
+    } finally {
+      setIsProfileLoading(false);
+    }
+  }, []);
+
+  useEffect(() => {
+    let isCurrent = true;
+    void Promise.all([getJson<Network>("/api/network/demo"), getJson<GraphMetadata>("/api/graph")])
+      .then(([nextNetwork, nextMetadata]) => {
+        if (!isCurrent) return;
+        setNetwork(nextNetwork);
+        setMetadata(nextMetadata);
+        setMessage("Declared demo graph ready. Select a station or compare a route.");
+        void loadProfile(nextNetwork.stations[0]?.code ?? "NDLS");
+      })
+      .catch((requestError: unknown) => {
+        if (!isCurrent) return;
+        setError(requestError instanceof Error ? requestError.message : "Could not load the graph.");
+      })
+      .finally(() => {
+        if (isCurrent) setIsInitialLoading(false);
+      });
+    return () => {
+      isCurrent = false;
+    };
+  }, [loadProfile]);
+
+  const filteredStations = useMemo(() => {
+    if (!network) return [];
+    const term = search.trim().toLowerCase();
+    return network.stations.filter(
+      (station) =>
+        (stateFilter === "all" || station.state.code === stateFilter) &&
+        (zoneFilter === "all" || station.zone.code === zoneFilter) &&
+        (!term || station.name.toLowerCase().includes(term) || station.code.toLowerCase().includes(term)),
+    );
+  }, [network, search, stateFilter, zoneFilter]);
+
+  const submitRoute = async (event: FormEvent<HTMLFormElement>) => {
+    event.preventDefault();
+    setError("");
+    setIsRouteLoading(true);
+    setMessage("Calculating the minimum declared-distance route…");
+    try {
+      const response = await getJson<{ routes: Route[] }>(
+        `/api/routes?from_code=${encodeURIComponent(fromCode)}&to_code=${encodeURIComponent(toCode)}&alternatives=3`,
+      );
+      setRoutes(response.routes);
+      setMessage(
+        response.routes.length > 1
+          ? `${response.routes.length} declared route options ready.`
+          : "One declared route is available in this bounded graph.",
+      );
+    } catch (requestError) {
+      setRoutes([]);
+      setError(requestError instanceof Error ? requestError.message : "Could not compare routes.");
+    } finally {
+      setIsRouteLoading(false);
+    }
+  };
+
+  const states = [...new Set(network?.stations.map((station) => station.state.code) ?? [])];
+  const zones = [...new Set(network?.stations.map((station) => station.zone.code) ?? [])];
+
+  return (
+    <div className="app-shell">
+      <a className="skip-link" href="#explorer">
+        Skip map controls
+      </a>
+      <header className="topbar">
+        <div>
+          <h1>Railify</h1>
+          <p className="product-label">Open railway graph intelligence</p>
+        </div>
+        <p className="coverage-status"><strong>Coverage:</strong> declared demo corridor; not national</p>
+      </header>
+
+      <main>
+        <section className="intro" aria-labelledby="explorer-heading">
+          <h2 id="explorer-heading">Declared corridor explorer</h2>
+          <p>
+            This is a static, source-attributed demonstration of a tiny Delhi corridor. It
+            does not show live trains, timetable paths, passenger demand, or the national network.
+          </p>
+        </section>
+
+        <p className="screen-reader-status" aria-live="polite">
+          {message}
+        </p>
+        {error && (
+          <p className="error-banner" role="alert">
+            <strong>Explorer request failed.</strong> {error}
+          </p>
+        )}
+
+        <section
+          className="explorer-grid"
+          id="explorer"
+          aria-label="Railify graph explorer"
+          aria-busy={isInitialLoading}
+        >
+          <div className="map-panel" aria-busy={isInitialLoading}>
+            <div className="map-panel-head">
+              <div>
+                <p className="panel-label">Geographic view</p>
+                <h3>Declared corridor</h3>
+              </div>
+              <span className="map-scale">1.1 km test link</span>
+            </div>
+            <RailMap
+              network={network}
+              stations={filteredStations}
+              selectedCode={profile?.station.code}
+              onSelect={loadProfile}
+            />
+            {isInitialLoading && (
+              <div className="map-loading" role="status">
+                <strong>Loading declared graph</strong>
+                <span>Only the bounded demo corridor will be shown.</span>
+              </div>
+            )}
+            <div className="map-footnote">
+              <span className="map-key"><i /> Station</span>
+              <span className="map-key line-key"><i /> Declared link</span>
+              <span>No third-party basemap is loaded.</span>
+            </div>
+          </div>
+
+          <aside className="control-rail" aria-label="Route and station controls">
+            <section
+              className="route-card"
+              aria-labelledby="route-title"
+              aria-busy={isInitialLoading || isRouteLoading}
+            >
+              <div className="section-heading">
+                <p className="panel-label">Route compare</p>
+                <h3 id="route-title">Declared distance</h3>
+              </div>
+              <form onSubmit={submitRoute}>
+                <label>
+                  From
+                  <select
+                    value={fromCode}
+                    disabled={isInitialLoading || isRouteLoading || !network}
+                    onChange={(event) => setFromCode(event.target.value)}
+                  >
+                    {network?.stations.map((station) => (
+                      <option key={station.code} value={station.code}>
+                        {station.name} ({station.code})
+                      </option>
+                    ))}
+                  </select>
+                </label>
+                <label>
+                  To
+                  <select
+                    value={toCode}
+                    disabled={isInitialLoading || isRouteLoading || !network}
+                    onChange={(event) => setToCode(event.target.value)}
+                  >
+                    {network?.stations.map((station) => (
+                      <option key={station.code} value={station.code}>
+                        {station.name} ({station.code})
+                      </option>
+                    ))}
+                  </select>
+                </label>
+                <button
+                  className="route-button"
+                  type="submit"
+                  disabled={isInitialLoading || isRouteLoading || !network}
+                >
+                  {isRouteLoading ? "Calculating route…" : "Compare routes"}
+                </button>
+              </form>
+              {isRouteLoading && (
+                <p className="loading-copy" role="status">
+                  Calculating the declared-distance route.
+                </p>
+              )}
+              {routes.length > 0 ? (
+                <ol className="route-results">
+                  {routes.map((route, index) => (
+                    <li key={`${route.stations.join("-")}-${index}`}>
+                      <span>Option {index + 1}</span>
+                      <strong>{route.distance_km.toFixed(1)} km</strong>
+                      <p>{route.stations.join(" → ")}</p>
+                      <small>{route.explanation}</small>
+                      {route.steps.length > 0 && (
+                        <ul className="route-step-list" aria-label={`Evidence for route option ${index + 1}`}>
+                          {route.steps.map((step) => (
+                            <li key={`${step.section_id}-${step.from_code}-${step.to_code}`}>
+                              <p>
+                                {step.from_code} → {step.to_code} · {step.distance_km.toFixed(1)} km
+                              </p>
+                              <ProvenanceDetails provenance={step.provenance} />
+                            </li>
+                          ))}
+                        </ul>
+                      )}
+                    </li>
+                  ))}
+                </ol>
+              ) : (
+                <p className="empty-copy">Choose two stations to explain the available graph path.</p>
+              )}
+            </section>
+
+            <section className="filters" aria-labelledby="filters-title">
+              <div className="section-heading">
+                <p className="panel-label">Explore nodes</p>
+                <h3 id="filters-title">Find a station</h3>
+              </div>
+              <label>
+                Search station or code
+                <input
+                  type="search"
+                  placeholder="Try Delhi or NDLS"
+                  value={search}
+                  disabled={isInitialLoading || !network}
+                  onChange={(event) => setSearch(event.target.value)}
+                />
+              </label>
+              <div className="filter-row">
+                <label>
+                  State
+                  <select
+                    value={stateFilter}
+                    disabled={isInitialLoading || !network}
+                    onChange={(event) => setStateFilter(event.target.value)}
+                  >
+                    <option value="all">All states</option>
+                    {states.map((state) => (
+                      <option key={state} value={state}>
+                        {state}
+                      </option>
+                    ))}
+                  </select>
+                </label>
+                <label>
+                  Zone
+                  <select
+                    value={zoneFilter}
+                    disabled={isInitialLoading || !network}
+                    onChange={(event) => setZoneFilter(event.target.value)}
+                  >
+                    <option value="all">All zones</option>
+                    {zones.map((zone) => (
+                      <option key={zone} value={zone}>
+                        {zone}
+                      </option>
+                    ))}
+                  </select>
+                </label>
+              </div>
+              <ul className="station-list" aria-label="Filtered stations">
+                {filteredStations.map((station) => (
+                  <li key={station.code}>
+                    <button
+                      className={profile?.station.code === station.code ? "station-button is-selected" : "station-button"}
+                      type="button"
+                      onClick={() => void loadProfile(station.code)}
+                    >
+                      <span>{station.code}</span>
+                      <strong>{station.name}</strong>
+                      <small>{station.state.code} · {station.zone.code}</small>
+                    </button>
+                  </li>
+                ))}
+              </ul>
+            </section>
+          </aside>
+        </section>
+
+        <section
+          className="evidence-grid"
+          aria-label="Station profile and graph evidence"
+          aria-busy={isInitialLoading || isProfileLoading}
+        >
+          <article className="profile-card" aria-busy={isProfileLoading}>
+            <p className="panel-label">Station profile</p>
+            {profile ? (
+              <>
+                <div className="station-title">
+                  <h3>{profile.station.name}</h3>
+                  <span>{profile.station.code}</span>
+                </div>
+                <dl className="metric-list">
+                  <div>
+                    <dt>Connections</dt>
+                    <dd>{profile.metrics.in_degree + profile.metrics.out_degree}</dd>
+                  </div>
+                  <div>
+                    <dt>Corridor importance</dt>
+                    <dd>{profile.metrics.corridor_importance.toFixed(2)}</dd>
+                  </div>
+                  <div>
+                    <dt>Location</dt>
+                    <dd>{profile.station.state_code} / {profile.station.zone_code}</dd>
+                  </div>
+                </dl>
+                <p className="formula-note">{profile.metrics.formula}</p>
+                <p className="limitation-note">{profile.metrics.limitation}</p>
+                <ProvenanceDetails provenance={profile.station.provenance} />
+              </>
+            ) : isProfileLoading || isInitialLoading ? (
+              <p className="loading-copy" role="status">
+                Loading selected station evidence.
+              </p>
+            ) : (
+              <p className="empty-copy">Select a station to inspect its graph-only profile.</p>
+            )}
+          </article>
+
+          <article className="evidence-card" aria-busy={isInitialLoading}>
+            <p className="panel-label">Evidence rail</p>
+            {metadata ? (
+              <>
+                <h3>Snapshot {metadata.dataset_version}</h3>
+                <dl className="evidence-list">
+                  <div><dt>Nodes</dt><dd>{metadata.statistics.station_count}</dd></div>
+                  <div><dt>Directed edges</dt><dd>{metadata.statistics.directed_edge_count}</dd></div>
+                  <div><dt>Source</dt><dd><a href={metadata.provenance.source_url}>{sourceUrl(metadata.provenance)}</a></dd></div>
+                  <div><dt>Licence</dt><dd>{metadata.provenance.license}</dd></div>
+                </dl>
+                <p className="checksum">Checksum · {metadata.graph_checksum.slice(0, 16)}…</p>
+                <p className="limitation-note">{metadata.coverage.limitation}</p>
+              </>
+            ) : isInitialLoading ? (
+              <p className="loading-copy" role="status">Loading snapshot evidence.</p>
+            ) : (
+              <p className="empty-copy">Snapshot evidence could not be loaded.</p>
+            )}
+          </article>
+        </section>
+      </main>
+      <footer>
+        <span>Railify Alpha · decision support only</span>
+        <a href="/docs">API documentation</a>
+      </footer>
+    </div>
+  );
+}
