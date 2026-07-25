@@ -1,4 +1,4 @@
-# Phase 1-4 data dictionary
+# Phase 1-6 data dictionary
 
 | Entity | Required identity | Purpose |
 |---|---|---|
@@ -18,6 +18,12 @@
 | Route result | ordered stations, sections, declared distance, provenance | Bounded shortest-path response, not a timetable route. |
 | Explorer filter | state/zone/search predicate | Browser-only view filter; it never expands API or graph coverage. |
 | Evidence rail | graph snapshot stats, checksum, source, licence | Visible user-facing provenance and scope reminder. |
+| RouteVariant / Trip / ServiceDay / StopTime | stable route/trip identifiers plus service date and stop sequence | GTFS-like schedule contracts for reproducible history. |
+| HistoricalEvent | service date, trip, station, delay minutes | Versioned, source-scoped delay observation. |
+| CapacitySnapshot | service date, section, observed/capacity units | Versioned capacity observation used for utilisation. |
+| Operational analytics | history checksum, formulae, uncertainty | Fixture-only density, utilisation, and bottleneck read model. |
+| ControlledEvent | provider event ID, timestamp, private payload | Internal-only connector payload; never a public API response. |
+| Connector status | state, provider label, retention, retry policy | Secret-free health surface for a controlled provider boundary. |
 
 The importer rejects duplicate station codes, duplicate section IDs, unknown section endpoints, invalid geometry types, and invalid source URLs. Valid imports use a canonical content hash, so re-importing identical data is idempotent.
 
@@ -28,3 +34,13 @@ Routing minimises declared section distance and uses stable edge identifiers to 
 Station search and nearby lookup use bounded offset pagination. Responses state the requested `offset` and `limit`, and provide `next_offset` only when another page exists in the declared snapshot.
 
 The explorer uses only station coordinates and section links from the declared snapshot. Its interactive map is a bounded visualisation, not a base map or national graph. State and zone controls filter currently loaded nodes; they do not claim complete state or zone coverage.
+
+Phase 5 history is currently a synthetic fixture. Section utilisation is total
+observed units divided by total declared capacity units. Station density is the
+mean of normalised scheduled-stop count, mean delay, and adjacent utilisation.
+Those values are illustrative fixture analytics, not operational truth.
+
+Phase 6 defaults to no controlled connector. The future worker boundary only
+accepts replay-safe event IDs, prunes private payloads on its retention window,
+and publishes status without payloads or credentials. An actual provider needs
+separate approval before implementation or configuration.

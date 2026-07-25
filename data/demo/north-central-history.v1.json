@@ -1,0 +1,39 @@
+{
+  "dataset": {
+    "dataset": {"id": "north-central-history", "name": "North Central synthetic history"},
+    "version": "1.0.0",
+    "classification": "derived",
+    "provenance": {
+      "source_name": "Railify synthetic Phase 5 fixture",
+      "source_url": "https://github.com/framesxsab/Railify",
+      "license": "CC0-1.0",
+      "retrieved_at": "2026-07-25T00:00:00Z",
+      "confidence": "synthetic test data; not operational evidence"
+    }
+  },
+  "route_variants": [{"id": "route:ndls-csb", "name": "NDLS to CSB demo"}],
+  "trips": [
+    {"id": "trip:ndls-csb-am", "route_variant_id": "route:ndls-csb"},
+    {"id": "trip:ndls-csb-pm", "route_variant_id": "route:ndls-csb"}
+  ],
+  "service_days": [
+    {"date": "2026-07-01", "trip_id": "trip:ndls-csb-am"},
+    {"date": "2026-07-01", "trip_id": "trip:ndls-csb-pm"}
+  ],
+  "stop_times": [
+    {"trip_id": "trip:ndls-csb-am", "station_code": "NDLS", "sequence": 1, "scheduled_time": "08:00"},
+    {"trip_id": "trip:ndls-csb-am", "station_code": "CSB", "sequence": 2, "scheduled_time": "08:05"},
+    {"trip_id": "trip:ndls-csb-pm", "station_code": "NDLS", "sequence": 1, "scheduled_time": "18:00"},
+    {"trip_id": "trip:ndls-csb-pm", "station_code": "CSB", "sequence": 2, "scheduled_time": "18:05"}
+  ],
+  "events": [
+    {"service_date": "2026-07-01", "trip_id": "trip:ndls-csb-am", "station_code": "NDLS", "delay_minutes": 2},
+    {"service_date": "2026-07-01", "trip_id": "trip:ndls-csb-am", "station_code": "CSB", "delay_minutes": 5},
+    {"service_date": "2026-07-01", "trip_id": "trip:ndls-csb-pm", "station_code": "NDLS", "delay_minutes": 1},
+    {"service_date": "2026-07-01", "trip_id": "trip:ndls-csb-pm", "station_code": "CSB", "delay_minutes": 7}
+  ],
+  "capacity_snapshots": [
+    {"service_date": "2026-07-01", "section_id": "section:NDLS-CSB", "observed_units": 8, "capacity_units": 10},
+    {"service_date": "2026-07-01", "section_id": "section:NDLS-CSB", "observed_units": 7, "capacity_units": 10}
+  ]
+}

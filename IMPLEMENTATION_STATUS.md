@@ -2,8 +2,9 @@
 
 ## Current phase
 
-Phase 4 is implemented and locally verified in this working tree. Alpha-release
-acceptance remains open; this status is not a claim of a deployed public release.
+Phase 6 is implemented and locally verified in this working tree. Alpha-release
+acceptance remains open; history is synthetic and the controlled-data connector
+is disabled by default, so this is not a claim of live operational coverage.
 
 ## Completed
 
@@ -24,6 +25,23 @@ acceptance remains open; this status is not a claim of a deployed public release
 - A locked multi-stage Docker image builds successfully, runs as non-root, reports healthy, serves `/`, `/api/health`, and `/api/ready`, and packages the frontend from `frontend/dist` rather than source-tree generated assets.
 - The local route benchmark on Windows 11 / Python 3.14.3 measured 100 bounded requests at p50 1.409 ms and p95 2.629 ms. This is fixture-only evidence, not a national or production latency claim.
 - A real-browser snapshot on the final source-build layout showed the rendered explorer, interactive map controls, bounded-coverage notice, station profile, and station provenance. The browser runner was unable to complete a later post-search snapshot because the environment exhausted external tool usage, not because of an application error.
+- Phase 5 provides versioned GTFS-like `RouteVariant`, `Trip`, `ServiceDay`, and
+  `StopTime` contracts alongside versioned historical event and capacity snapshots.
+  The reproducible synthetic fixture drives section utilisation, station density,
+  bottleneck ranking, delay summaries, and a visible explorer analytics card.
+- Phase 5 analytics expose a dataset version, deterministic history checksum,
+  formulas, and explicit low-confidence fixture limitations through
+  `/api/analytics/summary` and `/api/analytics/stations/{code}`.
+- Phase 5 local verification passed: Python Ruff/mypy, pytest (37 passed), and
+  frontend lint/build.
+- A fresh rendered-browser smoke verified the explorer, route result, station
+  selection, and visible Phase 5 analytics fixture card on the local source build.
+- Phase 6 provides a disabled-by-default controlled connector boundary with a
+  secret-free status endpoint, bounded exponential retry policy, replay-safe
+  event deduplication, and bounded retention pruning. No provider integration or
+  controlled response is implemented, stored in source, or exposed publicly.
+- Phase 6 local verification passed: Python Ruff/mypy, pytest (42 passed),
+  frontend lint/build, and Compose configuration.
 
 ## Open verification and release gates
 
@@ -40,4 +58,6 @@ acceptance remains open; this status is not a claim of a deployed public release
 
 ## Next phase
 
-Close the Phase 4 Alpha verification gates above before beginning Phase 5 operational analytics and historical-data contracts.
+Close the remaining Alpha gates, especially an axe-core audit, `pip-audit`, a
+clean-clone run, and deployment/rollback proof. Phase 7 forecasting must stay
+offline and fixture-backed until reproducible approved history exists.

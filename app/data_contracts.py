@@ -122,6 +122,69 @@ class ImportBundle(BaseModel):
     sections: list[Section] = Field(min_length=1)
 
 
+class RouteVariant(BaseModel):
+    id: str = Field(pattern=r"^route:[a-z0-9-]{3,63}$")
+    name: str = Field(min_length=1)
+
+
+class Trip(BaseModel):
+    id: str = Field(pattern=r"^trip:[a-z0-9-]{3,63}$")
+    route_variant_id: str = Field(pattern=r"^route:[a-z0-9-]{3,63}$")
+
+
+class ServiceDay(BaseModel):
+    date: str = Field(pattern=r"^\d{4}-\d{2}-\d{2}$")
+    trip_id: str = Field(pattern=r"^trip:[a-z0-9-]{3,63}$")
+
+
+class StopTime(BaseModel):
+    trip_id: str = Field(pattern=r"^trip:[a-z0-9-]{3,63}$")
+    station_code: str = Field(pattern=r"^[A-Z0-9]{2,8}$")
+    sequence: int = Field(ge=1)
+    scheduled_time: str = Field(pattern=r"^([01]\d|2[0-3]):[0-5]\d$")
+
+
+class HistoricalEvent(BaseModel):
+    service_date: str = Field(pattern=r"^\d{4}-\d{2}-\d{2}$")
+    trip_id: str = Field(pattern=r"^trip:[a-z0-9-]{3,63}$")
+    station_code: str = Field(pattern=r"^[A-Z0-9]{2,8}$")
+    delay_minutes: float = Field(ge=0)
+
+
+class CapacitySnapshot(BaseModel):
+    service_date: str = Field(pattern=r"^\d{4}-\d{2}-\d{2}$")
+    section_id: str = Field(pattern=r"^section:[A-Z0-9]{2,8}-[A-Z0-9]{2,8}$")
+    observed_units: float = Field(ge=0)
+    capacity_units: float = Field(gt=0)
+
+
+class OperationalHistory(BaseModel):
+    """Small, versioned history fixture used before approved operational ingestion exists."""
+
+    dataset: DatasetVersion
+    route_variants: list[RouteVariant] = Field(min_length=1)
+    trips: list[Trip] = Field(min_length=1)
+    service_days: list[ServiceDay] = Field(min_length=1)
+    stop_times: list[StopTime] = Field(min_length=2)
+    events: list[HistoricalEvent] = Field(min_length=1)
+    capacity_snapshots: list[CapacitySnapshot] = Field(min_length=1)
+
+    @model_validator(mode="after")
+    def references_are_declared(self) -> OperationalHistory:
+        route_ids = {route.id for route in self.route_variants}
+        trip_ids = {trip.id for trip in self.trips}
+        if {trip.route_variant_id for trip in self.trips} - route_ids:
+            raise ValueError("trip references an unknown route variant")
+        for records, label in (
+            (self.service_days, "service day"),
+            (self.stop_times, "stop time"),
+            (self.events, "event"),
+        ):
+            if {record.trip_id for record in records} - trip_ids:
+                raise ValueError(f"{label} references an unknown trip")
+        return self
+
+
 class ValidationIssue(BaseModel):
     severity: Severity
     code: str
@@ -208,3 +271,7 @@ class ImportRegistry:
 
 def load_bundle(path: Path) -> ImportBundle:
     return ImportBundle.model_validate(json.loads(path.read_text(encoding="utf-8")))
+
+
+def load_operational_history(path: Path) -> OperationalHistory:
+    return OperationalHistory.model_validate(json.loads(path.read_text(encoding="utf-8")))

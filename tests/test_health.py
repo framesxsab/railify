@@ -20,7 +20,7 @@ def test_health_reports_service_state() -> None:
     response = TestClient(app).get("/api/health")
 
     assert response.status_code == 200
-    assert response.json() == {"status": "ok", "service": "railify", "phase": "4"}
+    assert response.json() == {"status": "ok", "service": "railify", "phase": "5"}
     for header, value in SECURITY_HEADERS.items():
         assert response.headers[header] == value
 
@@ -145,3 +145,24 @@ def test_unknown_host_is_rejected() -> None:
     response = TestClient(app).get("/api/health", headers={"host": "untrusted.example"})
 
     assert response.status_code == 400
+
+
+def test_operational_analytics_exposes_fixture_limits_and_station_density() -> None:
+    client = TestClient(app)
+
+    summary = client.get("/api/analytics/summary")
+    station = client.get("/api/analytics/stations/CSB")
+
+    assert summary.status_code == 200
+    assert summary.json()["coverage"]["label"] == "synthetic bounded history"
+    assert summary.json()["section_utilisation"][0]["utilisation"] == 0.75
+    assert station.status_code == 200
+    assert station.json()["station_code"] == "CSB"
+
+
+def test_connector_status_is_safe_and_disabled_by_default() -> None:
+    response = TestClient(app).get("/api/connectors/status")
+
+    assert response.status_code == 200
+    assert response.json()["state"] == "disabled"
+    assert response.json()["provider"] is None

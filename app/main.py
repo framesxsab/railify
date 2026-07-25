@@ -14,6 +14,7 @@ from starlette.middleware.base import RequestResponseEndpoint
 from starlette.middleware.trustedhost import TrustedHostMiddleware
 from starlette.responses import Response
 
+from app.connectors import ConnectorState, default_connector_status
 from app.data_contracts import (
     DatasetVersion,
     Provenance,
@@ -21,10 +22,12 @@ from app.data_contracts import (
     Station,
     ValidationIssue,
     load_bundle,
+    load_operational_history,
     validate_bundle,
 )
 from app.graph_intelligence import RouteNotFoundError, RouteResult
 from app.graph_snapshots import GraphNode, GraphStatistics
+from app.operational_analytics import OperationalAnalytics
 from app.runtime import load_declared_graph
 
 APP_DIR = Path(__file__).parent
@@ -43,6 +46,9 @@ LOADED_DEMO_GRAPH = load_declared_graph(
     PROJECT_ROOT / "data" / "manifests" / "north-central-demo.graph.v1.json",
 )
 DEMO_GRAPH = LOADED_DEMO_GRAPH.intelligence
+OPERATIONAL_ANALYTICS = OperationalAnalytics(
+    load_operational_history(PROJECT_ROOT / "data" / "demo" / "north-central-history.v1.json")
+)
 request_times: dict[str, deque[float]] = defaultdict(deque)
 ALLOWED_HOSTS = tuple(
     host.strip()
@@ -56,7 +62,7 @@ if not ALLOWED_HOSTS:
 class HealthResponse(BaseModel):
     status: Literal["ok"]
     service: Literal["railify"]
-    phase: Literal["4"]
+    phase: Literal["5"]
 
 
 class ReadinessResponse(BaseModel):
@@ -136,6 +142,60 @@ class RouteQueryResponse(BaseModel):
     coverage: CoverageResponse
 
 
+class OperationalMethodologyResponse(BaseModel):
+    section_utilisation: str
+    station_density: str
+    uncertainty: str
+
+
+class SectionUtilisationResponse(BaseModel):
+    section_id: str
+    observed_units: float
+    capacity_units: float
+    utilisation: float
+
+
+class StationDensityResponse(BaseModel):
+    station_code: str
+    scheduled_stop_count: int
+    mean_delay_minutes: float
+    adjacent_utilisation: float
+    density_score: float
+
+
+class BottleneckResponse(BaseModel):
+    kind: Literal["section", "station"]
+    id: str
+    score: float
+    reason: str
+
+
+class OperationalAnalyticsResponse(BaseModel):
+    dataset_id: str
+    dataset_version: str
+    history_checksum: str
+    coverage: CoverageResponse
+    methodology: OperationalMethodologyResponse
+    section_utilisation: list[SectionUtilisationResponse]
+    station_density: list[StationDensityResponse]
+    bottlenecks: list[BottleneckResponse]
+
+
+class RetryPolicyResponse(BaseModel):
+    max_attempts: int
+    initial_delay_seconds: int
+    max_delay_seconds: int
+
+
+class ConnectorStatusResponse(BaseModel):
+    state: ConnectorState
+    provider: str | None
+    retention_minutes: int
+    retry_policy: RetryPolicyResponse
+    detail: str
+    last_success_at: str | None
+
+
 SECURITY_HEADERS = {
     "Content-Security-Policy": (
         "default-src 'self'; base-uri 'self'; form-action 'self'; frame-ancestors 'none'; "
@@ -208,7 +268,7 @@ async def enforce_public_api_limits_and_log(
 
 @app.get("/api/health", tags=["operations"], response_model=HealthResponse)
 def health() -> HealthResponse:
-    return HealthResponse(status="ok", service="railify", phase="4")
+    return HealthResponse(status="ok", service="railify", phase="5")
 
 
 @app.get("/api/ready", tags=["operations"], response_model=ReadinessResponse)
@@ -296,6 +356,53 @@ def route_query(
     return RouteQueryResponse(
         routes=routes,
         coverage=CoverageResponse.model_validate(DEMO_GRAPH.metadata()["coverage"]),
+    )
+
+
+@app.get(
+    "/api/analytics/summary",
+    tags=["analytics"],
+    response_model=OperationalAnalyticsResponse,
+)
+def analytics_summary() -> OperationalAnalyticsResponse:
+    return OperationalAnalyticsResponse.model_validate(OPERATIONAL_ANALYTICS.summary())
+
+
+@app.get(
+    "/api/analytics/stations/{code}",
+    tags=["analytics"],
+    response_model=StationDensityResponse,
+)
+def station_analytics(
+    code: str = FastAPIPath(min_length=2, max_length=8, pattern=r"^[A-Za-z0-9]+$")
+) -> StationDensityResponse:
+    station = next(
+        (
+            record
+            for record in OPERATIONAL_ANALYTICS.station_density()
+            if record["station_code"] == code.upper()
+        ),
+        None,
+    )
+    if station is None:
+        raise HTTPException(status_code=404, detail="station has no declared historical fixture")
+    return StationDensityResponse.model_validate(station)
+
+
+@app.get("/api/connectors/status", tags=["operations"], response_model=ConnectorStatusResponse)
+def connector_status() -> ConnectorStatusResponse:
+    status = default_connector_status()
+    return ConnectorStatusResponse(
+        state=status.state,
+        provider=status.provider,
+        retention_minutes=status.retention_minutes,
+        retry_policy=RetryPolicyResponse(
+            max_attempts=status.retry_policy.max_attempts,
+            initial_delay_seconds=status.retry_policy.initial_delay_seconds,
+            max_delay_seconds=status.retry_policy.max_delay_seconds,
+        ),
+        detail=status.detail,
+        last_success_at=status.last_success_at.isoformat() if status.last_success_at else None,
     )
 
 

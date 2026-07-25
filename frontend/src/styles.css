@@ -112,7 +112,8 @@ input::placeholder { color: #718fa2; }
 .station-button > small { color: #89a7b7; font-size: 0.7rem; }
 
 .evidence-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; margin: 18px 0 54px; }
-.profile-card, .evidence-card { border-top: 2px solid #35637d; background: #0b1926; }
+.profile-card, .evidence-card, .analytics-card { border-top: 2px solid #35637d; background: #0b1926; }
+.analytics-card { margin: 18px 0; padding: 20px; }
 .station-title { display: flex; gap: 10px; align-items: baseline; margin-top: 14px; }
 .station-title h3, .evidence-card h3 { font-size: 1.3rem; font-weight: 720; letter-spacing: -0.025em; }
 .station-title span { color: #f4b84b; font-family: "SFMono-Regular", Consolas, monospace; font-size: 0.78rem; }
@@ -126,6 +127,7 @@ dt { color: #86a7b9; font-size: 0.68rem; font-weight: 700; letter-spacing: 0.08e
 dd { margin: 4px 0 0; color: #e7f3fa; font-size: 0.9rem; }
 .formula-note, .limitation-note { margin-bottom: 8px; color: #a8bfcc; font-size: 0.78rem; line-height: 1.5; }
 .limitation-note { color: #f1c977; }
+.connector-note { margin: 12px 0 0; color: #89a7b7; font-size: 0.78rem; line-height: 1.5; }
 .checksum { overflow-wrap: anywhere; color: #7f9dab; font-family: "SFMono-Regular", Consolas, monospace; font-size: 0.72rem; }
 
 footer { display: flex; justify-content: space-between; padding: 20px 0 34px; color: #809baa; border-top: 1px solid rgba(173, 214, 239, 0.14); font-size: 0.78rem; }
@@ -142,7 +144,7 @@ footer { display: flex; justify-content: space-between; padding: 20px 0 34px; co
   .topbar { min-height: 80px; }
   .coverage-status { max-width: 12rem; text-align: right; }
   h1 { font-size: 1.75rem; }
-  .map-panel-head, .control-rail, .profile-card, .evidence-card { padding: 15px; }
+  .map-panel-head, .control-rail, .profile-card, .evidence-card, .analytics-card { padding: 15px; }
   .route-card form, .metric-list, .provenance-list { grid-template-columns: 1fr; }
   .rail-map { height: 360px; }
   .map-footnote { padding: 12px 15px; }

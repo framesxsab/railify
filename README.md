@@ -3,9 +3,9 @@
 Open-source graph intelligence for Indian Railways: reproducible station and
 section graphs, explainable routing, and provenance-aware analytics.
 
-> Status: pre-release Phase 4 graph explorer with a bounded demo corridor. No
-> source-derived national network, live operational data, delay forecasts, or
-> planning recommendations are shipped yet.
+> Status: pre-release Phase 5 graph explorer with bounded graph and synthetic
+> history fixtures. No source-derived national network, live operational data,
+> delay forecasts, or planning recommendations are shipped yet.
 
 ## Run locally
 
@@ -74,6 +74,21 @@ links in Railify's declared snapshot. It provides station search, state/zone
 filters, profiles, route comparison, record-level source evidence, keyboard
 focus, and clear loading/error states. It intentionally loads no external map
 tiles, so it cannot imply broader geographic coverage than the fixture.
+
+## Operational analytics fixture
+
+`GET /api/analytics/summary` derives section utilisation, station density, and
+bottleneck rankings from the versioned `north-central-history.v1.json` fixture.
+It returns the input checksum, formulae, and uncertainty notice. The fixture is
+synthetic, bounded to the demo corridor, and is not live railway history or a
+representative operational sample.
+
+## Controlled connector boundary
+
+`GET /api/connectors/status` is disabled by default. It exposes only connector
+state, retention and retry policy; it never returns credentials or controlled
+payloads. No approved provider integration ships in this repository, so static
+graph and synthetic-history functionality remains the default deployment.
 
 For frontend development, run the API in one terminal and Vite in another:
 

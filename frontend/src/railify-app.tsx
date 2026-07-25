@@ -69,6 +69,15 @@ type Route = {
     provenance: Provenance;
   }>;
 };
+type OperationalSummary = {
+  dataset_version: string;
+  coverage: { label: string; limitation: string };
+  methodology: { section_utilisation: string; station_density: string; uncertainty: string };
+  section_utilisation: Array<{ section_id: string; utilisation: number }>;
+  station_density: Array<{ station_code: string; density_score: number; mean_delay_minutes: number }>;
+  bottlenecks: Array<{ kind: string; id: string; score: number; reason: string }>;
+};
+type ConnectorStatus = { state: string; detail: string; retention_minutes: number };
 
 async function getJson<T>(path: string): Promise<T> {
   const response = await fetch(path);
@@ -117,6 +126,8 @@ function ProvenanceDetails({ provenance }: { provenance: Provenance }) {
 export function App() {
   const [network, setNetwork] = useState<Network | null>(null);
   const [metadata, setMetadata] = useState<GraphMetadata | null>(null);
+  const [analytics, setAnalytics] = useState<OperationalSummary | null>(null);
+  const [connector, setConnector] = useState<ConnectorStatus | null>(null);
   const [profile, setProfile] = useState<StationProfile | null>(null);
   const [fromCode, setFromCode] = useState("NDLS");
   const [toCode, setToCode] = useState("CSB");
@@ -146,11 +157,18 @@ export function App() {
 
   useEffect(() => {
     let isCurrent = true;
-    void Promise.all([getJson<Network>("/api/network/demo"), getJson<GraphMetadata>("/api/graph")])
-      .then(([nextNetwork, nextMetadata]) => {
+    void Promise.all([
+      getJson<Network>("/api/network/demo"),
+      getJson<GraphMetadata>("/api/graph"),
+      getJson<OperationalSummary>("/api/analytics/summary"),
+      getJson<ConnectorStatus>("/api/connectors/status"),
+    ])
+      .then(([nextNetwork, nextMetadata, nextAnalytics, nextConnector]) => {
         if (!isCurrent) return;
         setNetwork(nextNetwork);
         setMetadata(nextMetadata);
+        setAnalytics(nextAnalytics);
+        setConnector(nextConnector);
         setMessage("Declared demo graph ready. Select a station or compare a route.");
         void loadProfile(nextNetwork.stations[0]?.code ?? "NDLS");
       })
@@ -411,6 +429,36 @@ export function App() {
               </ul>
             </section>
           </aside>
+        </section>
+
+        <section className="analytics-card" aria-label="Synthetic operational analytics">
+          <div className="section-heading">
+            <p className="panel-label">Phase 5 analytics</p>
+            <h3>Reproducible history fixture</h3>
+          </div>
+          {analytics ? (
+            <>
+              <p className="limitation-note">{analytics.coverage.limitation}</p>
+              <dl className="evidence-list">
+                <div><dt>Utilisation</dt><dd>{((analytics.section_utilisation[0]?.utilisation ?? 0) * 100).toFixed(0)}%</dd></div>
+                <div><dt>Top bottleneck</dt><dd>{analytics.bottlenecks[0]?.id ?? "None"}</dd></div>
+                <div><dt>Delay ribbon</dt><dd>{analytics.station_density[0]?.station_code ?? "None"} · {analytics.station_density[0]?.mean_delay_minutes.toFixed(1) ?? "0.0"} min</dd></div>
+                <div><dt>History version</dt><dd>{analytics.dataset_version}</dd></div>
+              </dl>
+              <p className="formula-note">Utilisation: {analytics.methodology.section_utilisation}.</p>
+              <p className="formula-note">Density: {analytics.methodology.station_density}.</p>
+              <p className="limitation-note">{analytics.methodology.uncertainty}</p>
+              {connector && (
+                <p className="connector-note">
+                  Live connector: {connector.state}. {connector.detail} Retention policy: {connector.retention_minutes} minutes.
+                </p>
+              )}
+            </>
+          ) : isInitialLoading ? (
+            <p className="loading-copy" role="status">Loading declared history.</p>
+          ) : (
+            <p className="empty-copy">Operational fixture could not be loaded.</p>
+          )}
         </section>
 
         <section
