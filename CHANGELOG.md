@@ -27,3 +27,5 @@
 - National graph pipeline foundation: locked pyosmium data-build tooling,
   checksum-pinned OSM/station-master import, station coverage and snap gates,
   deterministic track compression, and explicit unknown-gauge handling.
+- Release verification: machine-readable live endpoint, deployment-mode,
+  dataset/checksum, HTTPS/HSTS, and security-header proof.

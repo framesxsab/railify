@@ -28,6 +28,20 @@ Run browser route, station, analytics, and scenario smoke plus an axe-core audit
 against the built image before publishing. Confirm `/api/health`, `/api/ready`,
 and security headers from the deployed hostname.
 
+Capture machine-readable live release evidence:
+
+```powershell
+uv run python scripts/verify_deployment.py `
+  --base-url https://railify.example `
+  --expected-dataset-id india-approved `
+  --expected-graph-checksum "<checksum from approved build>"
+```
+
+Production verification refuses HTTP, local deployment mode, synthetic inputs,
+dataset/checksum drift, non-200 health/readiness/graph/homepage responses, and
+missing CSP, permissions, referrer, MIME, frame, or HSTS headers. Save emitted
+JSON with release records. `--allow-local` exists only for local smoke proof.
+
 ## Production mode
 
 Set `RAILIFY_DEPLOYMENT_MODE=production`, list only deployed hostnames in

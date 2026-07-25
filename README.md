@@ -52,6 +52,8 @@ Read [implementation plan](docs/IMPLEMENTATION_PLAN.md),
 [OSM import runbook](data/OSM_IMPORT.md), and
 [contributing guide](CONTRIBUTING.md). Maintainers: see the
 [operations runbook](docs/OPERATIONS.md) and [SBOM instructions](docs/SBOM.md).
+Use `scripts/verify_deployment.py` to capture live dataset, checksum, endpoint,
+and security-header evidence from a release.
 
 ## Declared graph API
 
