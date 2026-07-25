@@ -153,5 +153,12 @@ export function RailMap({ network, stations, selectedCode, onSelect }: RailMapPr
     if (current) applyStationSelection(current, selectedCode);
   }, [selectedCode]);
 
-  return <div className="rail-map" ref={mapNode} aria-label="Interactive declared railway corridor map" />;
+  return (
+    <div
+      className="rail-map"
+      ref={mapNode}
+      role="region"
+      aria-label="Interactive declared railway corridor map"
+    />
+  );
 }

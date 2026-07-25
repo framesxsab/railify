@@ -57,6 +57,8 @@ is disabled by default, so this is not a claim of live operational coverage.
 - Frontend `npm audit` reported no vulnerabilities after upgrading the ESLint
   chain; the upgraded rules exposed and fixed a render-time MapLibre callback-ref
   mutation. A clean-clone run now supports the documented pre-build `503` state.
+- A local axe-core 4.12.1 audit of the built explorer completed with zero
+  accessibility violations using a Chrome 150-matched driver.
 
 ## Open verification and release gates
 
