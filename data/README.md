@@ -26,5 +26,5 @@ Railify present national geographic network coverage.
 
 Reviewed canonical inputs can be prepared with
 `scripts/prepare_graph_release.py`; see [graph build declarations](MANIFESTS.md).
-The command creates checksum-pinned proof but does not approve a source or
-convert raw OSM PBF data by itself.
+Raw OSM PBF plus reviewed station identities can first be converted using the
+[OSM import runbook](OSM_IMPORT.md). Neither command approves a source.

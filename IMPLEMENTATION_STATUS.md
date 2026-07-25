@@ -53,7 +53,7 @@ a disabled controlled-data connector are not live operational coverage.
 - Phase 9 adds operations/release, backup/restore, rollback, and SBOM-generation
   documentation tied to the locked manifests and bounded default deployment.
 - Phase 9 local verification passed: `pip-audit` reported no known
-  vulnerabilities after upgrading locked pytest to 9.1.1; pytest (56 passed),
+  vulnerabilities after upgrading locked pytest to 9.1.1; pytest (61 passed),
   Ruff, mypy, frontend lint/build, and Compose configuration also passed.
 - Frontend `npm audit` reported no vulnerabilities after upgrading the ESLint
   chain; the upgraded rules exposed and fixed a render-time MapLibre callback-ref
@@ -76,6 +76,11 @@ a disabled controlled-data connector are not live operational coverage.
   topology/provenance, refuses synthetic operational inputs and overwrites, and
   emits checksum-pinned graph/manifest proof. Ignored runtime data mounts
   read-only through Compose.
+- A data-build-only pyosmium importer now checksum-verifies OSM and reviewed
+  station-master inputs, reconciles station codes, uses disk-backed node
+  locations, compresses track topology into adjacent-station sections, and
+  fails on insufficient coverage, ambiguity, disconnection, or geometry drift.
+  Missing/mixed gauge remains `unknown` and blocks operational release.
 
 ## Open verification and release gates
 
@@ -87,8 +92,8 @@ a disabled controlled-data connector are not live operational coverage.
   input plus an approved operational-data provider; neither is shipped or faked.
 - Phase 2 nationwide static-graph coverage and Phase 4 public Alpha deployment
   remain incomplete; later-phase code does not waive those earlier exit gates.
-- Raw national OSM PBF-to-canonical transformation remains unimplemented; the
-  release preparer intentionally accepts only already reviewed canonical input.
+- No pinned national extract or approved national station master is present, so
+  the importer has fixture proof but no national-scale coverage evidence yet.
 - Repository is private, so GitHub private vulnerability reporting is unavailable.
   The monitored contact in `SECURITY.md` is the current reporting path.
 
@@ -98,6 +103,6 @@ a disabled controlled-data connector are not live operational coverage.
 
 ## Next phase
 
-Implement and verify a pinned OSM PBF-to-canonical transform, then deploy to an
-approved backend host and collect live health/header/rollback plus
-stakeholder-acceptance proof.
+Run the pinned importer against an approved national station master and dated
+India extract, review its coverage/quality report, then deploy to an approved
+backend host and collect live health/header/rollback plus acceptance proof.

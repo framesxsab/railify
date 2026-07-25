@@ -24,3 +24,6 @@
   manifests, fail-closed production startup, HSTS, and hardened Compose runtime.
 - Approved-data onboarding: canonical bundle validation, checksum-pinned graph
   release preparation, overwrite protection, and read-only ignored data mounts.
+- National graph pipeline foundation: locked pyosmium data-build tooling,
+  checksum-pinned OSM/station-master import, station coverage and snap gates,
+  deterministic track compression, and explicit unknown-gauge handling.

@@ -48,7 +48,8 @@ history, or forecast inputs. The default remains `local`.
 - Build static, reproducible graph intelligence before live integrations or ML.
 
 Read [implementation plan](docs/IMPLEMENTATION_PLAN.md),
-[data policy](data/POLICY.md), [demo-data boundary](data/README.md), and
+[data policy](data/POLICY.md), [demo-data boundary](data/README.md),
+[OSM import runbook](data/OSM_IMPORT.md), and
 [contributing guide](CONTRIBUTING.md). Maintainers: see the
 [operations runbook](docs/OPERATIONS.md) and [SBOM instructions](docs/SBOM.md).
 
@@ -99,6 +100,11 @@ Use `scripts/prepare_graph_release.py` to validate a reviewed canonical bundle
 and generate its checksum-pinned graph plus manifest. Approved non-committed
 inputs belong under ignored `data/local/`; Compose mounts `RAILIFY_DATA_DIR`
 read-only at `/app/data/local`.
+
+`scripts/import_osm_network.py` creates that canonical bundle from a
+checksum-pinned OSM extract and reviewed station-master CSV. It preserves
+unknown gauge, enforces a station-coverage gate, and does not turn open
+geography into operational authority.
 
 ## Controlled connector boundary
 

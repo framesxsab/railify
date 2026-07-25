@@ -23,6 +23,7 @@ class Gauge(StrEnum):
     BROAD = "broad"
     METER = "meter"
     NARROW = "narrow"
+    UNKNOWN = "unknown"
 
 
 class Direction(StrEnum):
@@ -249,6 +250,15 @@ def validate_bundle(bundle: ImportBundle) -> ValidationReport:
                     severity=Severity.ERROR,
                     code="unknown_section_endpoint",
                     message=f"section references unknown station code(s): {', '.join(missing)}",
+                    record_id=section.id,
+                )
+            )
+        if section.gauge is Gauge.UNKNOWN:
+            issues.append(
+                ValidationIssue(
+                    severity=Severity.WARNING,
+                    code="unknown_section_gauge",
+                    message="section gauge requires source review",
                     record_id=section.id,
                 )
             )

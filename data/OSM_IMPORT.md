@@ -1,0 +1,74 @@
+# OSM network import
+
+Railify can convert a pinned OpenStreetMap extract plus a reviewed station
+master into its canonical graph bundle. This is a physical-topology starting
+point, not operational authority.
+
+## Sources and licence
+
+- Use a dated Geofabrik India or zonal `.osm.pbf` extract, never an unpinned
+  `latest` URL. Geofabrik publishes India and zonal extracts derived from
+  OpenStreetMap: <https://download.geofabrik.de/asia/india.html>.
+- OpenStreetMap data is ODbL-1.0 and requires attribution and share-alike
+  handling for distributed derived databases:
+  <https://www.openstreetmap.org/copyright>.
+- Supply a separately reviewed station-master CSV. The Ministry of Railways
+  catalog at <https://www.data.gov.in/catalog/railway-station> is a possible
+  source lead, not automatic approval; verify currency, fields, access terms,
+  and identity coverage before use.
+
+Never commit controlled source files. Put local reviewed inputs under
+`data/local/`.
+
+## Station-master schema
+
+```csv
+code,name,state_code,state_name,zone_code,zone_name
+NDLS,New Delhi,DL,Delhi,NR,Northern Railway
+```
+
+Codes must be unique. OSM station nodes are matched by `ref`, `railway:ref`, or
+`uic_ref`; the station master remains the identity source.
+
+## Reproducible transform
+
+Install the data-build group and calculate both source hashes:
+
+```powershell
+uv sync --group data --frozen
+Get-FileHash data/local/india-260724.osm.pbf -Algorithm SHA256
+Get-FileHash data/local/stations.csv -Algorithm SHA256
+```
+
+Run the transform with those exact hashes:
+
+```powershell
+uv run --group data python scripts/import_osm_network.py `
+  --osm data/local/india-260724.osm.pbf `
+  --osm-sha256 "<64-character SHA256>" `
+  --station-master data/local/stations.csv `
+  --station-master-sha256 "<64-character SHA256>" `
+  --output data/local/india-network.v1.json `
+  --dataset-id india-osm-station-graph `
+  --dataset-name "India OSM railway graph with reviewed station identities" `
+  --dataset-version 1.0.0 `
+  --osm-source-url "https://download.geofabrik.de/asia/india-260724.osm.pbf" `
+  --station-source-name "Reviewed station master" `
+  --station-source-url "https://approved.example/stations" `
+  --station-source-license "reviewed licence identifier" `
+  --retrieved-at "2026-07-25T00:00:00Z"
+```
+
+Default station coverage gate is 100%, snap distance is 500 metres, and source
+checksums must match. Import uses a disk-backed node-location cache, keeps only
+supported railway ways, snaps reviewed station identities to track topology,
+and compresses intermediate track nodes into deterministic adjacent-station
+sections. Missing/ambiguous stations, disconnected results, geometry failures,
+and checksum drift fail closed.
+
+Unknown or mixed gauge is preserved as `unknown`; it is never guessed as broad
+gauge. Pilot manifests may retain review warnings. Operational release
+preparation requires zero validation issues and a separate approval reference.
+
+After review, run `scripts/prepare_graph_release.py` as documented in
+[graph build declarations](MANIFESTS.md).

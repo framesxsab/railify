@@ -8,7 +8,7 @@ from typing import Literal
 
 from pydantic import BaseModel, Field, model_validator
 
-from app.data_contracts import load_bundle
+from app.data_contracts import load_bundle, validate_bundle
 from app.graph_snapshots import (
     GraphBuildError,
     GraphSnapshot,
@@ -110,6 +110,12 @@ def prepare_graph_release(
     bundle = load_bundle(source)
     if use_scope == "operational" and bundle.dataset.synthetic:
         raise GraphBuildError("operational graph releases cannot use a synthetic dataset")
+    report = validate_bundle(bundle)
+    if use_scope == "operational" and report.issues:
+        issue_codes = ", ".join(issue.code for issue in report.issues)
+        raise GraphBuildError(
+            f"operational graph releases require zero validation issues: {issue_codes}"
+        )
     snapshot = build_graph_snapshot(bundle)
     declaration = GraphBuildDeclaration(
         id=declaration_id,

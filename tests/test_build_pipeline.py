@@ -141,3 +141,26 @@ def test_prepare_graph_release_requires_operational_approval(
             coverage_note="Approved operational coverage.",
             use_scope="operational",
         )
+
+
+def test_prepare_graph_release_rejects_operational_validation_warnings(
+    tmp_path: Path,
+) -> None:
+    source = write_bundle(tmp_path, synthetic=False)
+    source_path = tmp_path / source
+    payload = json.loads(source_path.read_text(encoding="utf-8"))
+    payload["sections"][0]["gauge"] = "unknown"
+    source_path.write_text(json.dumps(payload), encoding="utf-8")
+
+    with pytest.raises(GraphBuildError, match="unknown_section_gauge"):
+        prepare_graph_release(
+            tmp_path,
+            declaration_id="approved-network-v1",
+            input_path=source,
+            output_path="data/builds/approved-network.graph.json",
+            declaration_path="data/manifests/approved-network.json",
+            coverage_label="operational network",
+            coverage_note="Approved operational coverage.",
+            use_scope="operational",
+            approval_reference="IR-DATA-APPROVAL-1",
+        )
