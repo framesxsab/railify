@@ -17,6 +17,9 @@ dependencies = [
 data = [
     "osmium==4.3.1",
 ]
+forecast = [
+    "scikit-learn==1.9.0",
+]
 dev = [
   "httpx>=0.28,<1",
   "mypy>=1.15,<2",

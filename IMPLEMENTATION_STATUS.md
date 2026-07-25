@@ -45,17 +45,24 @@ a disabled controlled-data connector are not live operational coverage.
   controlled response is implemented, stored in source, or exposed publicly.
 - Phase 6 local verification passed: Python Ruff/mypy, pytest (42 passed),
   frontend lint/build, and Compose configuration.
-- Phase 7 provides a versioned synthetic train/holdout evaluation, historical
-  median and rolling-mean MAE, zone breakdown, and an explicit release gate.
-  The tied fixture candidate is correctly marked `not_released`; no prediction
-  endpoint presents a forecast as operational truth.
+- Phase 7 now provides time-ordered hourly station/section feature snapshots,
+  historical median, rolling mean, and deterministic gradient boosting,
+  zone/horizon MAE, regression error bins, a model card, and immutable
+  approval-gated registry promotion/rollback transitions.
+- Gradient boosting beats the historical-median fixture MAE (0.280468 versus
+  0.500000), but the candidate remains `not_released`, the registry has no
+  active model, and no prediction endpoint presents a forecast as operational
+  truth because the evidence is synthetic.
+- A current real-browser snapshot renders boosting/median/rolling MAE, both
+  forecast horizons, regression error-bin count, inactive registry state, and
+  the synthetic no-release limitation with zero console errors or warnings.
 - Phase 8 provides bounded immutable scenario estimates for new train load,
   maintenance capacity reductions, and hypothetical links. It returns baseline,
   estimate, deltas, and an input checksum without mutating graph/history data.
 - Phase 9 adds operations/release, backup/restore, rollback, and SBOM-generation
   documentation tied to the locked manifests and bounded default deployment.
 - Phase 9 local verification passed: `pip-audit` reported no known
-  vulnerabilities after upgrading locked pytest to 9.1.1; pytest (73 passed),
+  vulnerabilities after upgrading locked pytest to 9.1.1; pytest (77 passed),
   Ruff, mypy, frontend lint/build, and Compose configuration also passed.
 - Frontend `npm audit` reported no vulnerabilities after upgrading the ESLint
   chain; the upgraded rules exposed and fixed a render-time MapLibre callback-ref

@@ -128,9 +128,15 @@ graph and synthetic-history functionality remains the default deployment.
 
 ## Forecast evaluation
 
-`GET /api/forecasts/evaluation` compares historical-median and rolling-mean
-baselines on a versioned synthetic holdout. Candidates are not released unless
-they beat historical median; the shipped fixture candidate is `not_released`.
+`GET /api/forecasts/evaluation` compares historical-median, rolling-mean, and
+gradient-boosting baselines on a time-ordered synthetic holdout. It publishes
+zone/horizon MAE, regression error bins, model-card and inactive-registry
+evidence. The boosting baseline passes the fixture metric gate but remains
+`not_released` because synthetic evidence cannot authorize a model.
+
+Rebuild the checked-in evaluation with
+`uv run --group forecast python scripts/build_forecast_evaluation.py --force`.
+See the [model card](docs/FORECAST_MODEL_CARD.md).
 
 ## Scenario estimates
 

@@ -133,6 +133,8 @@ dd { margin: 4px 0 0; color: #e7f3fa; font-size: 0.9rem; }
 .formula-note, .limitation-note { margin-bottom: 8px; color: #a8bfcc; font-size: 0.78rem; line-height: 1.5; }
 .limitation-note { color: #f1c977; }
 .connector-note { margin: 12px 0 0; color: #89a7b7; font-size: 0.78rem; line-height: 1.5; }
+.forecast-evidence p { margin: 8px 0 0; }
+.forecast-evidence .evidence-list { margin-top: 10px; }
 .checksum { overflow-wrap: anywhere; color: #7f9dab; font-family: "SFMono-Regular", Consolas, monospace; font-size: 0.72rem; }
 
 footer { display: flex; justify-content: space-between; padding: 20px 0 34px; color: #809baa; border-top: 1px solid rgba(173, 214, 239, 0.14); font-size: 0.78rem; }

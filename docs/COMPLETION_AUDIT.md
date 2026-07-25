@@ -12,7 +12,7 @@ does not waive an earlier gate.
 | 4 | API-backed MapLibre explorer, accessibility audit, rendered route/scenario smoke | Local implementation met; deployed public Alpha proof missing |
 | 5 | Versioned schedule/history/capacity contracts and reproducible synthetic analytics | Met for the redistributable synthetic fixture |
 | 6 | Credential boundary, replay safety, retention, retry, staleness/status degradation | Boundary met; no provider integration is allowed until a provider is approved |
-| 7 | Median and rolling-mean holdout evaluation with zone results and release gate | Partial: hourly features, gradient boosting, horizon metrics, calibration UI, model card, and registry remain |
+| 7 | Time-ordered hourly station/section features, median/rolling/boosting evaluation, zone/horizon MAE, error bins, model card, and approved immutable registry transitions | Met for synthetic evaluation; metric gate passes but no model is active or released |
 | 8 | Immutable bounded new-train, maintenance, and new-link scenarios with guardrails | Met for fixture scenarios |
 | 9 | Locked build, security/a11y audits, runbooks, SBOM process, SLO targets, live verifier | Partial: live PostGIS drill, public deployment, rollback, deployed monitoring, independent acceptance, and licence review remain |
 

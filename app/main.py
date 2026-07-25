@@ -77,7 +77,7 @@ OPERATIONAL_HISTORY = load_operational_history(
 FORECAST_DATASET = load_forecast_evaluation(
     configured_project_path(
         "RAILIFY_FORECAST_EVALUATION_PATH",
-        "data/demo/north-central-forecast-evaluation.v1.json",
+        "data/demo/north-central-forecast-evaluation.v2.json",
     )
 )
 
@@ -325,6 +325,7 @@ class ConnectorStatusResponse(BaseModel):
 class ForecastMetricsResponse(BaseModel):
     historical_median_mae: float
     rolling_mean_mae: float
+    gradient_boosting_mae: float
     holdout_count: int | None = None
 
 
@@ -332,16 +333,52 @@ class ZoneForecastMetricsResponse(BaseModel):
     zone_code: str
     historical_median_mae: float
     rolling_mean_mae: float
+    gradient_boosting_mae: float
+
+
+class HorizonForecastMetricsResponse(BaseModel):
+    horizon_minutes: int
+    historical_median_mae: float
+    rolling_mean_mae: float
+    gradient_boosting_mae: float
+
+
+class ForecastCalibrationResponse(BaseModel):
+    lower_bound_minutes: int
+    upper_bound_minutes: int
+    count: int
+    mean_prediction_minutes: float
+    mean_actual_minutes: float
+    mae: float
+
+
+class ForecastRegistryModelResponse(BaseModel):
+    model_id: str
+    algorithm: str
+    status: str
+    training_data_checksum: str
+    model_card_path: str
+
+
+class ForecastRegistryResponse(BaseModel):
+    version: str
+    active_model_id: str | None
+    previous_model_id: str | None
+    models: list[ForecastRegistryModelResponse]
 
 
 class ForecastEvaluationResponse(BaseModel):
     dataset_id: str
     dataset_version: str
     candidate: str
-    release_status: Literal["candidate", "not_released"]
+    release_status: Literal["eligible_for_review", "not_released"]
+    metric_gate_passed: bool
     reason: str
     metrics: ForecastMetricsResponse
     by_zone: list[ZoneForecastMetricsResponse]
+    by_horizon: list[HorizonForecastMetricsResponse]
+    calibration: list[ForecastCalibrationResponse]
+    registry: ForecastRegistryResponse
     limitation: str
 
 

@@ -5,6 +5,7 @@ from __future__ import annotations
 import hashlib
 import json
 from dataclasses import dataclass, field
+from datetime import UTC, datetime
 from enum import StrEnum
 from pathlib import Path
 from typing import Literal
@@ -187,17 +188,115 @@ class OperationalHistory(BaseModel):
         return self
 
 
-class ForecastObservation(BaseModel):
+class ForecastFeatureSnapshot(BaseModel):
+    observed_at: str = Field(
+        pattern=r"^\d{4}-\d{2}-\d{2}T([01]\d|2[0-3]):00:00Z$"
+    )
     station_code: str = Field(pattern=r"^[A-Z0-9]{2,8}$")
+    section_id: str = Field(pattern=r"^section:[A-Z0-9]{2,8}-[A-Z0-9]{2,8}$")
     zone_code: str = Field(pattern=r"^[A-Z]{2,6}$")
     horizon_minutes: int = Field(gt=0, le=1_440)
+    scheduled_stops_lookback: int = Field(ge=0)
+    recent_mean_delay_minutes: float = Field(ge=0)
+    adjacent_utilisation: float = Field(ge=0, le=2)
     delay_minutes: float = Field(ge=0)
 
+    def timestamp(self) -> datetime:
+        return datetime.fromisoformat(self.observed_at.replace("Z", "+00:00")).astimezone(
+            UTC
+        )
 
-class ForecastEvaluationDataset(BaseModel):
+
+class ForecastFeatureDataset(BaseModel):
     dataset: DatasetVersion
-    train: list[ForecastObservation] = Field(min_length=2)
-    holdout: list[ForecastObservation] = Field(min_length=1)
+    train: list[ForecastFeatureSnapshot] = Field(min_length=8)
+    holdout: list[ForecastFeatureSnapshot] = Field(min_length=2)
+
+    @model_validator(mode="after")
+    def split_is_time_ordered(self) -> ForecastFeatureDataset:
+        if max(item.timestamp() for item in self.train) >= min(
+            item.timestamp() for item in self.holdout
+        ):
+            raise ValueError("forecast holdout must start after every training snapshot")
+        return self
+
+
+class ForecastPrediction(BaseModel):
+    observed_at: str
+    station_code: str
+    section_id: str
+    horizon_minutes: int
+    historical_median: float = Field(ge=0)
+    rolling_mean: float = Field(ge=0)
+    gradient_boosting: float = Field(ge=0)
+
+
+class ForecastModelRecord(BaseModel):
+    model_id: str = Field(pattern=r"^[a-z0-9][a-z0-9.-]{2,63}$")
+    algorithm: Literal["historical_median", "rolling_mean", "gradient_boosting"]
+    status: Literal["baseline", "evaluated", "eligible", "active", "retired"]
+    training_data_checksum: str = Field(pattern=r"^[a-f0-9]{64}$")
+    parameters: dict[str, str | int | float | bool]
+    model_card_path: str = Field(pattern=r"^docs/[A-Za-z0-9_./-]+\.md$")
+
+
+class ForecastModelRegistry(BaseModel):
+    version: str = Field(pattern=r"^\d+\.\d+\.\d+$")
+    dataset_id: str
+    active_model_id: str | None = None
+    previous_model_id: str | None = None
+    approval_reference: str | None = None
+    models: list[ForecastModelRecord] = Field(min_length=3)
+
+    @model_validator(mode="after")
+    def references_declared_models(self) -> ForecastModelRegistry:
+        model_ids = [model.model_id for model in self.models]
+        if len(model_ids) != len(set(model_ids)):
+            raise ValueError("forecast registry model IDs must be unique")
+        for reference in (self.active_model_id, self.previous_model_id):
+            if reference is not None and reference not in model_ids:
+                raise ValueError("forecast registry references an unknown model")
+        if self.active_model_id is not None and not self.approval_reference:
+            raise ValueError("an active forecast model requires approval_reference")
+        active_ids = [
+            model.model_id for model in self.models if model.status == "active"
+        ]
+        if active_ids != ([self.active_model_id] if self.active_model_id else []):
+            raise ValueError("forecast registry active status must match active_model_id")
+        return self
+
+
+class ForecastEvaluationDataset(ForecastFeatureDataset):
+    predictions: list[ForecastPrediction]
+    registry: ForecastModelRegistry
+
+    @model_validator(mode="after")
+    def predictions_and_registry_match_dataset(self) -> ForecastEvaluationDataset:
+        holdout_keys = {
+            (
+                item.observed_at,
+                item.station_code,
+                item.section_id,
+                item.horizon_minutes,
+            )
+            for item in self.holdout
+        }
+        prediction_keys = {
+            (
+                item.observed_at,
+                item.station_code,
+                item.section_id,
+                item.horizon_minutes,
+            )
+            for item in self.predictions
+        }
+        if prediction_keys != holdout_keys or len(self.predictions) != len(holdout_keys):
+            raise ValueError("forecast predictions must cover every holdout snapshot once")
+        if self.registry.dataset_id != self.dataset.dataset.id:
+            raise ValueError("forecast registry dataset ID must match the evaluation")
+        if self.dataset.synthetic and self.registry.active_model_id is not None:
+            raise ValueError("synthetic forecast data cannot have an active model")
+        return self
 
 
 class ValidationIssue(BaseModel):
@@ -307,3 +406,7 @@ def load_operational_history(path: Path) -> OperationalHistory:
 
 def load_forecast_evaluation(path: Path) -> ForecastEvaluationDataset:
     return ForecastEvaluationDataset.model_validate(json.loads(path.read_text(encoding="utf-8")))
+
+
+def load_forecast_features(path: Path) -> ForecastFeatureDataset:
+    return ForecastFeatureDataset.model_validate(json.loads(path.read_text(encoding="utf-8")))

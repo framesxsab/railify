@@ -25,8 +25,9 @@ configured, checksum-verified datasets.
 
 - `GET /api/analytics/summary` and
   `GET /api/analytics/stations/{code}`: versioned historical analytics.
-- `GET /api/forecasts/evaluation`: offline baseline evaluation; not a live
-  prediction endpoint.
+- `GET /api/forecasts/evaluation`: offline median/rolling/gradient-boosting
+  metrics by zone/horizon, regression error bins, and inactive registry
+  evidence; not a live prediction endpoint.
 - `POST /api/scenarios/evaluate`: immutable, bounded planning estimate.
 
 Pydantic response models in `app/main.py` are the source of truth. Invalid

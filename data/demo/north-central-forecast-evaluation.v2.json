@@ -1,0 +1,404 @@
+{
+  "dataset": {
+    "dataset": {
+      "id": "north-central-forecast-evaluation",
+      "name": "North Central synthetic hourly forecast features"
+    },
+    "version": "2.0.0",
+    "classification": "derived",
+    "synthetic": true,
+    "provenance": {
+      "source_name": "Railify synthetic Phase 7 hourly feature fixture",
+      "source_url": "https://github.com/framesxsab/Railify",
+      "license": "CC0-1.0",
+      "retrieved_at": "2026-07-25T00:00:00Z",
+      "confidence": "synthetic feature and target data; not operational evidence"
+    }
+  },
+  "train": [
+    {
+      "observed_at": "2026-07-01T06:00:00Z",
+      "station_code": "NDLS",
+      "section_id": "section:NDLS-CSB",
+      "zone_code": "NR",
+      "horizon_minutes": 30,
+      "scheduled_stops_lookback": 3,
+      "recent_mean_delay_minutes": 1.0,
+      "adjacent_utilisation": 0.55,
+      "delay_minutes": 1.0
+    },
+    {
+      "observed_at": "2026-07-01T06:00:00Z",
+      "station_code": "NDLS",
+      "section_id": "section:NDLS-CSB",
+      "zone_code": "NR",
+      "horizon_minutes": 60,
+      "scheduled_stops_lookback": 3,
+      "recent_mean_delay_minutes": 2.0,
+      "adjacent_utilisation": 0.55,
+      "delay_minutes": 2.0
+    },
+    {
+      "observed_at": "2026-07-01T06:00:00Z",
+      "station_code": "CSB",
+      "section_id": "section:NDLS-CSB",
+      "zone_code": "NR",
+      "horizon_minutes": 30,
+      "scheduled_stops_lookback": 2,
+      "recent_mean_delay_minutes": 4.0,
+      "adjacent_utilisation": 0.55,
+      "delay_minutes": 4.0
+    },
+    {
+      "observed_at": "2026-07-01T06:00:00Z",
+      "station_code": "CSB",
+      "section_id": "section:NDLS-CSB",
+      "zone_code": "NR",
+      "horizon_minutes": 60,
+      "scheduled_stops_lookback": 2,
+      "recent_mean_delay_minutes": 5.0,
+      "adjacent_utilisation": 0.55,
+      "delay_minutes": 5.0
+    },
+    {
+      "observed_at": "2026-07-01T12:00:00Z",
+      "station_code": "NDLS",
+      "section_id": "section:NDLS-CSB",
+      "zone_code": "NR",
+      "horizon_minutes": 30,
+      "scheduled_stops_lookback": 5,
+      "recent_mean_delay_minutes": 2.0,
+      "adjacent_utilisation": 0.7,
+      "delay_minutes": 2.0
+    },
+    {
+      "observed_at": "2026-07-01T12:00:00Z",
+      "station_code": "NDLS",
+      "section_id": "section:NDLS-CSB",
+      "zone_code": "NR",
+      "horizon_minutes": 60,
+      "scheduled_stops_lookback": 5,
+      "recent_mean_delay_minutes": 3.0,
+      "adjacent_utilisation": 0.7,
+      "delay_minutes": 3.0
+    },
+    {
+      "observed_at": "2026-07-01T12:00:00Z",
+      "station_code": "CSB",
+      "section_id": "section:NDLS-CSB",
+      "zone_code": "NR",
+      "horizon_minutes": 30,
+      "scheduled_stops_lookback": 4,
+      "recent_mean_delay_minutes": 5.0,
+      "adjacent_utilisation": 0.7,
+      "delay_minutes": 5.0
+    },
+    {
+      "observed_at": "2026-07-01T12:00:00Z",
+      "station_code": "CSB",
+      "section_id": "section:NDLS-CSB",
+      "zone_code": "NR",
+      "horizon_minutes": 60,
+      "scheduled_stops_lookback": 4,
+      "recent_mean_delay_minutes": 6.0,
+      "adjacent_utilisation": 0.7,
+      "delay_minutes": 6.0
+    },
+    {
+      "observed_at": "2026-07-02T06:00:00Z",
+      "station_code": "NDLS",
+      "section_id": "section:NDLS-CSB",
+      "zone_code": "NR",
+      "horizon_minutes": 30,
+      "scheduled_stops_lookback": 4,
+      "recent_mean_delay_minutes": 1.5,
+      "adjacent_utilisation": 0.62,
+      "delay_minutes": 2.0
+    },
+    {
+      "observed_at": "2026-07-02T06:00:00Z",
+      "station_code": "NDLS",
+      "section_id": "section:NDLS-CSB",
+      "zone_code": "NR",
+      "horizon_minutes": 60,
+      "scheduled_stops_lookback": 4,
+      "recent_mean_delay_minutes": 2.5,
+      "adjacent_utilisation": 0.62,
+      "delay_minutes": 3.0
+    },
+    {
+      "observed_at": "2026-07-02T06:00:00Z",
+      "station_code": "CSB",
+      "section_id": "section:NDLS-CSB",
+      "zone_code": "NR",
+      "horizon_minutes": 30,
+      "scheduled_stops_lookback": 3,
+      "recent_mean_delay_minutes": 4.5,
+      "adjacent_utilisation": 0.62,
+      "delay_minutes": 5.0
+    },
+    {
+      "observed_at": "2026-07-02T06:00:00Z",
+      "station_code": "CSB",
+      "section_id": "section:NDLS-CSB",
+      "zone_code": "NR",
+      "horizon_minutes": 60,
+      "scheduled_stops_lookback": 3,
+      "recent_mean_delay_minutes": 5.5,
+      "adjacent_utilisation": 0.62,
+      "delay_minutes": 6.0
+    },
+    {
+      "observed_at": "2026-07-02T12:00:00Z",
+      "station_code": "NDLS",
+      "section_id": "section:NDLS-CSB",
+      "zone_code": "NR",
+      "horizon_minutes": 30,
+      "scheduled_stops_lookback": 6,
+      "recent_mean_delay_minutes": 2.5,
+      "adjacent_utilisation": 0.78,
+      "delay_minutes": 3.0
+    },
+    {
+      "observed_at": "2026-07-02T12:00:00Z",
+      "station_code": "NDLS",
+      "section_id": "section:NDLS-CSB",
+      "zone_code": "NR",
+      "horizon_minutes": 60,
+      "scheduled_stops_lookback": 6,
+      "recent_mean_delay_minutes": 3.5,
+      "adjacent_utilisation": 0.78,
+      "delay_minutes": 4.0
+    },
+    {
+      "observed_at": "2026-07-02T12:00:00Z",
+      "station_code": "CSB",
+      "section_id": "section:NDLS-CSB",
+      "zone_code": "NR",
+      "horizon_minutes": 30,
+      "scheduled_stops_lookback": 5,
+      "recent_mean_delay_minutes": 5.5,
+      "adjacent_utilisation": 0.78,
+      "delay_minutes": 6.0
+    },
+    {
+      "observed_at": "2026-07-02T12:00:00Z",
+      "station_code": "CSB",
+      "section_id": "section:NDLS-CSB",
+      "zone_code": "NR",
+      "horizon_minutes": 60,
+      "scheduled_stops_lookback": 5,
+      "recent_mean_delay_minutes": 6.5,
+      "adjacent_utilisation": 0.78,
+      "delay_minutes": 7.0
+    }
+  ],
+  "holdout": [
+    {
+      "observed_at": "2026-07-03T06:00:00Z",
+      "station_code": "NDLS",
+      "section_id": "section:NDLS-CSB",
+      "zone_code": "NR",
+      "horizon_minutes": 30,
+      "scheduled_stops_lookback": 4,
+      "recent_mean_delay_minutes": 1.8,
+      "adjacent_utilisation": 0.64,
+      "delay_minutes": 2.0
+    },
+    {
+      "observed_at": "2026-07-03T06:00:00Z",
+      "station_code": "NDLS",
+      "section_id": "section:NDLS-CSB",
+      "zone_code": "NR",
+      "horizon_minutes": 60,
+      "scheduled_stops_lookback": 4,
+      "recent_mean_delay_minutes": 2.8,
+      "adjacent_utilisation": 0.64,
+      "delay_minutes": 3.0
+    },
+    {
+      "observed_at": "2026-07-03T06:00:00Z",
+      "station_code": "CSB",
+      "section_id": "section:NDLS-CSB",
+      "zone_code": "NR",
+      "horizon_minutes": 30,
+      "scheduled_stops_lookback": 3,
+      "recent_mean_delay_minutes": 4.8,
+      "adjacent_utilisation": 0.64,
+      "delay_minutes": 5.0
+    },
+    {
+      "observed_at": "2026-07-03T06:00:00Z",
+      "station_code": "CSB",
+      "section_id": "section:NDLS-CSB",
+      "zone_code": "NR",
+      "horizon_minutes": 60,
+      "scheduled_stops_lookback": 3,
+      "recent_mean_delay_minutes": 5.8,
+      "adjacent_utilisation": 0.64,
+      "delay_minutes": 6.0
+    },
+    {
+      "observed_at": "2026-07-03T12:00:00Z",
+      "station_code": "NDLS",
+      "section_id": "section:NDLS-CSB",
+      "zone_code": "NR",
+      "horizon_minutes": 30,
+      "scheduled_stops_lookback": 6,
+      "recent_mean_delay_minutes": 2.8,
+      "adjacent_utilisation": 0.8,
+      "delay_minutes": 3.0
+    },
+    {
+      "observed_at": "2026-07-03T12:00:00Z",
+      "station_code": "NDLS",
+      "section_id": "section:NDLS-CSB",
+      "zone_code": "NR",
+      "horizon_minutes": 60,
+      "scheduled_stops_lookback": 6,
+      "recent_mean_delay_minutes": 3.8,
+      "adjacent_utilisation": 0.8,
+      "delay_minutes": 4.0
+    },
+    {
+      "observed_at": "2026-07-03T12:00:00Z",
+      "station_code": "CSB",
+      "section_id": "section:NDLS-CSB",
+      "zone_code": "NR",
+      "horizon_minutes": 30,
+      "scheduled_stops_lookback": 5,
+      "recent_mean_delay_minutes": 5.8,
+      "adjacent_utilisation": 0.8,
+      "delay_minutes": 6.0
+    },
+    {
+      "observed_at": "2026-07-03T12:00:00Z",
+      "station_code": "CSB",
+      "section_id": "section:NDLS-CSB",
+      "zone_code": "NR",
+      "horizon_minutes": 60,
+      "scheduled_stops_lookback": 5,
+      "recent_mean_delay_minutes": 6.8,
+      "adjacent_utilisation": 0.8,
+      "delay_minutes": 7.0
+    }
+  ],
+  "predictions": [
+    {
+      "observed_at": "2026-07-03T06:00:00Z",
+      "station_code": "NDLS",
+      "section_id": "section:NDLS-CSB",
+      "horizon_minutes": 30,
+      "historical_median": 2.0,
+      "rolling_mean": 2.333333,
+      "gradient_boosting": 2.234482
+    },
+    {
+      "observed_at": "2026-07-03T06:00:00Z",
+      "station_code": "NDLS",
+      "section_id": "section:NDLS-CSB",
+      "horizon_minutes": 60,
+      "historical_median": 3.0,
+      "rolling_mean": 3.333333,
+      "gradient_boosting": 2.852869
+    },
+    {
+      "observed_at": "2026-07-03T06:00:00Z",
+      "station_code": "CSB",
+      "section_id": "section:NDLS-CSB",
+      "horizon_minutes": 30,
+      "historical_median": 5.0,
+      "rolling_mean": 5.333333,
+      "gradient_boosting": 5.012894
+    },
+    {
+      "observed_at": "2026-07-03T06:00:00Z",
+      "station_code": "CSB",
+      "section_id": "section:NDLS-CSB",
+      "horizon_minutes": 60,
+      "historical_median": 6.0,
+      "rolling_mean": 6.333333,
+      "gradient_boosting": 5.765991
+    },
+    {
+      "observed_at": "2026-07-03T12:00:00Z",
+      "station_code": "NDLS",
+      "section_id": "section:NDLS-CSB",
+      "horizon_minutes": 30,
+      "historical_median": 2.0,
+      "rolling_mean": 2.333333,
+      "gradient_boosting": 2.852869
+    },
+    {
+      "observed_at": "2026-07-03T12:00:00Z",
+      "station_code": "NDLS",
+      "section_id": "section:NDLS-CSB",
+      "horizon_minutes": 60,
+      "historical_median": 3.0,
+      "rolling_mean": 3.333333,
+      "gradient_boosting": 4.000075
+    },
+    {
+      "observed_at": "2026-07-03T12:00:00Z",
+      "station_code": "CSB",
+      "section_id": "section:NDLS-CSB",
+      "horizon_minutes": 30,
+      "historical_median": 5.0,
+      "rolling_mean": 5.333333,
+      "gradient_boosting": 5.765991
+    },
+    {
+      "observed_at": "2026-07-03T12:00:00Z",
+      "station_code": "CSB",
+      "section_id": "section:NDLS-CSB",
+      "horizon_minutes": 60,
+      "historical_median": 6.0,
+      "rolling_mean": 6.333333,
+      "gradient_boosting": 5.765991
+    }
+  ],
+  "registry": {
+    "version": "1.0.0",
+    "dataset_id": "north-central-forecast-evaluation",
+    "active_model_id": null,
+    "previous_model_id": null,
+    "approval_reference": null,
+    "models": [
+      {
+        "model_id": "historical-median-v1",
+        "algorithm": "historical_median",
+        "status": "baseline",
+        "training_data_checksum": "e591aed2dc5e3b7eceffbc4c00ea4e75416e87ebaff060f9574c329088efd4b1",
+        "parameters": {
+          "grouping": "station_code+horizon_minutes"
+        },
+        "model_card_path": "docs/FORECAST_MODEL_CARD.md"
+      },
+      {
+        "model_id": "rolling-mean-v1",
+        "algorithm": "rolling_mean",
+        "status": "evaluated",
+        "training_data_checksum": "e591aed2dc5e3b7eceffbc4c00ea4e75416e87ebaff060f9574c329088efd4b1",
+        "parameters": {
+          "window": 3,
+          "grouping": "station_code+horizon_minutes"
+        },
+        "model_card_path": "docs/FORECAST_MODEL_CARD.md"
+      },
+      {
+        "model_id": "gradient-boosting-v1",
+        "algorithm": "gradient_boosting",
+        "status": "evaluated",
+        "training_data_checksum": "e591aed2dc5e3b7eceffbc4c00ea4e75416e87ebaff060f9574c329088efd4b1",
+        "parameters": {
+          "loss": "absolute_error",
+          "learning_rate": 0.05,
+          "n_estimators": 50,
+          "max_depth": 2,
+          "random_state": 0
+        },
+        "model_card_path": "docs/FORECAST_MODEL_CARD.md"
+      }
+    ]
+  }
+}

@@ -34,3 +34,6 @@
 - Canonical persistence: Alembic-managed PostgreSQL/PostGIS schema,
   transactional immutable imports, quarantine evidence, and checksum-pinned
   graph materialization from the database.
+- Forecast evaluation: time-ordered hourly features, deterministic
+  gradient-boosting baseline, zone/horizon and regression error evidence,
+  model card, and approval-gated immutable registry promotion/rollback.

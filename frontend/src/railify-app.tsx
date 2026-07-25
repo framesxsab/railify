@@ -81,7 +81,37 @@ type OperationalSummary = {
   bottlenecks: Array<{ kind: string; id: string; score: number; reason: string }>;
 };
 type ConnectorStatus = { state: string; detail: string; retention_minutes: number };
-type ForecastEvaluation = { release_status: string; candidate: string; reason: string; metrics: { historical_median_mae: number; rolling_mean_mae: number } };
+type ForecastEvaluation = {
+  release_status: string;
+  candidate: string;
+  metric_gate_passed: boolean;
+  reason: string;
+  limitation: string;
+  metrics: {
+    historical_median_mae: number;
+    rolling_mean_mae: number;
+    gradient_boosting_mae: number;
+    holdout_count: number;
+  };
+  by_horizon: Array<{
+    horizon_minutes: number;
+    historical_median_mae: number;
+    rolling_mean_mae: number;
+    gradient_boosting_mae: number;
+  }>;
+  calibration: Array<{
+    lower_bound_minutes: number;
+    upper_bound_minutes: number;
+    count: number;
+    mean_prediction_minutes: number;
+    mean_actual_minutes: number;
+    mae: number;
+  }>;
+  registry: {
+    version: string;
+    active_model_id: string | null;
+  };
+};
 type ScenarioResult = {
   name: string;
   baseline: { max_utilisation: number };
@@ -513,9 +543,22 @@ export function App() {
                 </p>
               )}
               {forecast && (
-                <p className="connector-note">
-                  Forecast candidate: {forecast.candidate} · {forecast.release_status}. {forecast.reason} Median MAE: {forecast.metrics.historical_median_mae.toFixed(2)}; rolling MAE: {forecast.metrics.rolling_mean_mae.toFixed(2)}.
-                </p>
+                <div className="connector-note forecast-evidence">
+                  <p>
+                    Forecast candidate: {forecast.candidate} · {forecast.release_status}. {forecast.reason}
+                  </p>
+                  <dl className="evidence-list">
+                    <div><dt>Median MAE</dt><dd>{forecast.metrics.historical_median_mae.toFixed(2)}</dd></div>
+                    <div><dt>Rolling MAE</dt><dd>{forecast.metrics.rolling_mean_mae.toFixed(2)}</dd></div>
+                    <div><dt>Boosting MAE</dt><dd>{forecast.metrics.gradient_boosting_mae.toFixed(2)}</dd></div>
+                    <div><dt>Holdout rows</dt><dd>{forecast.metrics.holdout_count}</dd></div>
+                  </dl>
+                  <p>
+                    Horizons: {forecast.by_horizon.map((item) => `${item.horizon_minutes}m MAE ${item.gradient_boosting_mae.toFixed(2)}`).join(" · ")}.
+                    Calibration/error bins: {forecast.calibration.length}. Registry {forecast.registry.version}; active model: {forecast.registry.active_model_id ?? "none"}.
+                  </p>
+                  <p>{forecast.limitation}</p>
+                </div>
               )}
             </>
           ) : isInitialLoading ? (

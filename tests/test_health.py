@@ -61,7 +61,7 @@ def test_metrics_exposes_bounded_low_cardinality_runtime_evidence() -> None:
 def test_configured_dataset_mismatch_fails_closed() -> None:
     history = load_operational_history(Path("data/demo/north-central-history.v1.json"))
     forecast = load_forecast_evaluation(
-        Path("data/demo/north-central-forecast-evaluation.v1.json")
+        Path("data/demo/north-central-forecast-evaluation.v2.json")
     )
     invalid_history = history.model_copy(
         update={
@@ -302,11 +302,14 @@ def test_connector_status_is_safe_and_disabled_by_default() -> None:
     assert response.json()["provider"] is None
 
 
-def test_forecast_evaluation_refuses_to_release_tied_fixture_candidate() -> None:
+def test_forecast_evaluation_refuses_to_release_synthetic_candidate() -> None:
     response = TestClient(app).get("/api/forecasts/evaluation")
 
     assert response.status_code == 200
     assert response.json()["release_status"] == "not_released"
+    assert response.json()["candidate"] == "gradient-boosting-v1"
+    assert response.json()["metric_gate_passed"] is True
+    assert response.json()["registry"]["active_model_id"] is None
 
 
 def test_scenario_endpoint_returns_an_estimate_without_mutating_sources() -> None:

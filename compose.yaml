@@ -33,7 +33,7 @@ services:
       RAILIFY_ALLOWED_HOSTS: ${RAILIFY_ALLOWED_HOSTS:-localhost,127.0.0.1}
       RAILIFY_GRAPH_MANIFEST: ${RAILIFY_GRAPH_MANIFEST:-data/manifests/north-central-demo.graph.v1.json}
       RAILIFY_HISTORY_PATH: ${RAILIFY_HISTORY_PATH:-data/demo/north-central-history.v1.json}
-      RAILIFY_FORECAST_EVALUATION_PATH: ${RAILIFY_FORECAST_EVALUATION_PATH:-data/demo/north-central-forecast-evaluation.v1.json}
+      RAILIFY_FORECAST_EVALUATION_PATH: ${RAILIFY_FORECAST_EVALUATION_PATH:-data/demo/north-central-forecast-evaluation.v2.json}
       RAILIFY_DATABASE_URL: ${RAILIFY_DATABASE_URL:-postgresql+psycopg://railify:railify-local-only@database:5432/railify}
       RAILIFY_CONTROLLED_CONNECTOR: ${RAILIFY_CONTROLLED_CONNECTOR:-none}
       RAILIFY_CONTROLLED_RETENTION_MINUTES: ${RAILIFY_CONTROLLED_RETENTION_MINUTES:-60}
