@@ -1,6 +1,7 @@
 # Graphify artifacts are local navigation aids, not product source.
 graphify-out/
 data/builds/
+data/local/
 
 # Runtime and local secrets
 .env

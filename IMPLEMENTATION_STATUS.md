@@ -53,7 +53,7 @@ a disabled controlled-data connector are not live operational coverage.
 - Phase 9 adds operations/release, backup/restore, rollback, and SBOM-generation
   documentation tied to the locked manifests and bounded default deployment.
 - Phase 9 local verification passed: `pip-audit` reported no known
-  vulnerabilities after upgrading locked pytest to 9.1.1; pytest (53 passed),
+  vulnerabilities after upgrading locked pytest to 9.1.1; pytest (56 passed),
   Ruff, mypy, frontend lint/build, and Compose configuration also passed.
 - Frontend `npm audit` reported no vulnerabilities after upgrading the ESLint
   chain; the upgraded rules exposed and fixed a render-time MapLibre callback-ref
@@ -72,6 +72,10 @@ a disabled controlled-data connector are not live operational coverage.
   manifests, missing approval references, or synthetic graph/history/forecast
   inputs. Production responses add HSTS; Compose is read-only, capability-free,
   and `no-new-privileges`.
+- Approved canonical bundles now have a one-command release path that validates
+  topology/provenance, refuses synthetic operational inputs and overwrites, and
+  emits checksum-pinned graph/manifest proof. Ignored runtime data mounts
+  read-only through Compose.
 
 ## Open verification and release gates
 
@@ -83,6 +87,8 @@ a disabled controlled-data connector are not live operational coverage.
   input plus an approved operational-data provider; neither is shipped or faked.
 - Phase 2 nationwide static-graph coverage and Phase 4 public Alpha deployment
   remain incomplete; later-phase code does not waive those earlier exit gates.
+- Raw national OSM PBF-to-canonical transformation remains unimplemented; the
+  release preparer intentionally accepts only already reviewed canonical input.
 - Repository is private, so GitHub private vulnerability reporting is unavailable.
   The monitored contact in `SECURITY.md` is the current reporting path.
 
@@ -92,6 +98,6 @@ a disabled controlled-data connector are not live operational coverage.
 
 ## Next phase
 
-Build and verify the reproducible approved-data onboarding path, then deploy to
-an approved backend host and collect live health/header/rollback plus
+Implement and verify a pinned OSM PBF-to-canonical transform, then deploy to an
+approved backend host and collect live health/header/rollback plus
 stakeholder-acceptance proof.

@@ -95,6 +95,11 @@ checksums, provenance, licences, and cross-dataset identities are validated at
 startup. Operational graph manifests also require an approval reference.
 Configuration does not grant permission to use upstream data.
 
+Use `scripts/prepare_graph_release.py` to validate a reviewed canonical bundle
+and generate its checksum-pinned graph plus manifest. Approved non-committed
+inputs belong under ignored `data/local/`; Compose mounts `RAILIFY_DATA_DIR`
+read-only at `/app/data/local`.
+
 ## Controlled connector boundary
 
 `GET /api/connectors/status` is disabled by default. It exposes only connector

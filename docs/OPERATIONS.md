@@ -39,7 +39,9 @@ still terminate at the approved edge.
 
 The Compose service runs read-only, drops Linux capabilities, enables
 `no-new-privileges`, and keeps only `/tmp` writable. Validate the resolved
-configuration with `docker compose config --quiet`.
+configuration with `docker compose config --quiet`. Set `RAILIFY_DATA_DIR` to
+the host directory containing reviewed non-committed inputs; Compose mounts it
+read-only at `/app/data/local`.
 
 ## Backup and restore
 

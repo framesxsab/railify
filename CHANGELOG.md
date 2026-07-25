@@ -22,3 +22,5 @@
   proof, clean dependency audits, and fail-closed cross-dataset validation.
 - Production safety: structured synthetic-data metadata, approval-scoped graph
   manifests, fail-closed production startup, HSTS, and hardened Compose runtime.
+- Approved-data onboarding: canonical bundle validation, checksum-pinned graph
+  release preparation, overwrite protection, and read-only ignored data mounts.

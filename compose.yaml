@@ -3,6 +3,11 @@ services:
     build: .
     ports:
       - "8000:8000"
+    volumes:
+      - type: bind
+        source: ${RAILIFY_DATA_DIR:-./data/demo}
+        target: /app/data/local
+        read_only: true
     environment:
       RAILIFY_DEPLOYMENT_MODE: ${RAILIFY_DEPLOYMENT_MODE:-local}
       RAILIFY_ALLOWED_HOSTS: ${RAILIFY_ALLOWED_HOSTS:-localhost,127.0.0.1}

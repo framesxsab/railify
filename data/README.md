@@ -23,3 +23,8 @@ for the containment and coverage rules.
 The next data milestone replaces this bounded source-derived fixture with a
 reproducibly downloaded, licence-reviewed OSM/Geofabrik extract. Only then may
 Railify present national geographic network coverage.
+
+Reviewed canonical inputs can be prepared with
+`scripts/prepare_graph_release.py`; see [graph build declarations](MANIFESTS.md).
+The command creates checksum-pinned proof but does not approve a source or
+convert raw OSM PBF data by itself.

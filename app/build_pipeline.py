@@ -12,6 +12,7 @@ from app.data_contracts import load_bundle
 from app.graph_snapshots import (
     GraphBuildError,
     GraphSnapshot,
+    build_graph_snapshot,
     checksum,
     write_graph_snapshot,
 )
@@ -82,4 +83,54 @@ def build_declared_graph_snapshot(
         graph_checksum=snapshot.manifest.graph_checksum,
         station_count=statistics.station_count,
         directed_edge_count=statistics.directed_edge_count,
+    )
+
+
+def prepare_graph_release(
+    project_root: Path,
+    *,
+    declaration_id: str,
+    input_path: str,
+    output_path: str,
+    declaration_path: str,
+    coverage_label: str,
+    coverage_note: str,
+    use_scope: Literal["demo", "pilot", "operational"],
+    approval_reference: str | None = None,
+    overwrite: bool = False,
+) -> DeclaredGraphBuildResult:
+    source = project_path(project_root, input_path)
+    destination = project_path(project_root, output_path)
+    manifest = project_path(project_root, declaration_path)
+    if len({source, destination, manifest}) != 3:
+        raise GraphBuildError("input, output, and declaration paths must be distinct")
+    if not overwrite and (destination.exists() or manifest.exists()):
+        raise GraphBuildError("output or declaration already exists; use --force to replace")
+
+    bundle = load_bundle(source)
+    if use_scope == "operational" and bundle.dataset.synthetic:
+        raise GraphBuildError("operational graph releases cannot use a synthetic dataset")
+    snapshot = build_graph_snapshot(bundle)
+    declaration = GraphBuildDeclaration(
+        id=declaration_id,
+        input_path=input_path,
+        expected_input_checksum=snapshot.manifest.input_checksum,
+        output_path=output_path,
+        coverage_label=coverage_label,
+        coverage_note=coverage_note,
+        use_scope=use_scope,
+        approval_reference=approval_reference,
+    )
+
+    write_graph_snapshot(bundle, destination)
+    manifest.parent.mkdir(parents=True, exist_ok=True)
+    manifest.write_text(declaration.model_dump_json(indent=2) + "\n", encoding="utf-8")
+    return DeclaredGraphBuildResult(
+        declaration_id=declaration.id,
+        input_path=str(source),
+        output_path=str(destination),
+        input_checksum=snapshot.manifest.input_checksum,
+        graph_checksum=snapshot.manifest.graph_checksum,
+        station_count=snapshot.manifest.statistics.station_count,
+        directed_edge_count=snapshot.manifest.statistics.directed_edge_count,
     )
