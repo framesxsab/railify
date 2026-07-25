@@ -31,3 +31,6 @@
   dataset/checksum, HTTPS/HSTS, and security-header proof.
 - Operations resilience: bounded LRU client-rate state, low-cardinality
   Prometheus metrics, and explicit pilot SLO/alert targets.
+- Canonical persistence: Alembic-managed PostgreSQL/PostGIS schema,
+  transactional immutable imports, quarantine evidence, and checksum-pinned
+  graph materialization from the database.

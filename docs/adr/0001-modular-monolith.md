@@ -3,7 +3,8 @@
 ## Decision
 
 Use one FastAPI deployment with clear domain modules and PostgreSQL/PostGIS as
-the future primary store. Use NetworkX for first graph algorithms.
+the canonical import store. Serve immutable NetworkX graph snapshots in the
+request path.
 
 ## Why
 

@@ -55,7 +55,7 @@ a disabled controlled-data connector are not live operational coverage.
 - Phase 9 adds operations/release, backup/restore, rollback, and SBOM-generation
   documentation tied to the locked manifests and bounded default deployment.
 - Phase 9 local verification passed: `pip-audit` reported no known
-  vulnerabilities after upgrading locked pytest to 9.1.1; pytest (67 passed),
+  vulnerabilities after upgrading locked pytest to 9.1.1; pytest (73 passed),
   Ruff, mypy, frontend lint/build, and Compose configuration also passed.
 - Frontend `npm audit` reported no vulnerabilities after upgrading the ESLint
   chain; the upgraded rules exposed and fixed a render-time MapLibre callback-ref
@@ -91,13 +91,21 @@ a disabled controlled-data connector are not live operational coverage.
   memory growth. `/api/metrics` provides low-cardinality Prometheus uptime,
   response-status, duration, and rate-limit evidence; pilot SLO/alert targets
   are documented without claiming deployed attainment.
+- The declared PostgreSQL/PostGIS foundation now has a SQLAlchemy 2 canonical
+  schema, Alembic migration, immutable transactional bundle import, quarantine
+  evidence, SRID 4326 station/section geometry with GIST indexes, and
+  checksum-pinned graph materialization back out of the database.
+- The migration executes end to end in isolated SQLite contract tests and
+  compiles complete PostgreSQL/PostGIS DDL. The Docker daemon is unavailable,
+  so a live PostGIS migration/restore drill remains unproven.
 
 ## Open verification and release gates
 
 - No public Alpha deployment exists. Docker Desktop is currently stopped; no
   Hugging Face CLI/session or GitHub Pages deployment is available.
 - Production host configuration, deployed edge-header verification, rollback
-  evidence, and an independent acceptance run remain required.
+  evidence, live PostGIS migration/restore evidence, and an independent
+  acceptance run remain required.
 - Indian Railways use requires a licence-reviewed authoritative station/network
   input plus an approved operational-data provider; neither is shipped or faked.
 - Phase 2 nationwide static-graph coverage and Phase 4 public Alpha deployment

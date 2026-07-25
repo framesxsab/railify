@@ -51,7 +51,9 @@ Read [implementation plan](docs/IMPLEMENTATION_PLAN.md),
 [data policy](data/POLICY.md), [demo-data boundary](data/README.md),
 [OSM import runbook](data/OSM_IMPORT.md), and
 [contributing guide](CONTRIBUTING.md). Maintainers: see the
-[operations runbook](docs/OPERATIONS.md) and [SBOM instructions](docs/SBOM.md).
+[architecture](docs/ARCHITECTURE.md), [API contract](docs/API.md),
+[database runbook](docs/DATABASE.md), [phase audit](docs/COMPLETION_AUDIT.md),
+[operations runbook](docs/OPERATIONS.md), and [SBOM instructions](docs/SBOM.md).
 Use `scripts/verify_deployment.py` to capture live dataset, checksum, endpoint,
 and security-header evidence from a release.
 
@@ -111,6 +113,11 @@ read-only at `/app/data/local`.
 checksum-pinned OSM extract and reviewed station-master CSV. It preserves
 unknown gauge, enforces a station-coverage gate, and does not turn open
 geography into operational authority.
+
+Validated bundles can be imported transactionally into the versioned
+PostgreSQL/PostGIS canonical store, then materialized back into a pinned graph
+snapshot. See `docs/DATABASE.md`; the database never enters the API request
+path.
 
 ## Controlled connector boundary
 

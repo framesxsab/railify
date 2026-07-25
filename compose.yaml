@@ -1,6 +1,26 @@
 services:
+  database:
+    image: postgis/postgis:17-3.5
+    ports:
+      - "127.0.0.1:${RAILIFY_POSTGRES_PORT:-5432}:5432"
+    environment:
+      POSTGRES_DB: railify
+      POSTGRES_USER: railify
+      POSTGRES_PASSWORD: ${RAILIFY_POSTGRES_PASSWORD:-railify-local-only}
+    volumes:
+      - railify-postgres:/var/lib/postgresql/data
+    restart: unless-stopped
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U railify -d railify"]
+      interval: 10s
+      timeout: 5s
+      retries: 5
+
   railify:
     build: .
+    depends_on:
+      database:
+        condition: service_healthy
     ports:
       - "8000:8000"
     volumes:
@@ -14,6 +34,7 @@ services:
       RAILIFY_GRAPH_MANIFEST: ${RAILIFY_GRAPH_MANIFEST:-data/manifests/north-central-demo.graph.v1.json}
       RAILIFY_HISTORY_PATH: ${RAILIFY_HISTORY_PATH:-data/demo/north-central-history.v1.json}
       RAILIFY_FORECAST_EVALUATION_PATH: ${RAILIFY_FORECAST_EVALUATION_PATH:-data/demo/north-central-forecast-evaluation.v1.json}
+      RAILIFY_DATABASE_URL: ${RAILIFY_DATABASE_URL:-postgresql+psycopg://railify:railify-local-only@database:5432/railify}
       RAILIFY_CONTROLLED_CONNECTOR: ${RAILIFY_CONTROLLED_CONNECTOR:-none}
       RAILIFY_CONTROLLED_RETENTION_MINUTES: ${RAILIFY_CONTROLLED_RETENTION_MINUTES:-60}
     restart: unless-stopped
@@ -31,3 +52,6 @@ services:
       timeout: 3s
       start_period: 10s
       retries: 3
+
+volumes:
+  railify-postgres:

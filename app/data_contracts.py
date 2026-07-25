@@ -281,8 +281,7 @@ class ImportRegistry:
     quarantined: dict[str, ValidationReport] = field(default_factory=dict)
 
     def import_bundle(self, bundle: ImportBundle) -> ImportOutcome:
-        payload = json.dumps(bundle.model_dump(mode="json", exclude_none=True), sort_keys=True)
-        content_hash = hashlib.sha256(payload.encode("utf-8")).hexdigest()
+        content_hash = bundle_content_hash(bundle)
         report = validate_bundle(bundle)
         if not report.is_valid:
             self.quarantined[content_hash] = report
@@ -291,6 +290,11 @@ class ImportRegistry:
             return ImportOutcome("already_imported", content_hash, report)
         self.accepted_hashes.add(content_hash)
         return ImportOutcome("imported", content_hash, report)
+
+
+def bundle_content_hash(bundle: ImportBundle) -> str:
+    payload = json.dumps(bundle.model_dump(mode="json", exclude_none=True), sort_keys=True)
+    return hashlib.sha256(payload.encode("utf-8")).hexdigest()
 
 
 def load_bundle(path: Path) -> ImportBundle:

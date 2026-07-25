@@ -32,6 +32,8 @@ ENV PATH="/app/.venv/bin:$PATH" \
 COPY --from=backend-builder /app/.venv ./.venv
 COPY --from=backend-builder /app/app ./app
 COPY --from=backend-builder /app/data ./data
+COPY alembic.ini ./
+COPY migrations ./migrations
 COPY --from=frontend /frontend/dist ./app/static
 
 RUN groupadd --system railify \

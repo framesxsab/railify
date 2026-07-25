@@ -79,10 +79,16 @@ read-only at `/app/data/local`.
 
 ## Backup and restore
 
-There is no database or controlled payload store in the default deployment.
-Back up the Git commit, `data/demo/` inputs, and the declared graph manifest.
-Restore by checking out the release commit, rebuilding the graph snapshot, then
-deploying the pinned image. Verify checksum from `/api/graph` after restore.
+Back up PostgreSQL with the host's encrypted, access-controlled `pg_dump`
+workflow and retain the Git commit, approved canonical inputs, import content
+hash, graph manifest, and image digest. Do not include controlled payloads in
+open release evidence.
+
+Restore into an isolated database, run `alembic upgrade head`, verify the
+dataset/version content hash, materialize the graph snapshot, and compare its
+checksum with the release record before rollout. Then deploy the pinned image
+and verify `/api/graph`. The SQLite migration test is not a production restore
+drill.
 
 ## Rollback
 
@@ -94,5 +100,6 @@ including controlled data or credentials.
 
 Before public release: configure production mode and approved inputs, enable
 GitHub private vulnerability reporting when available, publish SBOM/audit
-evidence, and record deployment rollback evidence. These account/host actions
-cannot be proven from this checkout.
+evidence, execute the migration and restore drill on PostgreSQL/PostGIS, and
+record deployment rollback evidence. These account/host actions cannot be
+proven from this checkout.

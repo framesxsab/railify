@@ -10,6 +10,8 @@
 | Section | `section:{FROM}-{TO}` | Directed/bidirectional physical connection. |
 | Geometry | longitude/latitude `LineString` | Section shape. |
 | ValidationIssue | severity, code, record | Quarantine explanation. |
+| Database import run | canonical content hash, dataset ID, status, issues | Immutable accepted/quarantined import evidence. |
+| Persisted station / section | dataset version plus canonical ID, SRID 4326 geometry | PostGIS spatial review source for materialized graph snapshots. |
 | SourceStationRecord | source record ID, raw code/name, provenance | Immutable source-specific station identity. |
 | StationMatch | canonical station code, confidence, rationale | Deterministic reconciliation outcome. |
 | GraphBuildDeclaration | input path/checksum, output path, coverage note | Reproducible bounded graph-build instruction. |
