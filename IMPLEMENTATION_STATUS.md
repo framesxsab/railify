@@ -2,7 +2,7 @@
 
 ## Current phase
 
-Phase 7 is implemented and locally verified in this working tree. Alpha-release
+Phase 8 is implemented and locally verified in this working tree. Alpha-release
 acceptance remains open; history is synthetic and the controlled-data connector
 is disabled by default, so this is not a claim of live operational coverage.
 
@@ -46,6 +46,9 @@ is disabled by default, so this is not a claim of live operational coverage.
   median and rolling-mean MAE, zone breakdown, and an explicit release gate.
   The tied fixture candidate is correctly marked `not_released`; no prediction
   endpoint presents a forecast as operational truth.
+- Phase 8 provides bounded immutable scenario estimates for new train load,
+  maintenance capacity reductions, and hypothetical links. It returns baseline,
+  estimate, deltas, and an input checksum without mutating graph/history data.
 
 ## Open verification and release gates
 
@@ -62,6 +65,6 @@ is disabled by default, so this is not a claim of live operational coverage.
 
 ## Next phase
 
-Close the remaining Alpha gates, especially an axe-core audit, `pip-audit`, a
-clean-clone run, and deployment/rollback proof. Phase 8 scenarios must remain
-immutable, fixture-backed estimates until reproducible approved history exists.
+Complete Phase 9 release hardening, then close the remaining external Alpha
+gates: axe-core, `pip-audit`, clean-clone, deployment/rollback proof, and
+maintainer security-contact configuration.

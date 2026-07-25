@@ -96,6 +96,12 @@ graph and synthetic-history functionality remains the default deployment.
 baselines on a versioned synthetic holdout. Candidates are not released unless
 they beat historical median; the shipped fixture candidate is `not_released`.
 
+## Scenario estimates
+
+`POST /api/scenarios/evaluate` evaluates bounded new-train, maintenance-block,
+or new-link inputs against immutable fixture snapshots. Responses expose only
+estimated deltas and never mutate source data or represent dispatch advice.
+
 For frontend development, run the API in one terminal and Vite in another:
 
 ```powershell

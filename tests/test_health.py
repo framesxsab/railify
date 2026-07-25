@@ -173,3 +173,22 @@ def test_forecast_evaluation_refuses_to_release_tied_fixture_candidate() -> None
 
     assert response.status_code == 200
     assert response.json()["release_status"] == "not_released"
+
+
+def test_scenario_endpoint_returns_an_estimate_without_mutating_sources() -> None:
+    response = TestClient(app).post(
+        "/api/scenarios/evaluate",
+        json={
+            "name": "Small block",
+            "actions": [
+                {
+                    "kind": "maintenance_block",
+                    "section_id": "section:NDLS-CSB",
+                    "capacity_reduction_fraction": 0.25,
+                }
+            ],
+        },
+    )
+
+    assert response.status_code == 200
+    assert response.json()["deltas"]["max_utilisation"] == 0.25

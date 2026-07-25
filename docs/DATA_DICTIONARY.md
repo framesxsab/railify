@@ -1,4 +1,4 @@
-# Phase 1-7 data dictionary
+# Phase 1-8 data dictionary
 
 | Entity | Required identity | Purpose |
 |---|---|---|
@@ -25,6 +25,7 @@
 | ControlledEvent | provider event ID, timestamp, private payload | Internal-only connector payload; never a public API response. |
 | Connector status | state, provider label, retention, retry policy | Secret-free health surface for a controlled provider boundary. |
 | Forecast evaluation | train/holdout observations, MAE, zone breakdown | Offline release gate; no operational prediction surface. |
+| Scenario estimate | bounded actions, input checksum, baseline/estimate deltas | Immutable fixture-only planning estimate, not dispatch advice. |
 
 The importer rejects duplicate station codes, duplicate section IDs, unknown section endpoints, invalid geometry types, and invalid source URLs. Valid imports use a canonical content hash, so re-importing identical data is idempotent.
 

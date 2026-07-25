@@ -31,6 +31,7 @@ from app.graph_intelligence import RouteNotFoundError, RouteResult
 from app.graph_snapshots import GraphNode, GraphStatistics
 from app.operational_analytics import OperationalAnalytics
 from app.runtime import load_declared_graph
+from app.scenarios import ScenarioEngine, ScenarioRequest
 
 APP_DIR = Path(__file__).parent
 PROJECT_ROOT = APP_DIR.parent
@@ -56,6 +57,7 @@ FORECAST_EVALUATION = ForecastEvaluation(
         PROJECT_ROOT / "data" / "demo" / "north-central-forecast-evaluation.v1.json"
     )
 )
+SCENARIO_ENGINE = ScenarioEngine(OPERATIONAL_ANALYTICS.section_utilisation(), set(DEMO_GRAPH.nodes))
 request_times: dict[str, deque[float]] = defaultdict(deque)
 ALLOWED_HOSTS = tuple(
     host.strip()
@@ -223,6 +225,26 @@ class ForecastEvaluationResponse(BaseModel):
     reason: str
     metrics: ForecastMetricsResponse
     by_zone: list[ZoneForecastMetricsResponse]
+    limitation: str
+
+
+class ScenarioSummaryResponse(BaseModel):
+    max_utilisation: float
+    bottleneck_section_id: str
+    directed_link_count: int
+
+
+class ScenarioDeltaResponse(BaseModel):
+    max_utilisation: float
+    directed_link_count: int
+
+
+class ScenarioResponse(BaseModel):
+    scenario_checksum: str
+    name: str
+    baseline: ScenarioSummaryResponse
+    estimate: ScenarioSummaryResponse
+    deltas: ScenarioDeltaResponse
     limitation: str
 
 
@@ -443,6 +465,14 @@ def connector_status() -> ConnectorStatusResponse:
 )
 def forecast_evaluation() -> ForecastEvaluationResponse:
     return ForecastEvaluationResponse.model_validate(FORECAST_EVALUATION.summary())
+
+
+@app.post("/api/scenarios/evaluate", tags=["scenarios"], response_model=ScenarioResponse)
+def evaluate_scenario(request: ScenarioRequest) -> ScenarioResponse:
+    try:
+        return ScenarioResponse.model_validate(SCENARIO_ENGINE.run(request))
+    except ValueError as error:
+        raise HTTPException(status_code=422, detail=str(error)) from error
 
 
 @app.get("/", include_in_schema=False)
