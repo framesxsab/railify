@@ -2,7 +2,7 @@
 
 ## Current phase
 
-Phase 8 is implemented and locally verified in this working tree. Alpha-release
+Phase 9 local hardening is implemented; public-release acceptance remains open.
 acceptance remains open; history is synthetic and the controlled-data connector
 is disabled by default, so this is not a claim of live operational coverage.
 
@@ -49,6 +49,11 @@ is disabled by default, so this is not a claim of live operational coverage.
 - Phase 8 provides bounded immutable scenario estimates for new train load,
   maintenance capacity reductions, and hypothetical links. It returns baseline,
   estimate, deltas, and an input checksum without mutating graph/history data.
+- Phase 9 adds operations/release, backup/restore, rollback, and SBOM-generation
+  documentation tied to the locked manifests and bounded default deployment.
+- Phase 9 local verification passed: `pip-audit` reported no known
+  vulnerabilities after upgrading locked pytest to 9.1.1; pytest (47 passed),
+  Ruff, mypy, frontend lint/build, and Compose configuration also passed.
 
 ## Open verification and release gates
 
@@ -65,6 +70,5 @@ is disabled by default, so this is not a claim of live operational coverage.
 
 ## Next phase
 
-Complete Phase 9 release hardening, then close the remaining external Alpha
-gates: axe-core, `pip-audit`, clean-clone, deployment/rollback proof, and
-maintainer security-contact configuration.
+Close the external Alpha gates: axe-core, clean-clone, public deployment/edge
+headers and rollback proof, plus maintainer security-contact configuration.

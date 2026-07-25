@@ -46,7 +46,8 @@ deploying beyond local development. The default accepts only local/test hosts.
 
 Read [implementation plan](docs/IMPLEMENTATION_PLAN.md),
 [data policy](data/POLICY.md), [demo-data boundary](data/README.md), and
-[contributing guide](CONTRIBUTING.md).
+[contributing guide](CONTRIBUTING.md). Maintainers: see the
+[operations runbook](docs/OPERATIONS.md) and [SBOM instructions](docs/SBOM.md).
 
 ## Graph API (bounded demo only)
 
