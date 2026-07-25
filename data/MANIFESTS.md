@@ -10,3 +10,8 @@ bounded ODbL demo corridor. It does **not** demonstrate national coverage or
 authoritative station identities. A future OSM/Geofabrik input must record its
 licence review, source/version, reproducible transform, and honest coverage
 before it is declared here.
+
+Declarations use `use_scope` (`demo`, `pilot`, or `operational`). Operational
+scope requires an external `approval_reference`; production startup also
+rejects every configured dataset marked `synthetic: true`. These fields record
+governance decisions but do not create data rights or replace source review.

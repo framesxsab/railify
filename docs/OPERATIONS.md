@@ -28,6 +28,19 @@ Run browser route, station, analytics, and scenario smoke plus an axe-core audit
 against the built image before publishing. Confirm `/api/health`, `/api/ready`,
 and security headers from the deployed hostname.
 
+## Production mode
+
+Set `RAILIFY_DEPLOYMENT_MODE=production`, list only deployed hostnames in
+`RAILIFY_ALLOWED_HOSTS`, and configure approved graph, history, and forecast
+paths. Production startup fails closed unless the graph manifest has
+`use_scope: operational`, a non-empty `approval_reference`, and every configured
+dataset declares `synthetic: false`. Production responses add HSTS; TLS must
+still terminate at the approved edge.
+
+The Compose service runs read-only, drops Linux capabilities, enables
+`no-new-privileges`, and keeps only `/tmp` writable. Validate the resolved
+configuration with `docker compose config --quiet`.
+
 ## Backup and restore
 
 There is no database or controlled payload store in the default deployment.
@@ -43,7 +56,7 @@ including controlled data or credentials.
 
 ## External release gates
 
-Before public release: configure production `RAILIFY_ALLOWED_HOSTS`, enable
-GitHub private vulnerability reporting when available, use only reviewed input
-paths, publish SBOM/audit evidence, and record deployment rollback evidence.
-These account/host actions cannot be proven from this checkout.
+Before public release: configure production mode and approved inputs, enable
+GitHub private vulnerability reporting when available, publish SBOM/audit
+evidence, and record deployment rollback evidence. These account/host actions
+cannot be proven from this checkout.

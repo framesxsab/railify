@@ -3,6 +3,7 @@
     "dataset": {"id": "north-central-forecast-evaluation", "name": "North Central synthetic forecast evaluation"},
     "version": "1.0.0",
     "classification": "derived",
+    "synthetic": true,
     "provenance": {"source_name": "Railify synthetic Phase 7 fixture", "source_url": "https://github.com/framesxsab/Railify", "license": "CC0-1.0", "retrieved_at": "2026-07-25T00:00:00Z", "confidence": "synthetic evaluation data; not operational evidence"}
   },
   "train": [

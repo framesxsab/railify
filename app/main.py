@@ -3,7 +3,7 @@ import os
 import time
 from collections import defaultdict, deque
 from pathlib import Path
-from typing import Literal
+from typing import Literal, cast
 
 from fastapi import FastAPI, HTTPException, Query, Request
 from fastapi import Path as FastAPIPath
@@ -14,7 +14,11 @@ from starlette.middleware.base import RequestResponseEndpoint
 from starlette.middleware.trustedhost import TrustedHostMiddleware
 from starlette.responses import Response
 
-from app.build_pipeline import load_graph_build_declaration, project_path
+from app.build_pipeline import (
+    GraphBuildDeclaration,
+    load_graph_build_declaration,
+    project_path,
+)
 from app.connectors import ConnectorState, default_connector_status
 from app.data_contracts import (
     DatasetVersion,
@@ -101,6 +105,60 @@ def validate_runtime_datasets(
 
 
 validate_runtime_datasets(DEMO_BUNDLE, OPERATIONAL_HISTORY, FORECAST_DATASET)
+deployment_mode_value = os.getenv("RAILIFY_DEPLOYMENT_MODE", "local").strip().lower()
+if deployment_mode_value not in {"local", "production"}:
+    raise RuntimeError("RAILIFY_DEPLOYMENT_MODE must be local or production")
+DEPLOYMENT_MODE = cast(Literal["local", "production"], deployment_mode_value)
+
+ALLOWED_HOSTS = tuple(
+    host.strip()
+    for host in os.getenv(
+        "RAILIFY_ALLOWED_HOSTS", "localhost,127.0.0.1,testserver"
+    ).split(",")
+    if host.strip()
+)
+if not ALLOWED_HOSTS:
+    raise RuntimeError("RAILIFY_ALLOWED_HOSTS must contain at least one host")
+
+
+def validate_deployment_configuration(
+    mode: str,
+    allowed_hosts: tuple[str, ...],
+    declaration: GraphBuildDeclaration,
+    network: ImportBundle,
+    history: OperationalHistory,
+    forecast: ForecastEvaluationDataset,
+) -> None:
+    if mode != "production":
+        return
+    local_hosts = {"*", "localhost", "127.0.0.1", "::1", "testserver"}
+    if local_hosts.intersection(allowed_hosts):
+        raise RuntimeError(
+            "production RAILIFY_ALLOWED_HOSTS must contain only deployed hostnames"
+        )
+    if declaration.use_scope != "operational":
+        raise RuntimeError(
+            "production requires an operational graph declaration with approval_reference"
+        )
+    synthetic = [
+        dataset.dataset.id
+        for dataset in (network.dataset, history.dataset, forecast.dataset)
+        if dataset.synthetic
+    ]
+    if synthetic:
+        raise RuntimeError(
+            "production refuses synthetic datasets: " + ", ".join(synthetic)
+        )
+
+
+validate_deployment_configuration(
+    DEPLOYMENT_MODE,
+    ALLOWED_HOSTS,
+    GRAPH_DECLARATION,
+    DEMO_BUNDLE,
+    OPERATIONAL_HISTORY,
+    FORECAST_DATASET,
+)
 OPERATIONAL_ANALYTICS = OperationalAnalytics(OPERATIONAL_HISTORY)
 FORECAST_EVALUATION = ForecastEvaluation(FORECAST_DATASET)
 SCENARIO_ENGINE = ScenarioEngine(
@@ -111,13 +169,6 @@ SCENARIO_ENGINE = ScenarioEngine(
     ],
 )
 request_times: dict[str, deque[float]] = defaultdict(deque)
-ALLOWED_HOSTS = tuple(
-    host.strip()
-    for host in os.getenv("RAILIFY_ALLOWED_HOSTS", "localhost,127.0.0.1,testserver").split(",")
-    if host.strip()
-)
-if not ALLOWED_HOSTS:
-    raise RuntimeError("RAILIFY_ALLOWED_HOSTS must contain at least one host")
 
 
 class HealthResponse(BaseModel):
@@ -132,6 +183,9 @@ class ReadinessResponse(BaseModel):
     dataset_version: str
     graph_checksum: str
     coverage_label: str
+    deployment_mode: Literal["local", "production"]
+    data_use_scope: Literal["demo", "pilot", "operational"]
+    synthetic_inputs: bool
     snapshot_source: Literal["materialized_snapshot", "in_memory_rebuild"]
 
 
@@ -318,6 +372,10 @@ SECURITY_HEADERS = {
     "X-Content-Type-Options": "nosniff",
     "X-Frame-Options": "DENY",
 }
+if DEPLOYMENT_MODE == "production":
+    SECURITY_HEADERS["Strict-Transport-Security"] = (
+        "max-age=31536000; includeSubDomains"
+    )
 
 app = FastAPI(
     title="Railify",
@@ -391,6 +449,16 @@ def readiness() -> ReadinessResponse:
         dataset_version=str(metadata["dataset_version"]),
         graph_checksum=DEMO_GRAPH.snapshot.manifest.graph_checksum,
         coverage_label=DEMO_GRAPH.coverage_label,
+        deployment_mode=DEPLOYMENT_MODE,
+        data_use_scope=GRAPH_DECLARATION.use_scope,
+        synthetic_inputs=any(
+            dataset.synthetic
+            for dataset in (
+                DEMO_BUNDLE.dataset,
+                OPERATIONAL_HISTORY.dataset,
+                FORECAST_DATASET.dataset,
+            )
+        ),
         snapshot_source=LOADED_DEMO_GRAPH.source,
     )
 

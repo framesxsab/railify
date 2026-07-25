@@ -3,6 +3,7 @@
     "dataset": {"id": "railify-new-delhi-demo", "name": "New Delhi OSM demo corridor"},
     "version": "1.0.0",
     "classification": "open",
+    "synthetic": true,
     "provenance": {
       "source_name": "OpenStreetMap via Overpass API",
       "source_url": "https://www.openstreetmap.org/copyright",

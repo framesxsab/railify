@@ -3,6 +3,7 @@
     "dataset": {"id": "north-central-history", "name": "North Central synthetic history"},
     "version": "1.0.0",
     "classification": "derived",
+    "synthetic": true,
     "provenance": {
       "source_name": "Railify synthetic Phase 5 fixture",
       "source_url": "https://github.com/framesxsab/Railify",

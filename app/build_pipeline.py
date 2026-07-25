@@ -4,8 +4,9 @@ from __future__ import annotations
 
 import json
 from pathlib import Path
+from typing import Literal
 
-from pydantic import BaseModel, Field
+from pydantic import BaseModel, Field, model_validator
 
 from app.data_contracts import load_bundle
 from app.graph_snapshots import (
@@ -23,6 +24,14 @@ class GraphBuildDeclaration(BaseModel):
     output_path: str = Field(min_length=1)
     coverage_label: str = Field(min_length=1)
     coverage_note: str = Field(min_length=1)
+    use_scope: Literal["demo", "pilot", "operational"] = "demo"
+    approval_reference: str | None = None
+
+    @model_validator(mode="after")
+    def operational_scope_requires_approval(self) -> GraphBuildDeclaration:
+        if self.use_scope == "operational" and not self.approval_reference:
+            raise ValueError("operational graph declarations require approval_reference")
+        return self
 
 
 class DeclaredGraphBuildResult(BaseModel):

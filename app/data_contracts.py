@@ -52,6 +52,7 @@ class DatasetVersion(BaseModel):
     dataset: Dataset
     version: str = Field(pattern=r"^\d+\.\d+\.\d+$")
     classification: DataClassification
+    synthetic: bool
     provenance: Provenance
 
 

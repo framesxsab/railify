@@ -2,8 +2,13 @@ import json
 from pathlib import Path
 
 import pytest
+from pydantic import ValidationError
 
-from app.build_pipeline import build_declared_graph_snapshot, project_path
+from app.build_pipeline import (
+    GraphBuildDeclaration,
+    build_declared_graph_snapshot,
+    project_path,
+)
 from app.graph_snapshots import GraphBuildError, load_graph_snapshot
 
 PROJECT_ROOT = Path(__file__).parents[1]
@@ -37,3 +42,12 @@ def test_declared_build_rejects_source_checksum_drift(tmp_path: Path) -> None:
 def test_declared_paths_cannot_escape_the_project_root(tmp_path: Path) -> None:
     with pytest.raises(GraphBuildError, match="inside the project root"):
         project_path(tmp_path, "../outside.json")
+
+
+def test_operational_graph_declaration_requires_approval_reference() -> None:
+    payload = json.loads(DECLARATION.read_text(encoding="utf-8"))
+    payload["use_scope"] = "operational"
+    payload["approval_reference"] = None
+
+    with pytest.raises(ValidationError, match="approval_reference"):
+        GraphBuildDeclaration.model_validate(payload)

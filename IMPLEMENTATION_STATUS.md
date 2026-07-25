@@ -2,10 +2,10 @@
 
 ## Current phase
 
-Phase 9 local hardening is implemented and locally verified. Railify is a
-configurable, bounded decision-support pilot; public deployment and Indian
-Railways operational acceptance remain open. Synthetic default history and a
-disabled controlled-data connector are not live operational coverage.
+Phase 9 implementation continues; its public-deployment exit gate is not met.
+Railify is a configurable, bounded decision-support pilot, not a complete
+nationwide or Indian Railways operational system. Synthetic default history and
+a disabled controlled-data connector are not live operational coverage.
 
 ## Completed
 
@@ -53,7 +53,7 @@ disabled controlled-data connector are not live operational coverage.
 - Phase 9 adds operations/release, backup/restore, rollback, and SBOM-generation
   documentation tied to the locked manifests and bounded default deployment.
 - Phase 9 local verification passed: `pip-audit` reported no known
-  vulnerabilities after upgrading locked pytest to 9.1.1; pytest (50 passed),
+  vulnerabilities after upgrading locked pytest to 9.1.1; pytest (53 passed),
   Ruff, mypy, frontend lint/build, and Compose configuration also passed.
 - Frontend `npm audit` reported no vulnerabilities after upgrading the ESLint
   chain; the upgraded rules exposed and fixed a render-time MapLibre callback-ref
@@ -68,6 +68,10 @@ disabled controlled-data connector are not live operational coverage.
   additional-train estimate (fixture utilisation 75% to 80%).
 - MapLibre is lazy-loaded, reducing the initial production JavaScript bundle
   from 1,269 KB to 209 KB (about 83%); the map code remains a deferred chunk.
+- Production mode now fails closed on local/wildcard hosts, demo-scoped graph
+  manifests, missing approval references, or synthetic graph/history/forecast
+  inputs. Production responses add HSTS; Compose is read-only, capability-free,
+  and `no-new-privileges`.
 
 ## Open verification and release gates
 
@@ -77,6 +81,8 @@ disabled controlled-data connector are not live operational coverage.
   evidence, and an independent acceptance run remain required.
 - Indian Railways use requires a licence-reviewed authoritative station/network
   input plus an approved operational-data provider; neither is shipped or faked.
+- Phase 2 nationwide static-graph coverage and Phase 4 public Alpha deployment
+  remain incomplete; later-phase code does not waive those earlier exit gates.
 - Repository is private, so GitHub private vulnerability reporting is unavailable.
   The monitored contact in `SECURITY.md` is the current reporting path.
 
@@ -86,5 +92,6 @@ disabled controlled-data connector are not live operational coverage.
 
 ## Next phase
 
-Deploy to an approved backend host, configure allowed hosts and reviewed input
-paths, then collect live health/header/rollback and stakeholder-acceptance proof.
+Build and verify the reproducible approved-data onboarding path, then deploy to
+an approved backend host and collect live health/header/rollback plus
+stakeholder-acceptance proof.

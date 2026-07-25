@@ -20,3 +20,5 @@
   boundary, conservative forecast evaluation, immutable scenario estimates,
   configurable approved-data paths, planner UI, release runbooks, accessibility
   proof, clean dependency audits, and fail-closed cross-dataset validation.
+- Production safety: structured synthetic-data metadata, approval-scoped graph
+  manifests, fail-closed production startup, HSTS, and hardened Compose runtime.

@@ -33,6 +33,9 @@ def test_readiness_reports_verified_graph_state() -> None:
     assert response.json()["status"] == "ready"
     assert response.json()["dataset_id"] == "railify-new-delhi-demo"
     assert response.json()["coverage_label"] == "bounded demo corridor"
+    assert response.json()["deployment_mode"] == "local"
+    assert response.json()["data_use_scope"] == "demo"
+    assert response.json()["synthetic_inputs"] is True
     assert response.json()["snapshot_source"] in {"materialized_snapshot", "in_memory_rebuild"}
 
 
@@ -60,6 +63,77 @@ def test_configured_paths_cannot_escape_project_root(
 
     with pytest.raises(ValueError, match="inside the project root"):
         main_module.configured_project_path("RAILIFY_GRAPH_MANIFEST", "unused.json")
+
+
+def test_production_configuration_rejects_local_demo_and_synthetic_data() -> None:
+    approved_hosts = ("railify.indianrail.gov.in",)
+    operational_declaration = main_module.GRAPH_DECLARATION.model_copy(
+        update={"use_scope": "operational", "approval_reference": "IR-DATA-APPROVAL-1"}
+    )
+
+    with pytest.raises(RuntimeError, match="deployed hostnames"):
+        main_module.validate_deployment_configuration(
+            "production",
+            ("localhost",),
+            operational_declaration,
+            main_module.DEMO_BUNDLE,
+            main_module.OPERATIONAL_HISTORY,
+            main_module.FORECAST_DATASET,
+        )
+    with pytest.raises(RuntimeError, match="operational graph declaration"):
+        main_module.validate_deployment_configuration(
+            "production",
+            approved_hosts,
+            main_module.GRAPH_DECLARATION,
+            main_module.DEMO_BUNDLE,
+            main_module.OPERATIONAL_HISTORY,
+            main_module.FORECAST_DATASET,
+        )
+    with pytest.raises(RuntimeError, match="refuses synthetic datasets"):
+        main_module.validate_deployment_configuration(
+            "production",
+            approved_hosts,
+            operational_declaration,
+            main_module.DEMO_BUNDLE,
+            main_module.OPERATIONAL_HISTORY,
+            main_module.FORECAST_DATASET,
+        )
+
+
+def test_production_configuration_accepts_approved_non_synthetic_data() -> None:
+    operational_declaration = main_module.GRAPH_DECLARATION.model_copy(
+        update={"use_scope": "operational", "approval_reference": "IR-DATA-APPROVAL-1"}
+    )
+    network = main_module.DEMO_BUNDLE.model_copy(
+        update={
+            "dataset": main_module.DEMO_BUNDLE.dataset.model_copy(
+                update={"synthetic": False}
+            )
+        }
+    )
+    history = main_module.OPERATIONAL_HISTORY.model_copy(
+        update={
+            "dataset": main_module.OPERATIONAL_HISTORY.dataset.model_copy(
+                update={"synthetic": False}
+            )
+        }
+    )
+    forecast = main_module.FORECAST_DATASET.model_copy(
+        update={
+            "dataset": main_module.FORECAST_DATASET.dataset.model_copy(
+                update={"synthetic": False}
+            )
+        }
+    )
+
+    main_module.validate_deployment_configuration(
+        "production",
+        ("railify.indianrail.gov.in",),
+        operational_declaration,
+        network,
+        history,
+        forecast,
+    )
 
 
 def test_home_serves_explorer_bundle() -> None:

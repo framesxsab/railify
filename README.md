@@ -35,8 +35,10 @@ For the containerised path:
 docker compose up --build
 ```
 
-Set `RAILIFY_ALLOWED_HOSTS` to the public hostname(s), comma-separated, before
-deploying beyond local development. The default accepts only local/test hosts.
+Set `RAILIFY_DEPLOYMENT_MODE=production` and `RAILIFY_ALLOWED_HOSTS` to only
+the public hostname(s) before operational deployment. Production startup
+rejects local/wildcard hosts, demo-scoped manifests, and synthetic graph,
+history, or forecast inputs. The default remains `local`.
 
 ## Principles
 
@@ -90,7 +92,8 @@ Approved deployments can replace the default inputs with
 `RAILIFY_GRAPH_MANIFEST`, `RAILIFY_HISTORY_PATH`, and
 `RAILIFY_FORECAST_EVALUATION_PATH`. Paths must remain inside the checkout;
 checksums, provenance, licences, and cross-dataset identities are validated at
-startup. Configuration does not grant permission to use upstream data.
+startup. Operational graph manifests also require an approval reference.
+Configuration does not grant permission to use upstream data.
 
 ## Controlled connector boundary
 
