@@ -54,6 +54,9 @@ is disabled by default, so this is not a claim of live operational coverage.
 - Phase 9 local verification passed: `pip-audit` reported no known
   vulnerabilities after upgrading locked pytest to 9.1.1; pytest (47 passed),
   Ruff, mypy, frontend lint/build, and Compose configuration also passed.
+- Frontend `npm audit` reported no vulnerabilities after upgrading the ESLint
+  chain; the upgraded rules exposed and fixed a render-time MapLibre callback-ref
+  mutation. A clean-clone run now supports the documented pre-build `503` state.
 
 ## Open verification and release gates
 

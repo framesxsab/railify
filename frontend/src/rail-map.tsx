@@ -69,9 +69,12 @@ export function RailMap({ network, stations, selectedCode, onSelect }: RailMapPr
   const selectStation = useRef(onSelect);
   const selectedStation = useRef(selectedCode);
   const visibleStations = useRef(stations);
-  selectStation.current = onSelect;
-  selectedStation.current = selectedCode;
-  visibleStations.current = stations;
+
+  useEffect(() => {
+    selectStation.current = onSelect;
+    selectedStation.current = selectedCode;
+    visibleStations.current = stations;
+  }, [onSelect, selectedCode, stations]);
 
   useEffect(() => {
     if (!mapNode.current || map.current || !network) return;
