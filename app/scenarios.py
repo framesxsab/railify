@@ -3,6 +3,7 @@
 from __future__ import annotations
 
 import hashlib
+import heapq
 import json
 from typing import Annotated, Literal
 
@@ -48,10 +49,13 @@ class ScenarioRequest(BaseModel):
 
 class ScenarioEngine:
     def __init__(
-        self, section_utilisation: list[dict[str, float | str]], station_codes: set[str]
+        self,
+        section_utilisation: list[dict[str, float | str]],
+        graph_edges: list[tuple[str, str, float]],
     ) -> None:
         self.section_utilisation = section_utilisation
-        self.station_codes = station_codes
+        self.graph_edges = graph_edges
+        self.station_codes = {code for edge in graph_edges for code in edge[:2]}
 
     def run(self, request: ScenarioRequest) -> dict[str, object]:
         sections = {
@@ -61,16 +65,22 @@ class ScenarioEngine:
             }
             for record in self.section_utilisation
         }
-        baseline = self._summary(sections, added_links=0)
-        added_links = 0
+        scenario_edges = list(self.graph_edges)
+        baseline = self._summary(sections, self.graph_edges)
         for action in request.actions:
             if isinstance(action, NewLinkAction):
                 if {action.from_code, action.to_code} - self.station_codes:
                     raise ValueError("new link endpoints must exist in the declared graph")
-                section_id = f"section:{action.from_code}-{action.to_code}"
-                if section_id in sections:
+                if (action.from_code, action.to_code) in {
+                    (source, destination) for source, destination, _ in scenario_edges
+                }:
                     raise ValueError("new link already exists in the declared graph")
-                added_links += 1
+                scenario_edges.extend(
+                    [
+                        (action.from_code, action.to_code, action.distance_km),
+                        (action.to_code, action.from_code, action.distance_km),
+                    ]
+                )
             else:
                 if action.section_id not in sections:
                     raise ValueError("scenario section is not in the declared history fixture")
@@ -79,7 +89,7 @@ class ScenarioEngine:
                     section["observed_units"] += action.additional_units
                 else:
                     section["capacity_units"] *= 1 - action.capacity_reduction_fraction
-        estimate = self._summary(sections, added_links=added_links)
+        estimate = self._summary(sections, scenario_edges)
         payload = request.model_dump(mode="json")
         return {
             "scenario_checksum": hashlib.sha256(
@@ -94,6 +104,13 @@ class ScenarioEngine:
                 ),
                 "directed_link_count": int(estimate["directed_link_count"])
                 - int(baseline["directed_link_count"]),
+                "reachable_pair_count": int(estimate["reachable_pair_count"])
+                - int(baseline["reachable_pair_count"]),
+                "mean_shortest_distance_km": round(
+                    float(estimate["mean_shortest_distance_km"])
+                    - float(baseline["mean_shortest_distance_km"]),
+                    6,
+                ),
             },
             "limitation": (
                 "Fixture-only estimate. Scenario inputs never mutate graph or history "
@@ -104,7 +121,7 @@ class ScenarioEngine:
 
     @staticmethod
     def _summary(
-        sections: dict[str, dict[str, float]], added_links: int
+        sections: dict[str, dict[str, float]], graph_edges: list[tuple[str, str, float]]
     ) -> dict[str, float | int | str]:
         utilisation = {
             section_id: values["observed_units"] / values["capacity_units"]
@@ -114,5 +131,47 @@ class ScenarioEngine:
         return {
             "max_utilisation": round(utilisation[bottleneck], 6),
             "bottleneck_section_id": bottleneck,
-            "directed_link_count": len(sections) * 2 + added_links * 2,
+            "directed_link_count": len(graph_edges),
+            "reachable_pair_count": ScenarioEngine._reachable_pair_count(graph_edges),
+            "mean_shortest_distance_km": ScenarioEngine._mean_shortest_distance(graph_edges),
         }
+
+    @staticmethod
+    def _reachable_pair_count(graph_edges: list[tuple[str, str, float]]) -> int:
+        adjacency: dict[str, set[str]] = {}
+        for source, destination, _ in graph_edges:
+            adjacency.setdefault(source, set()).add(destination)
+            adjacency.setdefault(destination, set())
+        total = 0
+        for source in adjacency:
+            seen = {source}
+            pending = [source]
+            while pending:
+                station = pending.pop()
+                for neighbor in adjacency[station] - seen:
+                    seen.add(neighbor)
+                    pending.append(neighbor)
+            total += len(seen) - 1
+        return total
+
+    @staticmethod
+    def _mean_shortest_distance(graph_edges: list[tuple[str, str, float]]) -> float:
+        adjacency: dict[str, list[tuple[str, float]]] = {}
+        for source, destination, distance in graph_edges:
+            adjacency.setdefault(source, []).append((destination, distance))
+            adjacency.setdefault(destination, [])
+        distances: list[float] = []
+        for source in adjacency:
+            best = {source: 0.0}
+            pending = [(0.0, source)]
+            while pending:
+                distance, station = heapq.heappop(pending)
+                if distance != best[station]:
+                    continue
+                for neighbor, edge_distance in adjacency[station]:
+                    candidate = distance + edge_distance
+                    if candidate < best.get(neighbor, float("inf")):
+                        best[neighbor] = candidate
+                        heapq.heappush(pending, (candidate, neighbor))
+            distances.extend(distance for station, distance in best.items() if station != source)
+        return round(sum(distances) / len(distances), 6) if distances else 0.0

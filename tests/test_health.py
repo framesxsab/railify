@@ -6,6 +6,7 @@ import pytest
 from fastapi.testclient import TestClient
 
 import app.main as main_module
+from app.data_contracts import load_forecast_evaluation, load_operational_history
 from app.main import RATE_LIMIT_MAX_REQUESTS, SECURITY_HEADERS, STATIC_DIR, app, request_times
 
 
@@ -20,7 +21,7 @@ def test_health_reports_service_state() -> None:
     response = TestClient(app).get("/api/health")
 
     assert response.status_code == 200
-    assert response.json() == {"status": "ok", "service": "railify", "phase": "5"}
+    assert response.json() == {"status": "ok", "service": "railify", "phase": "9"}
     for header, value in SECURITY_HEADERS.items():
         assert response.headers[header] == value
 
@@ -30,7 +31,35 @@ def test_readiness_reports_verified_graph_state() -> None:
 
     assert response.status_code == 200
     assert response.json()["status"] == "ready"
+    assert response.json()["dataset_id"] == "railify-new-delhi-demo"
+    assert response.json()["coverage_label"] == "bounded demo corridor"
     assert response.json()["snapshot_source"] in {"materialized_snapshot", "in_memory_rebuild"}
+
+
+def test_configured_dataset_mismatch_fails_closed() -> None:
+    history = load_operational_history(Path("data/demo/north-central-history.v1.json"))
+    forecast = load_forecast_evaluation(
+        Path("data/demo/north-central-forecast-evaluation.v1.json")
+    )
+    invalid_history = history.model_copy(
+        update={
+            "events": [history.events[0].model_copy(update={"station_code": "MISS"})]
+        }
+    )
+
+    with pytest.raises(RuntimeError, match="unknown stations: MISS"):
+        main_module.validate_runtime_datasets(
+            main_module.DEMO_BUNDLE, invalid_history, forecast
+        )
+
+
+def test_configured_paths_cannot_escape_project_root(
+    monkeypatch: pytest.MonkeyPatch,
+) -> None:
+    monkeypatch.setenv("RAILIFY_GRAPH_MANIFEST", "../outside.json")
+
+    with pytest.raises(ValueError, match="inside the project root"):
+        main_module.configured_project_path("RAILIFY_GRAPH_MANIFEST", "unused.json")
 
 
 def test_home_serves_explorer_bundle() -> None:
@@ -72,7 +101,7 @@ def test_favicon_is_served_with_the_explorer() -> None:
 
 
 def test_demo_network_exposes_provenance_and_licence() -> None:
-    response = TestClient(app).get("/api/network/demo")
+    response = TestClient(app).get("/api/network/current")
 
     assert response.status_code == 200
     body = response.json()

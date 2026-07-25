@@ -1,5 +1,8 @@
-import { FormEvent, useCallback, useEffect, useMemo, useState } from "react";
-import { RailMap } from "./rail-map";
+import { FormEvent, lazy, Suspense, useCallback, useEffect, useMemo, useState } from "react";
+
+const RailMap = lazy(() =>
+  import("./rail-map").then((module) => ({ default: module.RailMap })),
+);
 
 type Provenance = {
   source_name: string;
@@ -79,9 +82,29 @@ type OperationalSummary = {
 };
 type ConnectorStatus = { state: string; detail: string; retention_minutes: number };
 type ForecastEvaluation = { release_status: string; candidate: string; reason: string; metrics: { historical_median_mae: number; rolling_mean_mae: number } };
+type ScenarioResult = {
+  name: string;
+  baseline: { max_utilisation: number };
+  estimate: { max_utilisation: number; bottleneck_section_id: string };
+  deltas: { max_utilisation: number };
+  limitation: string;
+};
 
 async function getJson<T>(path: string): Promise<T> {
   const response = await fetch(path);
+  if (!response.ok) {
+    const payload = (await response.json().catch(() => null)) as { detail?: string } | null;
+    throw new Error(payload?.detail ?? `Request failed (${response.status})`);
+  }
+  return (await response.json()) as T;
+}
+
+async function postJson<T>(path: string, body: unknown): Promise<T> {
+  const response = await fetch(path, {
+    method: "POST",
+    headers: { "Content-Type": "application/json" },
+    body: JSON.stringify(body),
+  });
   if (!response.ok) {
     const payload = (await response.json().catch(() => null)) as { detail?: string } | null;
     throw new Error(payload?.detail ?? `Request failed (${response.status})`);
@@ -130,6 +153,10 @@ export function App() {
   const [analytics, setAnalytics] = useState<OperationalSummary | null>(null);
   const [connector, setConnector] = useState<ConnectorStatus | null>(null);
   const [forecast, setForecast] = useState<ForecastEvaluation | null>(null);
+  const [scenarioKind, setScenarioKind] = useState<"new_train" | "maintenance_block">("new_train");
+  const [scenarioAmount, setScenarioAmount] = useState("1");
+  const [scenarioResult, setScenarioResult] = useState<ScenarioResult | null>(null);
+  const [isScenarioLoading, setIsScenarioLoading] = useState(false);
   const [profile, setProfile] = useState<StationProfile | null>(null);
   const [fromCode, setFromCode] = useState("NDLS");
   const [toCode, setToCode] = useState("CSB");
@@ -160,7 +187,7 @@ export function App() {
   useEffect(() => {
     let isCurrent = true;
     void Promise.all([
-      getJson<Network>("/api/network/demo"),
+      getJson<Network>("/api/network/current"),
       getJson<GraphMetadata>("/api/graph"),
       getJson<OperationalSummary>("/api/analytics/summary"),
       getJson<ConnectorStatus>("/api/connectors/status"),
@@ -173,7 +200,9 @@ export function App() {
         setAnalytics(nextAnalytics);
         setConnector(nextConnector);
         setForecast(nextForecast);
-        setMessage("Declared demo graph ready. Select a station or compare a route.");
+        setFromCode(nextNetwork.stations[0]?.code ?? "");
+        setToCode(nextNetwork.stations[1]?.code ?? nextNetwork.stations[0]?.code ?? "");
+        setMessage("Declared graph ready. Select a station or compare a route.");
         void loadProfile(nextNetwork.stations[0]?.code ?? "NDLS");
       })
       .catch((requestError: unknown) => {
@@ -222,6 +251,31 @@ export function App() {
     }
   };
 
+  const submitScenario = async (event: FormEvent<HTMLFormElement>) => {
+    event.preventDefault();
+    const sectionId = network?.sections[0]?.id;
+    if (!sectionId) return;
+    const value = Number(scenarioAmount);
+    setIsScenarioLoading(true);
+    setError("");
+    try {
+      const action = scenarioKind === "new_train"
+        ? { kind: scenarioKind, section_id: sectionId, additional_units: value }
+        : { kind: scenarioKind, section_id: sectionId, capacity_reduction_fraction: value };
+      setScenarioResult(
+        await postJson<ScenarioResult>("/api/scenarios/evaluate", {
+          name: scenarioKind === "new_train" ? "Additional train estimate" : "Maintenance block estimate",
+          actions: [action],
+        }),
+      );
+      setMessage("Scenario estimate ready.");
+    } catch (requestError) {
+      setError(requestError instanceof Error ? requestError.message : "Could not evaluate scenario.");
+    } finally {
+      setIsScenarioLoading(false);
+    }
+  };
+
   const states = [...new Set(network?.stations.map((station) => station.state.code) ?? [])];
   const zones = [...new Set(network?.stations.map((station) => station.zone.code) ?? [])];
 
@@ -235,15 +289,14 @@ export function App() {
           <h1>Railify</h1>
           <p className="product-label">Open railway graph intelligence</p>
         </div>
-        <p className="coverage-status"><strong>Coverage:</strong> declared demo corridor; not national</p>
+        <p className="coverage-status"><strong>Coverage:</strong> {metadata?.coverage.label ?? "loading"}</p>
       </header>
 
       <main>
         <section className="intro" aria-labelledby="explorer-heading">
-          <h2 id="explorer-heading">Declared corridor explorer</h2>
+          <h2 id="explorer-heading">Declared network explorer</h2>
           <p>
-            This is a static, source-attributed demonstration of a tiny Delhi corridor. It
-            does not show live trains, timetable paths, passenger demand, or the national network.
+            {metadata?.coverage.limitation ?? "Loading declared coverage and provenance."}
           </p>
         </section>
 
@@ -266,20 +319,22 @@ export function App() {
             <div className="map-panel-head">
               <div>
                 <p className="panel-label">Geographic view</p>
-                <h3>Declared corridor</h3>
+                <h3>{metadata?.coverage.label ?? "Declared network"}</h3>
               </div>
-              <span className="map-scale">1.1 km test link</span>
+              <span className="map-scale">{network?.stations.length ?? 0} stations</span>
             </div>
-            <RailMap
-              network={network}
-              stations={filteredStations}
-              selectedCode={profile?.station.code}
-              onSelect={loadProfile}
-            />
+            <Suspense fallback={<div className="map-loading">Loading map renderer…</div>}>
+              <RailMap
+                network={network}
+                stations={filteredStations}
+                selectedCode={profile?.station.code}
+                onSelect={loadProfile}
+              />
+            </Suspense>
             {isInitialLoading && (
               <div className="map-loading" role="status">
                 <strong>Loading declared graph</strong>
-                <span>Only the bounded demo corridor will be shown.</span>
+                <span>Only the configured declared graph will be shown.</span>
               </div>
             )}
             <div className="map-footnote">
@@ -467,6 +522,55 @@ export function App() {
             <p className="loading-copy" role="status">Loading declared history.</p>
           ) : (
             <p className="empty-copy">Operational fixture could not be loaded.</p>
+          )}
+        </section>
+
+        <section className="scenario-card" aria-labelledby="scenario-heading">
+          <div className="section-heading">
+            <p className="panel-label">Planning sandbox</p>
+            <h3 id="scenario-heading">Compare immutable estimate</h3>
+          </div>
+          <form onSubmit={submitScenario}>
+            <label>
+              Scenario
+              <select
+                value={scenarioKind}
+                onChange={(event) => {
+                  const kind = event.target.value as "new_train" | "maintenance_block";
+                  setScenarioKind(kind);
+                  setScenarioAmount(kind === "new_train" ? "1" : "0.25");
+                }}
+              >
+                <option value="new_train">Additional train load</option>
+                <option value="maintenance_block">Maintenance capacity reduction</option>
+              </select>
+            </label>
+            <label>
+              {scenarioKind === "new_train" ? "Additional units" : "Reduction fraction"}
+              <input
+                type="number"
+                min={scenarioKind === "new_train" ? "0.1" : "0.01"}
+                max={scenarioKind === "new_train" ? "10" : "0.89"}
+                step={scenarioKind === "new_train" ? "0.1" : "0.01"}
+                value={scenarioAmount}
+                onChange={(event) => setScenarioAmount(event.target.value)}
+              />
+            </label>
+            <button className="route-button" type="submit" disabled={!network || isScenarioLoading}>
+              {isScenarioLoading ? "Evaluating…" : "Run estimate"}
+            </button>
+          </form>
+          {scenarioResult ? (
+            <div className="scenario-result" role="status">
+              <strong>{scenarioResult.name}</strong>
+              <p>
+                Utilisation {(scenarioResult.baseline.max_utilisation * 100).toFixed(0)}% → {(scenarioResult.estimate.max_utilisation * 100).toFixed(0)}%
+              </p>
+              <p>Bottleneck: {scenarioResult.estimate.bottleneck_section_id}</p>
+              <small>{scenarioResult.limitation}</small>
+            </div>
+          ) : (
+            <p className="empty-copy">Uses configured history without changing source data.</p>
           )}
         </section>
 

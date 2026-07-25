@@ -19,3 +19,10 @@ JSON in the implementation status only for the hardware on which it was run.
 The Phase 3 target is p95 below two seconds on the declared fixture/hardware.
 It does not establish a latency claim for a national graph, live data, or a
 deployed service.
+
+## Frontend bundle
+
+The production build lazy-loads MapLibre. The initial JavaScript bundle fell
+from 1,269 KB to 209 KB (about 83%); the 1,056 KB map chunk loads only when the
+map is rendered. These are local build artifact sizes, not network transfer or
+deployed page-load measurements.

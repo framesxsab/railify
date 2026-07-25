@@ -41,9 +41,16 @@ class RouteResult(BaseModel):
 class GraphIntelligence:
     """Read-only station, route, and metric queries for one graph snapshot."""
 
-    def __init__(self, snapshot: GraphSnapshot) -> None:
+    def __init__(
+        self,
+        snapshot: GraphSnapshot,
+        coverage_label: str = "bounded demo corridor",
+        coverage_note: str = "Static demo graph only; not a national network or train timetable.",
+    ) -> None:
         snapshot.verify_checksum()
         self.snapshot = snapshot
+        self.coverage_label = coverage_label
+        self.coverage_note = coverage_note
         self.nodes = {node.code: node for node in snapshot.nodes}
         self.adjacency: dict[str, list[GraphEdge]] = defaultdict(list)
         for edge in snapshot.edges:
@@ -53,8 +60,10 @@ class GraphIntelligence:
         self._betweenness = self._weighted_betweenness()
 
     @classmethod
-    def from_path(cls, path: Path) -> GraphIntelligence:
-        return cls(load_graph_snapshot(path))
+    def from_path(
+        cls, path: Path, coverage_label: str, coverage_note: str
+    ) -> GraphIntelligence:
+        return cls(load_graph_snapshot(path), coverage_label, coverage_note)
 
     def search_stations(self, query: str, limit: int, offset: int = 0) -> list[GraphNode]:
         needle = query.strip().casefold()
@@ -107,8 +116,8 @@ class GraphIntelligence:
             "statistics": manifest.statistics.model_dump(mode="json"),
             "provenance": manifest.provenance.model_dump(mode="json"),
             "coverage": {
-                "label": "bounded demo corridor",
-                "limitation": "Static demo graph only; not a national network or train timetable.",
+                "label": self.coverage_label,
+                "limitation": self.coverage_note,
             },
         }
 

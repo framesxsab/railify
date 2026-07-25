@@ -16,3 +16,7 @@
   validated runtime snapshots, pagination, provenance-rich explorer output,
   locked/non-root container builds, readiness/security controls, and measured
   route-latency tooling.
+- Phases 5-9: versioned synthetic history analytics, controlled-connector
+  boundary, conservative forecast evaluation, immutable scenario estimates,
+  configurable approved-data paths, planner UI, release runbooks, accessibility
+  proof, clean dependency audits, and fail-closed cross-dataset validation.

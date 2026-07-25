@@ -44,6 +44,6 @@ including controlled data or credentials.
 ## External release gates
 
 Before public release: configure production `RAILIFY_ALLOWED_HOSTS`, enable
-GitHub private vulnerability reporting or publish a monitored contact, run a
-clean-clone check, publish SBOM/audit evidence, and record deployment rollback
-evidence. These account/host actions cannot be proven from this checkout.
+GitHub private vulnerability reporting when available, use only reviewed input
+paths, publish SBOM/audit evidence, and record deployment rollback evidence.
+These account/host actions cannot be proven from this checkout.

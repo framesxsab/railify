@@ -2,9 +2,10 @@
 
 ## Current phase
 
-Phase 9 local hardening is implemented; public-release acceptance remains open.
-acceptance remains open; history is synthetic and the controlled-data connector
-is disabled by default, so this is not a claim of live operational coverage.
+Phase 9 local hardening is implemented and locally verified. Railify is a
+configurable, bounded decision-support pilot; public deployment and Indian
+Railways operational acceptance remain open. Synthetic default history and a
+disabled controlled-data connector are not live operational coverage.
 
 ## Completed
 
@@ -52,22 +53,32 @@ is disabled by default, so this is not a claim of live operational coverage.
 - Phase 9 adds operations/release, backup/restore, rollback, and SBOM-generation
   documentation tied to the locked manifests and bounded default deployment.
 - Phase 9 local verification passed: `pip-audit` reported no known
-  vulnerabilities after upgrading locked pytest to 9.1.1; pytest (47 passed),
+  vulnerabilities after upgrading locked pytest to 9.1.1; pytest (50 passed),
   Ruff, mypy, frontend lint/build, and Compose configuration also passed.
 - Frontend `npm audit` reported no vulnerabilities after upgrading the ESLint
   chain; the upgraded rules exposed and fixed a render-time MapLibre callback-ref
   mutation. A clean-clone run now supports the documented pre-build `503` state.
 - A local axe-core 4.12.1 audit of the built explorer completed with zero
   accessibility violations using a Chrome 150-matched driver.
+- Runtime graph, history, and forecast inputs are configurable through
+  project-root-confined environment paths. Startup fails closed when configured
+  history/forecast station or section identities do not match the graph.
+- The explorer reads dynamic coverage metadata and provides a real API-backed
+  scenario form. Browser verification passed for route comparison and an
+  additional-train estimate (fixture utilisation 75% to 80%).
+- MapLibre is lazy-loaded, reducing the initial production JavaScript bundle
+  from 1,269 KB to 209 KB (about 83%); the map code remains a deferred chunk.
 
 ## Open verification and release gates
 
-- No reproducible axe-core accessibility audit has passed. The earlier local driver version was incompatible with installed Chrome, and the current environment could not continue external browser-tool calls after its usage limit was reached. This is not an accessibility pass or a reported accessibility defect.
-- The full rendered browser route/search regression needs to be rerun in an environment with browser tooling available, then added to the release evidence or CI.
-- `pip-audit` still needs a permitted live vulnerability-service run.
-- An independent clean-clone run remains required, even though startup now has unit coverage for an absent materialised graph artifact and the documented source-build path is explicit.
-- No public Alpha deployment exists. A deployed Alpha, production host configuration, deployment/edge-header verification, rollback procedure, and independent acceptance run remain required before declaring the `0.1 Alpha` release gate complete.
-- Before public release, maintainers must enable GitHub private vulnerability reporting or publish a monitored security contact.
+- No public Alpha deployment exists. Docker Desktop is currently stopped; no
+  Hugging Face CLI/session or GitHub Pages deployment is available.
+- Production host configuration, deployed edge-header verification, rollback
+  evidence, and an independent acceptance run remain required.
+- Indian Railways use requires a licence-reviewed authoritative station/network
+  input plus an approved operational-data provider; neither is shipped or faked.
+- Repository is private, so GitHub private vulnerability reporting is unavailable.
+  The monitored contact in `SECURITY.md` is the current reporting path.
 
 ## Fixture boundary
 
@@ -75,5 +86,5 @@ is disabled by default, so this is not a claim of live operational coverage.
 
 ## Next phase
 
-Close the external Alpha gates: axe-core, clean-clone, public deployment/edge
-headers and rollback proof, plus maintainer security-contact configuration.
+Deploy to an approved backend host, configure allowed hosts and reviewed input
+paths, then collect live health/header/rollback and stakeholder-acceptance proof.

@@ -3,9 +3,10 @@
 Open-source graph intelligence for Indian Railways: reproducible station and
 section graphs, explainable routing, and provenance-aware analytics.
 
-> Status: pre-release Phase 5 graph explorer with bounded graph and synthetic
-> history fixtures. No source-derived national network, live operational data,
-> delay forecasts, or planning recommendations are shipped yet.
+> Status: pre-release Phase 9 decision-support pilot. Runtime inputs are
+> configurable but default to bounded graph and synthetic history fixtures. No
+> authoritative national network, live operational feed, released forecast, or
+> dispatch recommendation is shipped.
 
 ## Run locally
 
@@ -49,9 +50,10 @@ Read [implementation plan](docs/IMPLEMENTATION_PLAN.md),
 [contributing guide](CONTRIBUTING.md). Maintainers: see the
 [operations runbook](docs/OPERATIONS.md) and [SBOM instructions](docs/SBOM.md).
 
-## Graph API (bounded demo only)
+## Declared graph API
 
 - `GET /api/graph` - graph checksum, source provenance, and coverage limits.
+- `GET /api/network/current` - configured network records and validation state.
 - `GET /api/stations?q=delhi&limit=20&offset=0` and `GET /api/stations/{code}`
   - provenance-aware station search and profiles.
 - `GET /api/stations/nearby?latitude=28.64&longitude=77.22&limit=20&offset=0`
@@ -62,7 +64,7 @@ Read [implementation plan](docs/IMPLEMENTATION_PLAN.md),
 
 All public API queries are bounded. The process-local rate limiter and request
 telemetry record only method, path, status, and duration; they never record
-search or route query values. These endpoints describe the declared demo graph,
+search or route query values. These endpoints describe the configured declared graph,
 not timetables, passenger demand, or live operations. Search and nearby
 responses provide `offset`, `limit`, and `next_offset` for deterministic
 continuation. Public responses carry baseline browser security headers; CORS is
@@ -83,6 +85,12 @@ bottleneck rankings from the versioned `north-central-history.v1.json` fixture.
 It returns the input checksum, formulae, and uncertainty notice. The fixture is
 synthetic, bounded to the demo corridor, and is not live railway history or a
 representative operational sample.
+
+Approved deployments can replace the default inputs with
+`RAILIFY_GRAPH_MANIFEST`, `RAILIFY_HISTORY_PATH`, and
+`RAILIFY_FORECAST_EVALUATION_PATH`. Paths must remain inside the checkout;
+checksums, provenance, licences, and cross-dataset identities are validated at
+startup. Configuration does not grant permission to use upstream data.
 
 ## Controlled connector boundary
 

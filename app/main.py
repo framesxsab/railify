@@ -14,9 +14,13 @@ from starlette.middleware.base import RequestResponseEndpoint
 from starlette.middleware.trustedhost import TrustedHostMiddleware
 from starlette.responses import Response
 
+from app.build_pipeline import load_graph_build_declaration, project_path
 from app.connectors import ConnectorState, default_connector_status
 from app.data_contracts import (
     DatasetVersion,
+    ForecastEvaluationDataset,
+    ImportBundle,
+    OperationalHistory,
     Provenance,
     Section,
     Station,
@@ -43,21 +47,69 @@ STATIC_ASSET_DIR = STATIC_DIR / "assets"
 LOGGER = logging.getLogger("railify.requests")
 RATE_LIMIT_WINDOW_SECONDS = 60
 RATE_LIMIT_MAX_REQUESTS = 120
-DEMO_BUNDLE = load_bundle(PROJECT_ROOT / "data" / "demo" / "north-central-demo.v1.json")
+
+
+def configured_project_path(variable: str, default: str) -> Path:
+    return project_path(PROJECT_ROOT, os.getenv(variable, default))
+
+
+GRAPH_DECLARATION_PATH = configured_project_path(
+    "RAILIFY_GRAPH_MANIFEST", "data/manifests/north-central-demo.graph.v1.json"
+)
+GRAPH_DECLARATION = load_graph_build_declaration(GRAPH_DECLARATION_PATH)
+DEMO_BUNDLE = load_bundle(project_path(PROJECT_ROOT, GRAPH_DECLARATION.input_path))
 LOADED_DEMO_GRAPH = load_declared_graph(
     PROJECT_ROOT,
-    PROJECT_ROOT / "data" / "manifests" / "north-central-demo.graph.v1.json",
+    GRAPH_DECLARATION_PATH,
 )
 DEMO_GRAPH = LOADED_DEMO_GRAPH.intelligence
-OPERATIONAL_ANALYTICS = OperationalAnalytics(
-    load_operational_history(PROJECT_ROOT / "data" / "demo" / "north-central-history.v1.json")
-)
-FORECAST_EVALUATION = ForecastEvaluation(
-    load_forecast_evaluation(
-        PROJECT_ROOT / "data" / "demo" / "north-central-forecast-evaluation.v1.json"
+OPERATIONAL_HISTORY = load_operational_history(
+    configured_project_path(
+        "RAILIFY_HISTORY_PATH", "data/demo/north-central-history.v1.json"
     )
 )
-SCENARIO_ENGINE = ScenarioEngine(OPERATIONAL_ANALYTICS.section_utilisation(), set(DEMO_GRAPH.nodes))
+FORECAST_DATASET = load_forecast_evaluation(
+    configured_project_path(
+        "RAILIFY_FORECAST_EVALUATION_PATH",
+        "data/demo/north-central-forecast-evaluation.v1.json",
+    )
+)
+
+
+def validate_runtime_datasets(
+    network: ImportBundle,
+    history: OperationalHistory,
+    forecast: ForecastEvaluationDataset,
+) -> None:
+    station_codes = {station.code for station in network.stations}
+    section_ids = {section.id for section in network.sections}
+    history_station_codes = {record.station_code for record in history.stop_times}
+    history_station_codes.update(record.station_code for record in history.events)
+    forecast_station_codes = {record.station_code for record in forecast.train}
+    forecast_station_codes.update(record.station_code for record in forecast.holdout)
+    errors: list[str] = []
+    if missing := sorted(history_station_codes - station_codes):
+        errors.append(f"history references unknown stations: {', '.join(missing)}")
+    if missing := sorted(forecast_station_codes - station_codes):
+        errors.append(f"forecast references unknown stations: {', '.join(missing)}")
+    if missing := sorted(
+        {snapshot.section_id for snapshot in history.capacity_snapshots} - section_ids
+    ):
+        errors.append(f"history references unknown sections: {', '.join(missing)}")
+    if errors:
+        raise RuntimeError("configured datasets are incompatible; " + "; ".join(errors))
+
+
+validate_runtime_datasets(DEMO_BUNDLE, OPERATIONAL_HISTORY, FORECAST_DATASET)
+OPERATIONAL_ANALYTICS = OperationalAnalytics(OPERATIONAL_HISTORY)
+FORECAST_EVALUATION = ForecastEvaluation(FORECAST_DATASET)
+SCENARIO_ENGINE = ScenarioEngine(
+    OPERATIONAL_ANALYTICS.section_utilisation(),
+    [
+        (edge.from_code, edge.to_code, edge.distance_km)
+        for edge in DEMO_GRAPH.snapshot.edges
+    ],
+)
 request_times: dict[str, deque[float]] = defaultdict(deque)
 ALLOWED_HOSTS = tuple(
     host.strip()
@@ -71,12 +123,15 @@ if not ALLOWED_HOSTS:
 class HealthResponse(BaseModel):
     status: Literal["ok"]
     service: Literal["railify"]
-    phase: Literal["5"]
+    phase: Literal["9"]
 
 
 class ReadinessResponse(BaseModel):
     status: Literal["ready"]
+    dataset_id: str
+    dataset_version: str
     graph_checksum: str
+    coverage_label: str
     snapshot_source: Literal["materialized_snapshot", "in_memory_rebuild"]
 
 
@@ -232,11 +287,15 @@ class ScenarioSummaryResponse(BaseModel):
     max_utilisation: float
     bottleneck_section_id: str
     directed_link_count: int
+    reachable_pair_count: int
+    mean_shortest_distance_km: float
 
 
 class ScenarioDeltaResponse(BaseModel):
     max_utilisation: float
     directed_link_count: int
+    reachable_pair_count: int
+    mean_shortest_distance_km: float
 
 
 class ScenarioResponse(BaseModel):
@@ -262,7 +321,7 @@ SECURITY_HEADERS = {
 
 app = FastAPI(
     title="Railify",
-    version="0.0.1",
+    version="0.1.0",
     description="Open-source, provenance-aware railway graph intelligence.",
 )
 app.add_middleware(TrustedHostMiddleware, allowed_hosts=list(ALLOWED_HOSTS))
@@ -320,20 +379,29 @@ async def enforce_public_api_limits_and_log(
 
 @app.get("/api/health", tags=["operations"], response_model=HealthResponse)
 def health() -> HealthResponse:
-    return HealthResponse(status="ok", service="railify", phase="5")
+    return HealthResponse(status="ok", service="railify", phase="9")
 
 
 @app.get("/api/ready", tags=["operations"], response_model=ReadinessResponse)
 def readiness() -> ReadinessResponse:
+    metadata = DEMO_GRAPH.metadata()
     return ReadinessResponse(
         status="ready",
+        dataset_id=str(metadata["dataset_id"]),
+        dataset_version=str(metadata["dataset_version"]),
         graph_checksum=DEMO_GRAPH.snapshot.manifest.graph_checksum,
+        coverage_label=DEMO_GRAPH.coverage_label,
         snapshot_source=LOADED_DEMO_GRAPH.source,
     )
 
 
 @app.get("/api/network/demo", tags=["network"], response_model=DemoNetworkResponse)
 def demo_network() -> DemoNetworkResponse:
+    return current_network()
+
+
+@app.get("/api/network/current", tags=["network"], response_model=DemoNetworkResponse)
+def current_network() -> DemoNetworkResponse:
     report = validate_bundle(DEMO_BUNDLE)
     return DemoNetworkResponse(
         dataset=DEMO_BUNDLE.dataset,

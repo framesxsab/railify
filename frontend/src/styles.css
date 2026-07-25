@@ -114,6 +114,11 @@ input::placeholder { color: #718fa2; }
 .evidence-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; margin: 18px 0 54px; }
 .profile-card, .evidence-card, .analytics-card { border-top: 2px solid #35637d; background: #0b1926; }
 .analytics-card { margin: 18px 0; padding: 20px; }
+.scenario-card { margin: 18px 0; padding: 20px; border-top: 2px solid #f4b84b; background: #0b1926; }
+.scenario-card form { display: grid; grid-template-columns: 1fr 1fr auto; gap: 12px; align-items: end; }
+.scenario-card .route-button { grid-column: auto; padding: 0 20px; }
+.scenario-result { margin-top: 18px; padding-top: 14px; border-top: 1px solid #29455a; }
+.scenario-result p, .scenario-result small { margin: 6px 0 0; color: #b9cad5; line-height: 1.5; }
 .station-title { display: flex; gap: 10px; align-items: baseline; margin-top: 14px; }
 .station-title h3, .evidence-card h3 { font-size: 1.3rem; font-weight: 720; letter-spacing: -0.025em; }
 .station-title span { color: #f4b84b; font-family: "SFMono-Regular", Consolas, monospace; font-size: 0.78rem; }
@@ -146,6 +151,8 @@ footer { display: flex; justify-content: space-between; padding: 20px 0 34px; co
   h1 { font-size: 1.75rem; }
   .map-panel-head, .control-rail, .profile-card, .evidence-card, .analytics-card { padding: 15px; }
   .route-card form, .metric-list, .provenance-list { grid-template-columns: 1fr; }
+  .scenario-card form { grid-template-columns: 1fr; }
+  .scenario-card .route-button { grid-column: 1; }
   .rail-map { height: 360px; }
   .map-footnote { padding: 12px 15px; }
   footer { gap: 14px; align-items: flex-start; flex-direction: column; }

@@ -43,7 +43,9 @@ def load_declared_graph(
 
     destination = artifact_path or project_path(project_root, declaration.output_path)
     if destination.is_file():
-        intelligence = GraphIntelligence.from_path(destination)
+        intelligence = GraphIntelligence.from_path(
+            destination, declaration.coverage_label, declaration.coverage_note
+        )
         if intelligence.snapshot.manifest.input_checksum != input_checksum:
             raise GraphBuildError(
                 "materialized graph snapshot input checksum does not match the declared source "
@@ -56,7 +58,9 @@ def load_declared_graph(
         )
 
     return LoadedDeclaredGraph(
-        intelligence=GraphIntelligence(build_graph_snapshot(bundle)),
+        intelligence=GraphIntelligence(
+            build_graph_snapshot(bundle), declaration.coverage_label, declaration.coverage_note
+        ),
         source="in_memory_rebuild",
         artifact_path=destination,
     )
