@@ -57,6 +57,25 @@ duplicate codes, source query, retrieval time, and checksum. Compare it with
 the OSM queue to prioritize identity review, not to manufacture zone/state
 attributes or operational approval.
 
+## Reconcile independent review queues
+
+After extracting the OSM queue and exporting Wikidata candidates, identify
+codes that are unique in both sources. This is a deterministic review-priority
+list, not a merge or approval:
+
+```powershell
+uv run python scripts/reconcile_station_candidates.py `
+  --osm-candidates data/local/india-station-candidates.csv `
+  --wikidata-candidates data/local/wikidata-station-candidates.csv `
+  --output-csv data/local/shared-station-code-review.csv `
+  --report data/local/shared-station-code-quality.json
+```
+
+The report stays `not_approved`. Duplicate codes in either source are excluded
+from the shared list; even a shared unique code still needs human identity,
+state, zone, source-license, and currency review before it can enter a station
+master.
+
 ## Station-master schema
 
 ```csv
