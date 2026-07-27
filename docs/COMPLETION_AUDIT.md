@@ -7,7 +7,7 @@ does not waive an earlier gate.
 |---|---|---|
 | 0 | Reproducible API/UI, Compose, governance, CI lint/type/test/audit/image build | Implemented locally; public vulnerability-reporting path remains unavailable while the repository is private |
 | 1 | Versioned contracts, bounded OSM fixture, validation, provenance, deterministic import | Met for the declared demo corridor |
-| 2 | Reconciliation, checksum-pinned graph builder, OSM/station-master importer, canonical PostGIS schema | Pipeline implemented; national run and authoritative station-master coverage proof missing |
+| 2 | Reconciliation, checksum-pinned graph builder, OSM station review queue, reviewed-master importer, canonical PostGIS schema | Pipeline implemented; national run and authoritative station-master coverage proof missing |
 | 3 | Bounded search/profile/nearby/routes/alternatives/metrics, errors, telemetry, local p95 benchmark | Met only for the declared fixture and hardware |
 | 4 | API-backed MapLibre explorer, accessibility audit, rendered route/scenario smoke | Local implementation met; deployed public Alpha proof missing |
 | 5 | Versioned schedule/history/capacity contracts and reproducible synthetic analytics | Met for the redistributable synthetic fixture |

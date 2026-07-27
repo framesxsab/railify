@@ -37,3 +37,5 @@
 - Forecast evaluation: time-ordered hourly features, deterministic
   gradient-boosting baseline, zone/horizon and regression error evidence,
   model card, and approval-gated immutable registry promotion/rollback.
+- National import review: checksum-pinned station candidate/quality export,
+  station-area way support, ambiguity failure, and bounded snap distance.

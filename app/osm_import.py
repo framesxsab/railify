@@ -32,6 +32,7 @@ from app.graph_snapshots import GraphBuildError, build_graph_snapshot
 EARTH_RADIUS_KM = 6371.0088
 RAILWAY_VALUES = {"rail", "narrow_gauge"}
 STATION_VALUES = {"station", "halt", "stop"}
+STATION_CODE_TAGS = ("ref", "railway:ref", "uic_ref")
 
 
 @dataclass(frozen=True)
@@ -68,29 +69,29 @@ class RailwayCollector(osmium.SimpleHandler):
     def node(self, node: osmium.osm.Node) -> None:
         if node.tags.get("railway") not in STATION_VALUES or not node.location.valid():
             return
-        for raw_code in (
-            node.tags.get("ref"),
-            node.tags.get("railway:ref"),
-            node.tags.get("uic_ref"),
-        ):
-            if not raw_code:
-                continue
-            for code in raw_code.upper().split(";"):
-                normalized = code.strip()
-                if normalized in self.known_codes:
-                    self.station_points.setdefault(normalized, []).append(
-                        StationPoint(node.id, node.location.lon, node.location.lat)
-                    )
+        self._add_station_points(
+            station_codes(node.tags),
+            StationPoint(node.id, node.location.lon, node.location.lat),
+        )
 
     def way(self, way: osmium.osm.Way) -> None:
         railway = way.tags.get("railway")
-        if railway not in RAILWAY_VALUES:
-            return
         nodes = [
             (node.ref, node.location.lon, node.location.lat)
             for node in way.nodes
             if node.location.valid()
         ]
+        if railway in STATION_VALUES and nodes:
+            self._add_station_points(
+                station_codes(way.tags),
+                StationPoint(
+                    -way.id,
+                    sum(node[1] for node in nodes) / len(nodes),
+                    sum(node[2] for node in nodes) / len(nodes),
+                ),
+            )
+        if railway not in RAILWAY_VALUES:
+            return
         if len(nodes) < 2:
             return
         self.railway_way_count += 1
@@ -115,6 +116,118 @@ class RailwayCollector(osmium.SimpleHandler):
         if existing is None or edge.distance_km < existing.distance_km:
             self.adjacency[source][target] = edge
 
+    def _add_station_points(
+        self,
+        codes: list[tuple[str, str]],
+        point: StationPoint,
+    ) -> None:
+        for code, _ in codes:
+            if code in self.known_codes:
+                points = self.station_points.setdefault(code, [])
+                if point not in points:
+                    points.append(point)
+
+
+@dataclass(frozen=True)
+class OsmStationCandidate:
+    osm_type: str
+    osm_id: int
+    code: str
+    code_source: str
+    name: str
+    railway: str
+    longitude: float
+    latitude: float
+    review_status: str
+    review_note: str
+
+
+@dataclass
+class StationCandidateCollector(osmium.SimpleHandler):
+    candidates: list[OsmStationCandidate] = field(default_factory=list)
+    node_count: int = 0
+    way_count: int = 0
+
+    def node(self, node: osmium.osm.Node) -> None:
+        railway = node.tags.get("railway")
+        if railway not in STATION_VALUES or not node.location.valid():
+            return
+        self.node_count += 1
+        self._add_candidates(
+            "node",
+            node.id,
+            node.tags,
+            railway,
+            node.location.lon,
+            node.location.lat,
+        )
+
+    def way(self, way: osmium.osm.Way) -> None:
+        railway = way.tags.get("railway")
+        if railway not in STATION_VALUES:
+            return
+        coordinates = [
+            (node.location.lon, node.location.lat)
+            for node in way.nodes
+            if node.location.valid()
+        ]
+        if not coordinates:
+            return
+        self.way_count += 1
+        self._add_candidates(
+            "way",
+            way.id,
+            way.tags,
+            railway,
+            sum(point[0] for point in coordinates) / len(coordinates),
+            sum(point[1] for point in coordinates) / len(coordinates),
+        )
+
+    def _add_candidates(
+        self,
+        osm_type: str,
+        osm_id: int,
+        tags: osmium.osm.TagList,
+        railway: str,
+        longitude: float,
+        latitude: float,
+    ) -> None:
+        codes = station_codes(tags)
+        name = (tags.get("name") or tags.get("name:en") or "").strip()
+        if not codes:
+            codes = [("", "missing")]
+        for code, source in codes:
+            self.candidates.append(
+                OsmStationCandidate(
+                    osm_type=osm_type,
+                    osm_id=osm_id,
+                    code=code,
+                    code_source=source,
+                    name=name,
+                    railway=railway,
+                    longitude=round(longitude, 7),
+                    latitude=round(latitude, 7),
+                    review_status="needs_review",
+                    review_note=(
+                        "verify identity, state, zone, and licence against an approved source"
+                        if code
+                        else "missing station code; assign only from an approved identity source"
+                    ),
+                )
+            )
+
+
+@dataclass(frozen=True)
+class StationCandidateResult:
+    input_checksum: str
+    candidates: list[OsmStationCandidate]
+    node_count: int
+    way_count: int
+    coded_candidate_count: int
+    missing_code_count: int
+    duplicate_codes: list[str]
+    candidate_checksum: str
+
 
 @dataclass(frozen=True)
 class OsmImportResult:
@@ -124,6 +237,21 @@ class OsmImportResult:
     missing_station_codes: list[str]
     railway_node_count: int
     railway_way_count: int
+
+
+def station_codes(tags: osmium.osm.TagList) -> list[tuple[str, str]]:
+    codes: list[tuple[str, str]] = []
+    seen: set[str] = set()
+    for tag in STATION_CODE_TAGS:
+        raw = tags.get(tag)
+        if not raw:
+            continue
+        for value in raw.upper().replace(",", ";").split(";"):
+            code = value.strip()
+            if code and code not in seen:
+                seen.add(code)
+                codes.append((code, tag))
+    return codes
 
 
 def sha256_file(path: Path) -> str:
@@ -227,8 +355,23 @@ def snap_stations(
     missing: list[str] = []
     used_roots: dict[int, str] = {}
     for code in sorted(station_master):
+        points = collector.station_points.get(code, [])
+        if any(
+            haversine_km(
+                left.latitude,
+                left.longitude,
+                right.latitude,
+                right.longitude,
+            )
+            > max_snap_distance_km
+            for index, left in enumerate(points)
+            for right in points[index + 1 :]
+        ):
+            raise GraphBuildError(
+                f"station code {code} is ambiguous across {len(points)} OSM features"
+            )
         best: tuple[float, int, StationPoint] | None = None
-        for point in collector.station_points.get(code, []):
+        for point in points:
             if point.node_id in collector.coordinates:
                 candidate = (0.0, point.node_id, point)
                 if best is None or candidate[:2] < best[:2]:
@@ -348,8 +491,8 @@ def import_osm_network(
 ) -> OsmImportResult:
     if not 0 < minimum_station_coverage <= 1:
         raise GraphBuildError("minimum station coverage must be above 0 and at most 1")
-    if max_snap_distance_km <= 0:
-        raise GraphBuildError("maximum snap distance must be positive")
+    if not 0 < max_snap_distance_km <= 5:
+        raise GraphBuildError("maximum snap distance must be above 0 and at most 5 km")
     verify_file_checksum(osm_path, expected_osm_checksum, "OSM input")
     verify_file_checksum(
         station_master_path, expected_station_master_checksum, "station master"
@@ -469,5 +612,87 @@ def write_import_result(result: OsmImportResult, destination: Path) -> None:
             ensure_ascii=True,
         )
         + "\n",
+        encoding="utf-8",
+    )
+
+
+def extract_station_candidates(
+    osm_path: Path,
+    *,
+    expected_osm_checksum: str,
+    location_storage: str = "flex_mem",
+) -> StationCandidateResult:
+    verify_file_checksum(osm_path, expected_osm_checksum, "OSM input")
+    collector = StationCandidateCollector()
+    collector.apply_file(str(osm_path), locations=True, idx=location_storage)
+    if not collector.candidates:
+        raise GraphBuildError("OSM input contains no station candidates")
+    candidates = sorted(
+        collector.candidates,
+        key=lambda item: (
+            item.code == "",
+            item.code,
+            item.osm_type,
+            item.osm_id,
+            item.code_source,
+        ),
+    )
+    counts: dict[str, int] = {}
+    for candidate in candidates:
+        if candidate.code:
+            counts[candidate.code] = counts.get(candidate.code, 0) + 1
+    payload = [
+        {
+            key: value
+            for key, value in candidate.__dict__.items()
+            if key not in {"review_status", "review_note"}
+        }
+        for candidate in candidates
+    ]
+    candidate_checksum = hashlib.sha256(
+        json.dumps(payload, sort_keys=True, separators=(",", ":")).encode("utf-8")
+    ).hexdigest()
+    return StationCandidateResult(
+        input_checksum=expected_osm_checksum,
+        candidates=candidates,
+        node_count=collector.node_count,
+        way_count=collector.way_count,
+        coded_candidate_count=sum(bool(item.code) for item in candidates),
+        missing_code_count=sum(not item.code for item in candidates),
+        duplicate_codes=sorted(code for code, count in counts.items() if count > 1),
+        candidate_checksum=candidate_checksum,
+    )
+
+
+def write_station_candidate_review(
+    result: StationCandidateResult,
+    *,
+    csv_path: Path,
+    report_path: Path,
+) -> None:
+    csv_path.parent.mkdir(parents=True, exist_ok=True)
+    with csv_path.open("w", encoding="utf-8", newline="") as output:
+        fieldnames = list(OsmStationCandidate.__dataclass_fields__)
+        writer = csv.DictWriter(output, fieldnames=fieldnames, lineterminator="\n")
+        writer.writeheader()
+        writer.writerows(candidate.__dict__ for candidate in result.candidates)
+    report = {
+        "input_checksum": result.input_checksum,
+        "candidate_checksum": result.candidate_checksum,
+        "candidate_count": len(result.candidates),
+        "node_count": result.node_count,
+        "way_count": result.way_count,
+        "coded_candidate_count": result.coded_candidate_count,
+        "missing_code_count": result.missing_code_count,
+        "duplicate_codes": result.duplicate_codes,
+        "approval_status": "not_approved",
+        "limitation": (
+            "OSM candidates are a review queue, not an authoritative station master. "
+            "State, zone, identity, currency, and licence require independent approval."
+        ),
+    }
+    report_path.parent.mkdir(parents=True, exist_ok=True)
+    report_path.write_text(
+        json.dumps(report, indent=2, sort_keys=True) + "\n",
         encoding="utf-8",
     )

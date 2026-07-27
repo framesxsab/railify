@@ -62,7 +62,7 @@ a disabled controlled-data connector are not live operational coverage.
 - Phase 9 adds operations/release, backup/restore, rollback, and SBOM-generation
   documentation tied to the locked manifests and bounded default deployment.
 - Phase 9 local verification passed: `pip-audit` reported no known
-  vulnerabilities after upgrading locked pytest to 9.1.1; pytest (77 passed),
+  vulnerabilities after upgrading locked pytest to 9.1.1; pytest (81 passed),
   Ruff, mypy, frontend lint/build, and Compose configuration also passed.
 - Frontend `npm audit` reported no vulnerabilities after upgrading the ESLint
   chain; the upgraded rules exposed and fixed a render-time MapLibre callback-ref
@@ -90,6 +90,11 @@ a disabled controlled-data connector are not live operational coverage.
   locations, compresses track topology into adjacent-station sections, and
   fails on insufficient coverage, ambiguity, disconnection, or geometry drift.
   Missing/mixed gauge remains `unknown` and blocks operational release.
+- The importer now recognizes tagged station-area ways, rejects spatially
+  separated duplicate station refs, and bounds identity snapping at five
+  kilometres. A separate checksum-pinned candidate export produces an
+  explicitly unapproved CSV review queue plus missing/duplicate quality report
+  without pretending to be a station master.
 - A stdlib live-release verifier now requires HTTPS/HSTS in production and
   proves health, readiness, homepage, graph metadata, deployed mode,
   non-synthetic state, dataset identity, graph checksum, and security headers.

@@ -114,6 +114,11 @@ checksum-pinned OSM extract and reviewed station-master CSV. It preserves
 unknown gauge, enforces a station-coverage gate, and does not turn open
 geography into operational authority.
 
+If a station master is not ready, `scripts/extract_osm_station_candidates.py`
+emits a checksum-pinned OSM review queue and quality report. Its rows remain
+unapproved and require independent identity, state, zone, currency, and licence
+review before import.
+
 Validated bundles can be imported transactionally into the versioned
 PostgreSQL/PostGIS canonical store, then materialized back into a pinned graph
 snapshot. See `docs/DATABASE.md`; the database never enters the API request

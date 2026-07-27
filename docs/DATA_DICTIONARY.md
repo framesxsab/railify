@@ -14,6 +14,7 @@
 | Persisted station / section | dataset version plus canonical ID, SRID 4326 geometry | PostGIS spatial review source for materialized graph snapshots. |
 | SourceStationRecord | source record ID, raw code/name, provenance | Immutable source-specific station identity. |
 | StationMatch | canonical station code, confidence, rationale | Deterministic reconciliation outcome. |
+| OSM station review candidate | OSM feature ID/type, raw code source, name, point, review status | Non-authoritative queue for independent station-master review. |
 | GraphBuildDeclaration | input path/checksum, output path, coverage note | Reproducible bounded graph-build instruction. |
 | GraphSnapshot | nodes, directed edges, manifest, checksum | Materialised routing graph artifact. |
 | Station profile | station, adjacent nodes, transparent graph metrics | Read-only view over a verified snapshot. |

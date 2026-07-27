@@ -20,6 +20,26 @@ point, not operational authority.
 Never commit controlled source files. Put local reviewed inputs under
 `data/local/`.
 
+## Build a station review queue
+
+When no reviewed station master exists yet, extract a deterministic review
+inventory from the same pinned OSM file:
+
+```powershell
+uv run --group data python scripts/extract_osm_station_candidates.py `
+  --osm data/local/india-260724.osm.pbf `
+  --osm-sha256 "<64-character SHA256>" `
+  --output-csv data/local/india-station-candidates.csv `
+  --report data/local/india-station-candidate-quality.json
+```
+
+The CSV includes coded and uncoded station/halt nodes plus station-area ways.
+Every row is `needs_review`; the quality report is `not_approved` and lists
+missing codes, duplicate codes, counts, and a candidate checksum. This output
+is not the station-master schema and deliberately omits state and railway zone.
+A human must reconcile identity, state, zone, currency, and licence against an
+approved independent source before creating `stations.csv`.
+
 ## Station-master schema
 
 ```csv
@@ -28,7 +48,10 @@ NDLS,New Delhi,DL,Delhi,NR,Northern Railway
 ```
 
 Codes must be unique. OSM station nodes are matched by `ref`, `railway:ref`, or
-`uic_ref`; the station master remains the identity source.
+`uic_ref`; tagged station-area ways are matched by centroid. Multiple OSM
+features with the same code are accepted only when they fall within the
+configured snap tolerance; spatially separated duplicates fail as ambiguous.
+The station master remains the identity source.
 
 ## Reproducible transform
 
@@ -60,11 +83,12 @@ uv run --group data python scripts/import_osm_network.py `
 ```
 
 Default station coverage gate is 100%, snap distance is 500 metres, and source
-checksums must match. Import uses a disk-backed node-location cache, keeps only
-supported railway ways, snaps reviewed station identities to track topology,
-and compresses intermediate track nodes into deterministic adjacent-station
-sections. Missing/ambiguous stations, disconnected results, geometry failures,
-and checksum drift fail closed.
+checksums must match. Snap distance is bounded above at five kilometres to
+prevent unsafe long-distance identity joins. Import uses a disk-backed
+node-location cache, keeps only supported railway ways, snaps reviewed station
+identities to track topology, and compresses intermediate track nodes into
+deterministic adjacent-station sections. Missing/ambiguous stations,
+disconnected results, geometry failures, and checksum drift fail closed.
 
 Unknown or mixed gauge is preserved as `unknown`; it is never guessed as broad
 gauge. Pilot manifests may retain review warnings. Operational release
