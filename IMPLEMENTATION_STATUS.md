@@ -64,6 +64,9 @@ a disabled controlled-data connector are not live operational coverage.
 - Phase 9 local verification passed: `pip-audit` reported no known
   vulnerabilities after upgrading locked pytest to 9.1.1; pytest (81 passed),
   Ruff, mypy, frontend lint/build, and Compose configuration also passed.
+- CI now runs a full-reachable-history Gitleaks scan before the build and test
+  job. A finding fails the release pipeline; it is preventative repository
+  evidence, not proof that deployed secret management is approved.
 - Frontend `npm audit` reported no vulnerabilities after upgrading the ESLint
   chain; the upgraded rules exposed and fixed a render-time MapLibre callback-ref
   mutation. A clean-clone run now supports the documented pre-build `503` state.

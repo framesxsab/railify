@@ -39,3 +39,5 @@
   model card, and approval-gated immutable registry promotion/rollback.
 - National import review: checksum-pinned station candidate/quality export,
   station-area way support, ambiguity failure, and bounded snap distance.
+- Release security: full-reachable-history Gitleaks CI scan blocks builds on
+  committed secret findings.

@@ -24,6 +24,13 @@ docker compose config --quiet
 docker build -t railify:release .
 ```
 
+The CI workflow scans the complete reachable Git history with an immutable-pinned
+Gitleaks action before the build job. Treat a finding as a release blocker: revoke or rotate the
+credential outside the repository, remove it from the current state and any
+required reachable history under an approved incident process, then rerun CI.
+The scan does not replace secret management, deployment access controls, or
+independent security review.
+
 Run browser route, station, analytics, and scenario smoke plus an axe-core audit
 against the built image before publishing. Confirm `/api/health`, `/api/ready`,
 and security headers from the deployed hostname.
