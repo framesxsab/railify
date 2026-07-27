@@ -16,6 +16,11 @@ def main() -> None:
     parser.add_argument("--osm-sha256", required=True)
     parser.add_argument("--output-csv", required=True)
     parser.add_argument("--report", required=True)
+    parser.add_argument(
+        "--location-storage",
+        default="sparse_file_array",
+        help="pyosmium location storage (use flex_mem for faster one-off extraction)",
+    )
     parser.add_argument("--force", action="store_true")
     args = parser.parse_args()
 
@@ -27,14 +32,17 @@ def main() -> None:
         raise GraphBuildError("candidate CSV and report paths must differ")
     if not args.force and (csv_path.exists() or report_path.exists()):
         raise GraphBuildError("candidate output exists; use --force to replace")
-    location_cache = project_path(
-        root,
-        f"data/builds/osm-candidate-locations-{args.osm_sha256[:12]}.cache",
-    )
+    location_storage = args.location_storage
+    if location_storage == "sparse_file_array":
+        location_cache = project_path(
+            root,
+            f"data/builds/osm-candidate-locations-{args.osm_sha256[:12]}.cache",
+        )
+        location_storage = f"sparse_file_array,{location_cache}"
     result = extract_station_candidates(
         osm_path,
         expected_osm_checksum=args.osm_sha256,
-        location_storage=f"sparse_file_array,{location_cache}",
+        location_storage=location_storage,
     )
     write_station_candidate_review(
         result,

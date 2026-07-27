@@ -33,6 +33,10 @@ uv run --group data python scripts/extract_osm_station_candidates.py `
   --report data/local/india-station-candidate-quality.json
 ```
 
+For a one-off large extract on a machine with sufficient RAM, add
+`--location-storage flex_mem`; the default disk-backed cache is safer for
+repeatable low-memory builds.
+
 The CSV includes coded and uncoded station/halt nodes plus station-area ways.
 Every row is `needs_review`; the quality report is `not_approved` and lists
 missing codes, duplicate codes, counts, and a candidate checksum. This output
