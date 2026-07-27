@@ -56,6 +56,9 @@ a disabled controlled-data connector are not live operational coverage.
 - A current real-browser snapshot renders boosting/median/rolling MAE, both
   forecast horizons, regression error-bin count, inactive registry state, and
   the synthetic no-release limitation with zero console errors or warnings.
+- A fresh browser smoke against the built container verified explorer loading,
+  declared NDLS-to-CSB route evidence (1.1 km), selected-station provenance,
+  and the immutable additional-train estimate (75% to 80%).
 - Phase 8 provides bounded immutable scenario estimates for new train load,
   maintenance capacity reductions, and hypothetical links. It returns baseline,
   estimate, deltas, and an input checksum without mutating graph/history data.
