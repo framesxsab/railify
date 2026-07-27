@@ -47,6 +47,12 @@ The first Alembic migration enables PostGIS and creates:
 SQLite is used only for fast migration/import contract tests. Production
 evidence requires running the same migration against PostgreSQL/PostGIS.
 
+CI starts PostgreSQL 17 with PostGIS 3.5 and verifies migration, import, and
+checksum-pinned graph materialization on every change. A local PostgreSQL 17 /
+PostGIS 3.5 dump/restore drill also rebuilt the same pinned snapshot from a
+fresh restore database. Repeat the drill with approved inputs and the target
+host backup system before an operational release.
+
 ## Deployment
 
 The Compose password is local-only. Managed deployments must inject a secret

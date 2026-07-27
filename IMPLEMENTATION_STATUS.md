@@ -110,17 +110,17 @@ a disabled controlled-data connector are not live operational coverage.
   schema, Alembic migration, immutable transactional bundle import, quarantine
   evidence, SRID 4326 station/section geometry with GIST indexes, and
   checksum-pinned graph materialization back out of the database.
-- The migration executes end to end in isolated SQLite contract tests and
-  compiles complete PostgreSQL/PostGIS DDL. The Docker daemon is unavailable,
-  so a live PostGIS migration/restore drill remains unproven.
+- CI now starts PostgreSQL 17/PostGIS 3.5 to execute migration, transactional
+  import, and checksum-pinned graph materialization. A local live drill also
+  completed migration, idempotent import, dump/restore, and identical graph
+  rebuild from a fresh restore database.
 
 ## Open verification and release gates
 
-- No public Alpha deployment exists. Docker Desktop is currently stopped; no
-  Hugging Face CLI/session or GitHub Pages deployment is available.
+- No public Alpha deployment exists; no approved backend host is configured.
 - Production host configuration, deployed edge-header verification, rollback
-  evidence, live PostGIS migration/restore evidence, and an independent
-  acceptance run remain required.
+  evidence, target-host restore evidence, and an independent acceptance run
+  remain required.
 - Indian Railways use requires a licence-reviewed authoritative station/network
   input plus an approved operational-data provider; neither is shipped or faked.
 - Phase 2 nationwide static-graph coverage and Phase 4 public Alpha deployment

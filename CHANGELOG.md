@@ -41,3 +41,6 @@
   station-area way support, ambiguity failure, and bounded snap distance.
 - Release security: full-reachable-history Gitleaks CI scan blocks builds on
   committed secret findings.
+- Canonical persistence: fixed PostgreSQL station/section flush ordering, added
+  CI-backed PostGIS migration/import/materialization, and proved local
+  dump/restore graph checksum recovery.

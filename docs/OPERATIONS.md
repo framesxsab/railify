@@ -107,6 +107,6 @@ including controlled data or credentials.
 
 Before public release: configure production mode and approved inputs, enable
 GitHub private vulnerability reporting when available, publish SBOM/audit
-evidence, execute the migration and restore drill on PostgreSQL/PostGIS, and
-record deployment rollback evidence. These account/host actions cannot be
-proven from this checkout.
+evidence, repeat the migration and restore drill with the target host backup
+system, and record deployment rollback evidence. These account/host actions
+cannot be proven from this checkout.

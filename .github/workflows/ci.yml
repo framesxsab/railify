@@ -12,7 +12,7 @@ jobs:
   secret-scan:
     runs-on: ubuntu-latest
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4
         with:
           fetch-depth: 0
       - uses: gitleaks/gitleaks-action@dcedce43c6f43de0b836d1fe38946645c9c638dc # v2
@@ -20,14 +20,42 @@ jobs:
           GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
           GITLEAKS_ENABLE_COMMENTS: "false"
 
+  persistence:
+    runs-on: ubuntu-latest
+    services:
+      database:
+        image: postgis/postgis:17-3.5
+        env:
+          POSTGRES_DB: railify
+          POSTGRES_USER: railify
+          POSTGRES_PASSWORD: railify-local-only
+        ports:
+          - 5432:5432
+        options: >-
+          --health-cmd "pg_isready -U railify -d railify"
+          --health-interval 10s
+          --health-timeout 5s
+          --health-retries 5
+    env:
+      RAILIFY_DATABASE_URL: postgresql+psycopg://railify:railify-local-only@127.0.0.1:5432/railify
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4
+      - uses: astral-sh/setup-uv@d0d8abe699bfb85fec6de9f7adb5ae17292296ff # v6
+        with:
+          version: "0.11.21"
+      - run: uv sync --all-groups --frozen
+      - run: uv run alembic upgrade head
+      - run: uv run python scripts/import_bundle_db.py --bundle data/demo/north-central-demo.v1.json
+      - run: uv run python scripts/build_graph_snapshot_from_db.py --dataset-id railify-new-delhi-demo --version 1.0.0 --expected-content-hash 091c209235e65776c3dc7c6c9f6d22b94fb219f23fca1555b21e7218cc84477c --output data/local/ci-postgis.graph.v1.json
+
   verify:
     runs-on: ubuntu-latest
     steps:
-      - uses: actions/checkout@v4
-      - uses: astral-sh/setup-uv@v6
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4
+      - uses: astral-sh/setup-uv@d0d8abe699bfb85fec6de9f7adb5ae17292296ff # v6
         with:
           version: "0.11.21"
-      - uses: actions/setup-node@v4
+      - uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020 # v4
         with:
           node-version: 22
           cache: npm

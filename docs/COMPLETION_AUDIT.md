@@ -14,7 +14,7 @@ does not waive an earlier gate.
 | 6 | Credential boundary, replay safety, retention, retry, staleness/status degradation | Boundary met; no provider integration is allowed until a provider is approved |
 | 7 | Time-ordered hourly station/section features, median/rolling/boosting evaluation, zone/horizon MAE, error bins, model card, and approved immutable registry transitions | Met for synthetic evaluation; metric gate passes but no model is active or released |
 | 8 | Immutable bounded new-train, maintenance, and new-link scenarios with guardrails | Met for fixture scenarios |
-| 9 | Locked build, dependency and full-history secret scans, security/a11y audits, runbooks, SBOM process, SLO targets, live verifier | Partial: live PostGIS drill, public deployment, rollback, deployed monitoring, independent acceptance, and licence review remain |
+| 9 | Locked build, dependency and full-history secret scans, CI PostGIS migration/import/materialization, local PostGIS dump/restore proof, security/a11y audits, runbooks, SBOM process, SLO targets, live verifier | Partial: public deployment, target-host restore, rollback, deployed monitoring, independent acceptance, and licence review remain |
 
 ## Completion blockers outside this checkout
 

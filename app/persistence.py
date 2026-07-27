@@ -291,6 +291,8 @@ def persist_bundle(engine: Engine, bundle: ImportBundle) -> ImportOutcome:
                 **provenance_fields(bundle.dataset.provenance),
             )
         )
+        # PostgreSQL enforces the station endpoint foreign keys immediately.
+        session.flush()
         session.add_all(
             [
                 StationRow(
@@ -311,6 +313,7 @@ def persist_bundle(engine: Engine, bundle: ImportBundle) -> ImportOutcome:
                 for ordinal, station in enumerate(bundle.stations)
             ]
         )
+        session.flush()
         session.add_all(
             [
                 SectionRow(
