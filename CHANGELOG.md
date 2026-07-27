@@ -44,3 +44,6 @@
 - Canonical persistence: fixed PostgreSQL station/section flush ordering, added
   CI-backed PostGIS migration/import/materialization, and proved local
   dump/restore graph checksum recovery.
+- Open-data review: stdlib Wikidata P5696 candidate export captures CC0 station
+  codes, coordinates, duplicate/missing-field evidence, and checksum without
+  treating them as an approved station master.

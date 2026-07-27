@@ -40,6 +40,23 @@ is not the station-master schema and deliberately omits state and railway zone.
 A human must reconcile identity, state, zone, currency, and licence against an
 approved independent source before creating `stations.csv`.
 
+## Independent open-code review source
+
+Wikidata's Indian Railways station-code property is CC0 data and can provide a
+second, independently maintained candidate inventory. It is not an authority
+and must not be converted directly into `stations.csv`:
+
+```powershell
+uv run python scripts/fetch_wikidata_station_candidates.py `
+  --output-csv data/local/wikidata-station-candidates.csv `
+  --report data/local/wikidata-station-candidate-quality.json
+```
+
+Every output row is `needs_review`; the report records missing coordinates,
+duplicate codes, source query, retrieval time, and checksum. Compare it with
+the OSM queue to prioritize identity review, not to manufacture zone/state
+attributes or operational approval.
+
 ## Station-master schema
 
 ```csv

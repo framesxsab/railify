@@ -65,7 +65,7 @@ a disabled controlled-data connector are not live operational coverage.
 - Phase 9 adds operations/release, backup/restore, rollback, and SBOM-generation
   documentation tied to the locked manifests and bounded default deployment.
 - Phase 9 local verification passed: `pip-audit` reported no known
-  vulnerabilities after upgrading locked pytest to 9.1.1; pytest (81 passed),
+  vulnerabilities after upgrading locked pytest to 9.1.1; pytest (83 passed),
   Ruff, mypy, frontend lint/build, and Compose configuration also passed.
 - CI now runs a full-reachable-history Gitleaks scan before the build and test
   job. A finding fails the release pipeline; it is preventative repository
@@ -101,6 +101,10 @@ a disabled controlled-data connector are not live operational coverage.
   kilometres. A separate checksum-pinned candidate export produces an
   explicitly unapproved CSV review queue plus missing/duplicate quality report
   without pretending to be a station master.
+- A public Wikidata P5696 export produced 9,590 CC0 Indian Railways
+  station-code candidates (seven duplicate codes and seven missing
+  coordinates); every row is explicitly `needs_review` and remains outside
+  runtime inputs and the station-master contract.
 - A stdlib live-release verifier now requires HTTPS/HSTS in production and
   proves health, readiness, homepage, graph metadata, deployed mode,
   non-synthetic state, dataset identity, graph checksum, and security headers.
