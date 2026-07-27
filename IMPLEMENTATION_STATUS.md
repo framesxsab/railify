@@ -105,6 +105,11 @@ a disabled controlled-data connector are not live operational coverage.
   station-code candidates (seven duplicate codes and seven missing
   coordinates); every row is explicitly `needs_review` and remains outside
   runtime inputs and the station-master contract.
+- A dated Geofabrik India extract (`india-260701.osm.pbf`) was downloaded
+  locally, publisher-MD5 and SHA-256 verified, and scanned into 14,667 OSM
+  station candidates (11,515 coded, 3,152 uncoded, 485 duplicate codes).
+  Reconciliation against Wikidata found 8,433 shared unique codes. These are
+  review-priority inventories only: no row is approved or loaded into runtime.
 - A stdlib live-release verifier now requires HTTPS/HSTS in production and
   proves health, readiness, homepage, graph metadata, deployed mode,
   non-synthetic state, dataset identity, graph checksum, and security headers.
@@ -132,8 +137,9 @@ a disabled controlled-data connector are not live operational coverage.
   input plus an approved operational-data provider; neither is shipped or faked.
 - Phase 2 nationwide static-graph coverage and Phase 4 public Alpha deployment
   remain incomplete; later-phase code does not waive those earlier exit gates.
-- No pinned national extract or approved national station master is present, so
-  the importer has fixture proof but no national-scale coverage evidence yet.
+- A pinned national extract and national-scale candidate evidence now exist
+  locally, but no authoritative station master has been approved, so the
+  importer still cannot produce an operational national graph.
 - Repository is private, so GitHub private vulnerability reporting is unavailable.
   The monitored contact in `SECURITY.md` is the current reporting path.
 
