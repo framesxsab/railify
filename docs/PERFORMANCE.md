@@ -20,6 +20,10 @@ The Phase 3 target is p95 below two seconds on the declared fixture/hardware.
 It does not establish a latency claim for a national graph, live data, or a
 deployed service.
 
+The 2026-09-15 static-only run on Windows 11 / Python 3.14.3 measured 100
+requests at p50 1.192 ms and p95 1.874 ms. Disabling derived inputs did not
+change the bounded route path; this is still fixture-only evidence.
+
 ## Frontend bundle
 
 The production build lazy-loads MapLibre. The initial JavaScript bundle fell

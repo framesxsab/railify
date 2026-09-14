@@ -129,6 +129,13 @@ a disabled controlled-data connector are not live operational coverage.
 - Static-only runtime is now supported: empty history/forecast paths disable
   optional derived layers while preserving the graph explorer and routing API;
   analytics, forecast, and scenario endpoints fail explicitly with `503`.
+- A real Chrome acceptance run in static-only mode verified explorer loading,
+  station profile selection, declared NDLS-to-CSB route evidence with source
+  provenance, disabled scenario controls, and no browser console warnings or
+  errors.
+- The static-only route benchmark measured 100 requests at p50 1.192 ms and
+  p95 1.874 ms on Windows 11 / Python 3.14.3. This remains fixture-only local
+  evidence and is not a national or production latency claim.
 
 ## Open verification and release gates
 

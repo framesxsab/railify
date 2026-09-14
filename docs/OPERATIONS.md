@@ -31,9 +31,13 @@ required reachable history under an approved incident process, then rerun CI.
 The scan does not replace secret management, deployment access controls, or
 independent security review.
 
-Run browser route, station, analytics, and scenario smoke plus an axe-core audit
-against the built image before publishing. Confirm `/api/health`, `/api/ready`,
-and security headers from the deployed hostname.
+Run browser route and station smoke plus an axe-core audit against the built
+image before publishing. For a static-only Alpha, set both derived input paths
+to `none` and confirm analytics, forecast, and scenario endpoints report `503`
+while `/api/health`, `/api/ready`, routing, and station evidence remain usable.
+When derived inputs are enabled, include analytics and scenario smoke as well.
+Confirm the operations endpoints and security headers from the deployed
+hostname.
 
 Capture machine-readable live release evidence:
 
