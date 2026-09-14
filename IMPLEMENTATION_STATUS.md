@@ -136,6 +136,8 @@ a disabled controlled-data connector are not live operational coverage.
 - The static-only route benchmark measured 100 requests at p50 1.192 ms and
   p95 1.874 ms on Windows 11 / Python 3.14.3. This remains fixture-only local
   evidence and is not a national or production latency claim.
+- Graph startup now defers weighted betweenness until station metrics are
+  requested; route and readiness paths avoid that national-scale computation.
 
 ## Open verification and release gates
 

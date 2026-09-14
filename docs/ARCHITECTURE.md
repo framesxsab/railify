@@ -47,7 +47,9 @@ is not a dispatch or safety-control system.
 NetworkX remains appropriate until a recorded approved-dataset benchmark misses
 the published latency target. A graph database, queue, cache, or split service
 requires measured evidence first. National browser rendering remains bounded;
-the UI never loads every edge into one view.
+the UI never loads every edge into one view. Weighted betweenness is computed
+on the first station-metrics request instead of during graph startup, so static
+routing and readiness do not pay the all-node metrics cost.
 
 See [ADR 0001](adr/0001-modular-monolith.md), the
 [database runbook](DATABASE.md), and the [data dictionary](DATA_DICTIONARY.md).

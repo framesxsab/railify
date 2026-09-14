@@ -153,6 +153,17 @@ def test_route_is_deterministic_and_invalid_station_is_structured_404() -> None:
     assert missing.json()["detail"] == "origin or destination station is not in this graph snapshot"
 
 
+def test_route_queries_defer_betweenness_until_metrics_are_requested() -> None:
+    graph = graph_for_edges([("A", "B", 1.0), ("B", "C", 1.0)])
+
+    assert graph._betweenness is None
+    assert graph.routes("A", "C", alternatives=1)[0].distance_km == 2.0
+    assert graph._betweenness is None
+
+    graph.metrics_for("B")
+    assert graph._betweenness is not None
+
+
 def test_routes_return_three_ordered_loopless_branch_alternatives() -> None:
     graph = graph_for_edges(
         [

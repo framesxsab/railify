@@ -57,7 +57,7 @@ class GraphIntelligence:
             self.adjacency[edge.from_code].append(edge)
         for edges in self.adjacency.values():
             edges.sort(key=lambda edge: (edge.distance_km, edge.to_code, edge.id))
-        self._betweenness = self._weighted_betweenness()
+        self._betweenness: dict[str, float] | None = None
 
     @classmethod
     def from_path(
@@ -255,6 +255,8 @@ class GraphIntelligence:
         node_count = len(self.nodes)
         # Normalised undirected degree is transparent and avoids overstating a small fixture.
         degree_centrality = total_degree / (2 * (node_count - 1)) if node_count > 1 else 0.0
+        if self._betweenness is None:
+            self._betweenness = self._weighted_betweenness()
         betweenness_centrality = self._betweenness[code]
         corridor_importance = (degree_centrality + betweenness_centrality) / 2
         return {
