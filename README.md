@@ -61,6 +61,13 @@ and security-header evidence from a release.
 status totals, aggregate duration count/sum, and local rate-limit events. It
 contains no query values, client identifiers, or path labels.
 
+For a static-only Alpha run, set `RAILIFY_HISTORY_PATH=none` and
+`RAILIFY_FORECAST_EVALUATION_PATH=none` (an empty value also works when the
+environment preserves empty variables). Routing, station search, and graph
+provenance remain available; analytics, forecasts, scenarios, and their UI
+cards show an explicit unavailable state. Production mode still requires
+approved non-synthetic history and forecast inputs.
+
 ## Declared graph API
 
 - `GET /api/graph` - graph checksum, source provenance, and coverage limits.

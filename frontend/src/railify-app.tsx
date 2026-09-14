@@ -129,6 +129,14 @@ async function getJson<T>(path: string): Promise<T> {
   return (await response.json()) as T;
 }
 
+async function getOptionalJson<T>(path: string): Promise<T | null> {
+  try {
+    return await getJson<T>(path);
+  } catch {
+    return null;
+  }
+}
+
 async function postJson<T>(path: string, body: unknown): Promise<T> {
   const response = await fetch(path, {
     method: "POST",
@@ -219,9 +227,9 @@ export function App() {
     void Promise.all([
       getJson<Network>("/api/network/current"),
       getJson<GraphMetadata>("/api/graph"),
-      getJson<OperationalSummary>("/api/analytics/summary"),
+      getOptionalJson<OperationalSummary>("/api/analytics/summary"),
       getJson<ConnectorStatus>("/api/connectors/status"),
-      getJson<ForecastEvaluation>("/api/forecasts/evaluation"),
+      getOptionalJson<ForecastEvaluation>("/api/forecasts/evaluation"),
     ])
       .then(([nextNetwork, nextMetadata, nextAnalytics, nextConnector, nextForecast]) => {
         if (!isCurrent) return;
@@ -562,9 +570,9 @@ export function App() {
               )}
             </>
           ) : isInitialLoading ? (
-            <p className="loading-copy" role="status">Loading declared history.</p>
+            <p className="loading-copy" role="status">Loading optional history.</p>
           ) : (
-            <p className="empty-copy">Operational fixture could not be loaded.</p>
+            <p className="empty-copy">No history fixture is configured; the static graph remains available.</p>
           )}
         </section>
 
@@ -599,7 +607,7 @@ export function App() {
                 onChange={(event) => setScenarioAmount(event.target.value)}
               />
             </label>
-            <button className="route-button" type="submit" disabled={!network || isScenarioLoading}>
+            <button className="route-button" type="submit" disabled={!network || !analytics || isScenarioLoading}>
               {isScenarioLoading ? "Evaluating…" : "Run estimate"}
             </button>
           </form>
@@ -613,7 +621,9 @@ export function App() {
               <small>{scenarioResult.limitation}</small>
             </div>
           ) : (
-            <p className="empty-copy">Uses configured history without changing source data.</p>
+            <p className="empty-copy">
+              {analytics ? "Uses configured history without changing source data." : "Configure history to enable scenario estimates."}
+            </p>
           )}
         </section>
 

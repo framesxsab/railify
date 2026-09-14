@@ -24,11 +24,15 @@ configured, checksum-verified datasets.
 ## Derived decision support
 
 - `GET /api/analytics/summary` and
-  `GET /api/analytics/stations/{code}`: versioned historical analytics.
+  `GET /api/analytics/stations/{code}`: versioned historical analytics. These
+  return `503` when `RAILIFY_HISTORY_PATH` is disabled, allowing a static-only
+  Alpha deployment to run without an analytics input.
 - `GET /api/forecasts/evaluation`: offline median/rolling/gradient-boosting
   metrics by zone/horizon, regression error bins, and inactive registry
-  evidence; not a live prediction endpoint.
-- `POST /api/scenarios/evaluate`: immutable, bounded planning estimate.
+  evidence; not a live prediction endpoint. It returns `503` when
+  `RAILIFY_FORECAST_EVALUATION_PATH` is disabled.
+- `POST /api/scenarios/evaluate`: immutable, bounded planning estimate. It
+  returns `503` when historical input is disabled.
 
 Pydantic response models in `app/main.py` are the source of truth. Invalid
 queries use structured FastAPI errors. Rate limits, pagination, host validation,

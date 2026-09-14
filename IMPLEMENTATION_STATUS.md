@@ -126,6 +126,9 @@ a disabled controlled-data connector are not live operational coverage.
   import, and checksum-pinned graph materialization. A local live drill also
   completed migration, idempotent import, dump/restore, and identical graph
   rebuild from a fresh restore database.
+- Static-only runtime is now supported: empty history/forecast paths disable
+  optional derived layers while preserving the graph explorer and routing API;
+  analytics, forecast, and scenario endpoints fail explicitly with `503`.
 
 ## Open verification and release gates
 
@@ -149,6 +152,8 @@ a disabled controlled-data connector are not live operational coverage.
 
 ## Next phase
 
-Run the pinned importer against an approved national station master and dated
-India extract, review its coverage/quality report, then deploy to an approved
-backend host and collect live health/header/rollback plus acceptance proof.
+Use the static-only Alpha path for the next local/browser acceptance pass, then
+run the pinned importer against an approved national station master and dated
+India extract. Review its coverage/quality report before enabling derived
+layers, and only then deploy to an approved backend host with live
+health/header/rollback and acceptance proof.

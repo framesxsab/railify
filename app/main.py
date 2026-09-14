@@ -59,6 +59,15 @@ def configured_project_path(variable: str, default: str) -> Path:
     return project_path(PROJECT_ROOT, os.getenv(variable, default))
 
 
+def configured_optional_project_path(variable: str, default: str) -> Path | None:
+    """Return a configured project path, or None when an optional input is disabled."""
+
+    value = os.getenv(variable)
+    if value is not None and value.strip().lower() in {"", "none", "disabled", "off"}:
+        return None
+    return project_path(PROJECT_ROOT, value or default)
+
+
 GRAPH_DECLARATION_PATH = configured_project_path(
     "RAILIFY_GRAPH_MANIFEST", "data/manifests/north-central-demo.graph.v1.json"
 )
@@ -69,39 +78,47 @@ LOADED_DEMO_GRAPH = load_declared_graph(
     GRAPH_DECLARATION_PATH,
 )
 DEMO_GRAPH = LOADED_DEMO_GRAPH.intelligence
-OPERATIONAL_HISTORY = load_operational_history(
-    configured_project_path(
-        "RAILIFY_HISTORY_PATH", "data/demo/north-central-history.v1.json"
-    )
+OPERATIONAL_HISTORY_PATH = configured_optional_project_path(
+    "RAILIFY_HISTORY_PATH", "data/demo/north-central-history.v1.json"
 )
-FORECAST_DATASET = load_forecast_evaluation(
-    configured_project_path(
-        "RAILIFY_FORECAST_EVALUATION_PATH",
-        "data/demo/north-central-forecast-evaluation.v2.json",
-    )
+OPERATIONAL_HISTORY = (
+    load_operational_history(OPERATIONAL_HISTORY_PATH)
+    if OPERATIONAL_HISTORY_PATH is not None
+    else None
+)
+FORECAST_EVALUATION_PATH = configured_optional_project_path(
+    "RAILIFY_FORECAST_EVALUATION_PATH",
+    "data/demo/north-central-forecast-evaluation.v2.json",
+)
+FORECAST_DATASET = (
+    load_forecast_evaluation(FORECAST_EVALUATION_PATH)
+    if FORECAST_EVALUATION_PATH is not None
+    else None
 )
 
 
 def validate_runtime_datasets(
     network: ImportBundle,
-    history: OperationalHistory,
-    forecast: ForecastEvaluationDataset,
+    history: OperationalHistory | None,
+    forecast: ForecastEvaluationDataset | None,
 ) -> None:
     station_codes = {station.code for station in network.stations}
     section_ids = {section.id for section in network.sections}
-    history_station_codes = {record.station_code for record in history.stop_times}
-    history_station_codes.update(record.station_code for record in history.events)
-    forecast_station_codes = {record.station_code for record in forecast.train}
-    forecast_station_codes.update(record.station_code for record in forecast.holdout)
     errors: list[str] = []
-    if missing := sorted(history_station_codes - station_codes):
-        errors.append(f"history references unknown stations: {', '.join(missing)}")
-    if missing := sorted(forecast_station_codes - station_codes):
-        errors.append(f"forecast references unknown stations: {', '.join(missing)}")
-    if missing := sorted(
-        {snapshot.section_id for snapshot in history.capacity_snapshots} - section_ids
-    ):
-        errors.append(f"history references unknown sections: {', '.join(missing)}")
+    if history is not None:
+        history_station_codes = {record.station_code for record in history.stop_times}
+        history_station_codes.update(record.station_code for record in history.events)
+        if missing := sorted(history_station_codes - station_codes):
+            errors.append(f"history references unknown stations: {', '.join(missing)}")
+        if missing := sorted(
+            {snapshot.section_id for snapshot in history.capacity_snapshots} - section_ids
+        ):
+            errors.append(f"history references unknown sections: {', '.join(missing)}")
+    if forecast is not None:
+        forecast_station_codes = {record.station_code for record in forecast.train}
+        forecast_station_codes.update(record.station_code for record in forecast.holdout)
+        if missing := sorted(forecast_station_codes - station_codes):
+            errors.append(f"forecast references unknown stations: {', '.join(missing)}")
     if errors:
         raise RuntimeError("configured datasets are incompatible; " + "; ".join(errors))
 
@@ -128,8 +145,8 @@ def validate_deployment_configuration(
     allowed_hosts: tuple[str, ...],
     declaration: GraphBuildDeclaration,
     network: ImportBundle,
-    history: OperationalHistory,
-    forecast: ForecastEvaluationDataset,
+    history: OperationalHistory | None,
+    forecast: ForecastEvaluationDataset | None,
 ) -> None:
     if mode != "production":
         return
@@ -142,6 +159,8 @@ def validate_deployment_configuration(
         raise RuntimeError(
             "production requires an operational graph declaration with approval_reference"
         )
+    if history is None or forecast is None:
+        raise RuntimeError("production requires configured history and forecast datasets")
     synthetic = [
         dataset.dataset.id
         for dataset in (network.dataset, history.dataset, forecast.dataset)
@@ -161,14 +180,22 @@ validate_deployment_configuration(
     OPERATIONAL_HISTORY,
     FORECAST_DATASET,
 )
-OPERATIONAL_ANALYTICS = OperationalAnalytics(OPERATIONAL_HISTORY)
-FORECAST_EVALUATION = ForecastEvaluation(FORECAST_DATASET)
-SCENARIO_ENGINE = ScenarioEngine(
-    OPERATIONAL_ANALYTICS.section_utilisation(),
-    [
-        (edge.from_code, edge.to_code, edge.distance_km)
-        for edge in DEMO_GRAPH.snapshot.edges
-    ],
+OPERATIONAL_ANALYTICS = (
+    OperationalAnalytics(OPERATIONAL_HISTORY) if OPERATIONAL_HISTORY is not None else None
+)
+FORECAST_EVALUATION = (
+    ForecastEvaluation(FORECAST_DATASET) if FORECAST_DATASET is not None else None
+)
+SCENARIO_ENGINE = (
+    ScenarioEngine(
+        OPERATIONAL_ANALYTICS.section_utilisation(),
+        [
+            (edge.from_code, edge.to_code, edge.distance_km)
+            for edge in DEMO_GRAPH.snapshot.edges
+        ],
+    )
+    if OPERATIONAL_ANALYTICS is not None
+    else None
 )
 request_times: OrderedDict[str, deque[float]] = OrderedDict()
 METRICS_STARTED_AT = time.monotonic()
@@ -559,8 +586,11 @@ def readiness() -> ReadinessResponse:
             dataset.synthetic
             for dataset in (
                 DEMO_BUNDLE.dataset,
-                OPERATIONAL_HISTORY.dataset,
-                FORECAST_DATASET.dataset,
+                *(
+                    dataset.dataset
+                    for dataset in (OPERATIONAL_HISTORY, FORECAST_DATASET)
+                    if dataset
+                ),
             )
         ),
         snapshot_source=LOADED_DEMO_GRAPH.source,
@@ -665,6 +695,8 @@ def route_query(
     response_model=OperationalAnalyticsResponse,
 )
 def analytics_summary() -> OperationalAnalyticsResponse:
+    if OPERATIONAL_ANALYTICS is None:
+        raise HTTPException(status_code=503, detail="historical analytics input is not configured")
     return OperationalAnalyticsResponse.model_validate(OPERATIONAL_ANALYTICS.summary())
 
 
@@ -676,6 +708,8 @@ def analytics_summary() -> OperationalAnalyticsResponse:
 def station_analytics(
     code: str = FastAPIPath(min_length=2, max_length=8, pattern=r"^[A-Za-z0-9]+$")
 ) -> StationDensityResponse:
+    if OPERATIONAL_ANALYTICS is None:
+        raise HTTPException(status_code=503, detail="historical analytics input is not configured")
     station = next(
         (
             record
@@ -712,11 +746,15 @@ def connector_status() -> ConnectorStatusResponse:
     response_model=ForecastEvaluationResponse,
 )
 def forecast_evaluation() -> ForecastEvaluationResponse:
+    if FORECAST_EVALUATION is None:
+        raise HTTPException(status_code=503, detail="forecast evaluation input is not configured")
     return ForecastEvaluationResponse.model_validate(FORECAST_EVALUATION.summary())
 
 
 @app.post("/api/scenarios/evaluate", tags=["scenarios"], response_model=ScenarioResponse)
 def evaluate_scenario(request: ScenarioRequest) -> ScenarioResponse:
+    if SCENARIO_ENGINE is None:
+        raise HTTPException(status_code=503, detail="scenario estimates require historical input")
     try:
         return ScenarioResponse.model_validate(SCENARIO_ENGINE.run(request))
     except ValueError as error:

@@ -75,6 +75,60 @@ def test_configured_dataset_mismatch_fails_closed() -> None:
         )
 
 
+def test_static_only_runtime_disables_derived_layers(monkeypatch: pytest.MonkeyPatch) -> None:
+    assert (
+        main_module.configured_optional_project_path("RAILIFY_HISTORY_PATH", "history.json")
+        is not None
+    )
+    monkeypatch.setenv("RAILIFY_HISTORY_PATH", "")
+    monkeypatch.setenv("RAILIFY_FORECAST_EVALUATION_PATH", "")
+
+    assert (
+        main_module.configured_optional_project_path("RAILIFY_HISTORY_PATH", "history.json")
+        is None
+    )
+    assert main_module.configured_optional_project_path(
+        "RAILIFY_FORECAST_EVALUATION_PATH", "forecast.json"
+    ) is None
+    main_module.validate_runtime_datasets(main_module.DEMO_BUNDLE, None, None)
+    main_module.validate_deployment_configuration(
+        "local",
+        ("localhost",),
+        main_module.GRAPH_DECLARATION,
+        main_module.DEMO_BUNDLE,
+        None,
+        None,
+    )
+
+
+def test_disabled_derived_endpoints_explain_unavailability(
+    monkeypatch: pytest.MonkeyPatch,
+) -> None:
+    monkeypatch.setattr(main_module, "OPERATIONAL_ANALYTICS", None)
+    monkeypatch.setattr(main_module, "FORECAST_EVALUATION", None)
+    monkeypatch.setattr(main_module, "SCENARIO_ENGINE", None)
+    client = TestClient(app)
+
+    assert client.get("/api/analytics/summary").status_code == 503
+    assert client.get("/api/analytics/summary").json()["detail"] == (
+        "historical analytics input is not configured"
+    )
+    assert client.get("/api/forecasts/evaluation").status_code == 503
+    assert client.post(
+        "/api/scenarios/evaluate",
+        json={
+            "name": "Disabled history",
+            "actions": [
+                {
+                    "kind": "maintenance_block",
+                    "section_id": "section:NDLS-CSB",
+                    "capacity_reduction_fraction": 0.25,
+                }
+            ],
+        },
+    ).status_code == 503
+
+
 def test_configured_paths_cannot_escape_project_root(
     monkeypatch: pytest.MonkeyPatch,
 ) -> None:
