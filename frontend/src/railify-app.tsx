@@ -528,10 +528,10 @@ export function App() {
           </aside>
         </section>
 
-        <section className="analytics-card" aria-label="Synthetic operational analytics">
+        <section className="analytics-card" aria-label="Optional operational analytics">
           <div className="section-heading">
             <p className="panel-label">Phase 5 analytics</p>
-            <h3>Reproducible history fixture</h3>
+            <h3>{analytics ? "Reproducible history fixture" : "Optional history fixture"}</h3>
           </div>
           {analytics ? (
             <>
