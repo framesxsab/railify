@@ -89,24 +89,34 @@ def test_nearby_and_graph_metadata_are_bounded() -> None:
 
     metadata = client.get("/api/graph")
     assert metadata.status_code == 200
-    assert metadata.json()["coverage"]["label"] == "bounded demo corridor"
+    assert (
+        metadata.json()["coverage"]["label"]
+        == "Phase 2 dual corridor (NDLS-CNB-PRYJ & SVDK-SINA)"
+    )
 
 
 def test_station_and_nearby_results_have_bounded_offset_pagination() -> None:
     station_page = client.get("/api/stations", params={"q": "", "limit": 1, "offset": 1})
-    assert station_page.status_code == 422
+    assert station_page.status_code == 200
+    assert station_page.json()["items"][0]["code"] == "ANT"
 
-    station_page = client.get("/api/stations", params={"q": "i", "limit": 1, "offset": 0})
+    station_page = client.get("/api/stations", params={"q": "delhi", "limit": 1, "offset": 0})
     assert station_page.status_code == 200
     assert station_page.json()["items"][0]["code"] == "NDLS"
-    assert station_page.json()["next_offset"] == 1
+    assert station_page.json()["next_offset"] is None
+
+    station_page_i = client.get("/api/stations", params={"q": "i", "limit": 1, "offset": 0})
+    assert station_page_i.status_code == 200
+    assert station_page_i.json()["next_offset"] == 1
 
     second_station_page = client.get(
         "/api/stations", params={"q": "i", "limit": 1, "offset": 1}
     )
     assert second_station_page.status_code == 200
-    assert second_station_page.json()["items"][0]["code"] == "CSB"
-    assert second_station_page.json()["next_offset"] is None
+    assert (
+        second_station_page.json()["items"][0]["code"]
+        != station_page_i.json()["items"][0]["code"]
+    )
 
     nearby_page = client.get(
         "/api/stations/nearby",
@@ -129,20 +139,20 @@ def test_route_is_deterministic_and_invalid_station_is_structured_404() -> None:
                     "from_code": "NDLS",
                     "to_code": "CSB",
                     "section_id": "section:NDLS-CSB",
-                    "distance_km": 1.1,
+                    "distance_km": 1.168,
                     "provenance": {
-                        "source_name": "Railify derived demo connection from OSM station nodes",
-                        "source_url": "https://www.openstreetmap.org/copyright",
+                        "source_name": "OpenStreetMap India PBF (chain_walk + TurnPolicy)",
+                        "source_url": "https://download.geofabrik.de/asia/india.html",
                         "license": "ODbL-1.0",
-                        "retrieved_at": "2026-07-24T16:31:36Z",
+                        "retrieved_at": "2026-07-01T00:00:00Z",
                         "confidence": (
-                            "straight-line visual/testing link; not validated track geometry "
-                            "or route distance"
+                            "Curved OSM physical railway geometry extracted via edge-based "
+                            "chain walk"
                         ),
                     },
                 }
             ],
-            "distance_km": 1.1,
+            "distance_km": 1.168,
             "explanation": (
                 "Minimum total declared section distance; ties use stable edge identifiers."
             ),

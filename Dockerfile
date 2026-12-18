@@ -20,7 +20,10 @@ RUN uv sync --frozen --no-dev --no-install-project
 COPY app ./app
 COPY data ./data
 COPY scripts ./scripts
-RUN uv sync --frozen --no-dev && .venv/bin/python scripts/build_graph_snapshot.py
+RUN uv sync --frozen --no-dev \
+    && .venv/bin/python scripts/build_graph_snapshot.py \
+    && .venv/bin/python scripts/build_graph_snapshot.py --declaration data/manifests/dual-corridor.graph.v1.json \
+    && .venv/bin/python scripts/precompute_graph_metrics.py --declaration data/manifests/dual-corridor.graph.v1.json
 
 FROM python:3.13-slim AS runtime
 

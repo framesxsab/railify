@@ -4,6 +4,7 @@ from __future__ import annotations
 
 import hashlib
 import json
+from dataclasses import dataclass
 from pathlib import Path
 
 from pydantic import BaseModel, Field
@@ -37,11 +38,30 @@ class GraphEdge(BaseModel):
     provenance: Provenance
 
 
+@dataclass(slots=True, frozen=True)
+class SlotsGraphEdge:
+    """Compact __slots__ edge representation for low-RSS national runtime graphs."""
+
+    id: str
+    source_section_id: str
+    from_code: str
+    to_code: str
+    distance_km: float
+    gauge: str
+    provenance: Provenance
+
+
+EdgeRecord = GraphEdge | SlotsGraphEdge
+
+
 class GraphStatistics(BaseModel):
     station_count: int = Field(ge=0)
     directed_edge_count: int = Field(ge=0)
     weak_component_count: int = Field(ge=0)
     component_sizes: list[int]
+    largest_component_size: int = 0
+    isolated_station_count: int = 0
+    component_policy: str = "multi_component_allowed"
 
 
 class GraphBuildManifest(BaseModel):
@@ -157,7 +177,7 @@ def _materialize_edges(bundle: ImportBundle) -> list[GraphEdge]:
 
 
 def build_graph_snapshot(bundle: ImportBundle) -> GraphSnapshot:
-    """Build a fully connected directed graph or reject the declared input."""
+    """Build a deterministic directed graph snapshot from a validated bundle."""
 
     report = validate_bundle(bundle)
     if not report.is_valid:
@@ -181,18 +201,20 @@ def build_graph_snapshot(bundle: ImportBundle) -> GraphSnapshot:
         key=lambda node: node.code,
     )
     edges = _materialize_edges(bundle)
+    if not edges:
+        raise GraphBuildError("source bundle contains no directed edges")
     component_sizes = _weak_component_sizes(nodes, edges)
-    if len(component_sizes) != 1:
-        raise GraphBuildError(
-            "source bundle has "
-            f"{len(component_sizes)} disconnected graph components: {component_sizes}"
-        )
+    connected_codes = {edge.from_code for edge in edges} | {edge.to_code for edge in edges}
+    isolated_station_count = sum(1 for node in nodes if node.code not in connected_codes)
 
     statistics = GraphStatistics(
         station_count=len(nodes),
         directed_edge_count=len(edges),
         weak_component_count=len(component_sizes),
         component_sizes=component_sizes,
+        largest_component_size=component_sizes[0] if component_sizes else 0,
+        isolated_station_count=isolated_station_count,
+        component_policy="multi_component_allowed",
     )
     manifest = GraphBuildManifest(
         dataset_id=bundle.dataset.dataset.id,

@@ -1,6 +1,79 @@
 # Changelog
 
-## Unreleased
+## [1.0.0-rc.1] — Unreleased
+
+- Phase 5 3D DEM terrain, USBRL Chenab Bridge Ride, smooth camera-follow &
+  production hardening:
+  - Fixed Phase 4 loose ends: declared `maxzoom: 10` on `"india-rail-mvt"`
+    MapLibre vector source for clean `z11–z18` overzoom with zero 404s, exposed
+    `data_provenance` (`all` | `real_timetable`) on `/api/radar/active` &
+    `/api/radar/pulse`, and wired a provenance badge + `All Schedules` /
+    `Real Schedules Only` toggle in the National Pulse HUD.
+  - Added offline-safe Terrarium RGB PNG DEM tileset (`app/terrain.py` +
+    `scripts/build_phase5_terrain.py`, `data/phase5/usbrl-terrain.sqlite`, 230
+    tiles across `z8–z12`) served at `GET /api/terrain/{z}/{x}/{y}.png` with
+    `ETag`/`Cache-Control` plus `GET /api/terrain/config`, optional
+    `RAILIFY_TERRAIN_TILE_URL` env override, and CSP allowlist.
+  - Enriched `corridor_3d_ready` USBRL trains (`26401`, `14612`) with per-vertex
+    `z_m`, `ground_elevation_m`, `clearance_m`, `gradient_pct`, and span
+    metadata (Chenab Rail Bridge 359 m clearance, Anji Khad Bridge 331 m, Pir
+    Panjal Tunnel T-80) via `GET /api/trains/{number}/runs/{start_date}/elevation`,
+    paired with custom WebGL 3D bridge viaduct & train-beacon layer
+    (`usbrl-bridge-viaduct-3d`) preventing terrain gorge-draping.
+  - Implemented universal single-`rAF` `jumpTo()` Follow Train camera tracking
+    (+300 m look-ahead tangent bearing + circular exponential smoothing,
+    auto-upgrading to 3D Ride Mode at `pitch: 62` on `corridor_3d_ready`),
+    one-click "Launch Chenab Bridge 3D Ride" button, instant pause on user
+    input (`pointerdown`/`dragstart`/`wheel`/`touchstart`) with "Re-lock Follow"
+    chip, and Live Elevation & Grade SVG telemetry strip.
+  - Implemented lazy `__slots__` national runtime (`RAILIFY_RUNTIME_BACKEND=national_sqlite`
+    | `postgres` | `dual_corridor`) in `app/runtime.py` booting 8,391 stations /
+    33,358 sections / 12,400 trains in `2.098 s` and `284.9 MB` RSS.
+  - Added `/healthz`, `/readyz`, Alembic `0005_phase5_terrain_and_ops.py`
+    (`sweeper_leases` lock table + `RAILIFY_SWEEPER_ENABLED=false` default),
+    PostgreSQL pool configuration (`pool_pre_ping`, `pool_size`,
+    `max_overflow`), Prometheus histograms (`railify_http_request_duration_seconds`,
+    `railify_radar_frame_build_seconds`, `railify_tile_request_duration_seconds`,
+    `railify_terrain_request_duration_seconds`), separate tile rate-limit bucket,
+    and `scripts/release_preflight.py` (passing all checks + Playwright Chromium
+    `radar.spec.ts` & `national.spec.ts`).
+- Phase 4 national India build & vector tiles: built `data/local/railify-national.db`
+  (8,391 stations / 33,358 sections / 12,400 trains / 4,180 active at reference
+  timestamp) via Alembic `0004_phase4_national_scale.py`, `data/local/india-rail.pmtiles`
+  (12.3 MB PMTiles v3 MVT archive `z4–z10`), `/api/tiles/*` byte-range & MVT
+  endpoints, `/api/radar/pulse` National Pulse aggregator, and `z4–z18` zoom-tiered
+  radar decluttering.
+- Phase 3 intelligence, trackside radar, crowd anchoring & headless E2E:
+  pluggable `JunctionBoardProvider` (`ReplayJunctionBoardProvider` + env-gated
+  `HttpJunctionBoardProvider` with timeout, schema validation, exponential
+  backoff, and per-source `CircuitBreaker`), multi-day instance matching
+  (`[-4h, +24h]`) + idempotent `JunctionSweeper` (`station_board_sweeps` /
+  `run_events` deduplication via Alembic migration `0003_phase3_sweeps_and_sightings`),
+  3-tier hierarchical `DelayPriorEngine` with `p50`/`p90` fog-spread uncertainty,
+  bidirectional `TracksideRadarEngine` (`GET /api/trains/nearby` with `1 - f`
+  reverse-orientation inversion & PostGIS `ST_LineLocatePoint` helper),
+  anti-spoofed `CrowdSightingService` (`POST /api/sightings` with 1.5 km
+  geo-fence, `±45 min / ±60 km` spatio-temporal gate, rate limit, and
+  2-device corroboration), `GET /api/sections/{section_id}/ripple` +
+  `POST /api/scenarios/evaluate?live_overlay=true`, Trackside Radar + Pin-Drop +
+  Ripple Risk UI, and headless Playwright Chromium E2E verification.
+- Phase 2 dual-corridor live radar vertical slice: real curved OSM geometry
+  (`NDLS–CNB–PRYJ` trunk + `SVDK–SINA` USBRL/Chenab Bridge) via `chain_walk`
+  and `TurnPolicy`, Alembic migration `0002_train_schedules`, causal as-of
+  `position_at()` with monotonic Day-0 minute offsets, dwell compression,
+  S-curve kinematics, deterministic `uncertainty_km`, `section_live_state`
+  congestion aggregation, `/api/radar/active`, `/api/trains/{number}/runs`,
+  `/api/trains/{number}/runs/{start_date}/position`, `/api/sections/live-state`,
+  and 60fps MapLibre radar UI with uncertainty halos, heatmap toggle, `-12h` to
+  `+4h` time-scrub bar, and Train Inspector.
+- Phase 1 radar baseline: O(V+E) `Counter` bundle validation, FastAPI lifespan
+  snapshot/section-index caching, non-blocking 256-pivot sampled betweenness
+  with `metrics_status`, bisect station search + state/zone facets, 0.25-degree
+  spatial grid for nearby/viewport queries, trusted-proxy X-Forwarded-For rate
+  limiting, `geolocation=(self)` Permissions-Policy, multi-component snapshot
+  support, OSM chain-walk/turn-penalty/corridor-collapse hooks, Douglas-Peucker
+  viewport endpoint (`/api/network/viewport`), and MapLibre national dark
+  basemap explorer without hardcoded demo defaults.
 
 - Phase 0 repository foundation.
 - Phase 1 versioned data contracts and deterministic ODbL demo corridor.

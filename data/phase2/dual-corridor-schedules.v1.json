@@ -1,0 +1,10336 @@
+{
+  "dataset_id": "railify-dual-corridor-schedules-v1",
+  "dataset_version": "1.0.0",
+  "graph_checksum": "d9e2e66e7c0286547dcd9ee21b7de3ba11bf4c762adb61d59110021ef6c39cdc",
+  "reference_time_ist": "2026-07-02T14:30:00+05:30",
+  "templates": [
+    {
+      "train_number": "22436",
+      "name": "New Delhi - Prayagraj Vande Bharat",
+      "category": "vande_bharat",
+      "rake_type": "EMU-16",
+      "livery": "saffron_white",
+      "run_days_bitmask": 127,
+      "origin_code": "NDLS",
+      "destination_code": "PRYJ",
+      "corridor_3d_ready": false,
+      "valid_from": "2026-01-01",
+      "valid_to": null,
+      "provenance": {
+        "source_name": "Railify Phase 2 Dual-Corridor Schedule Baseline",
+        "source_url": "https://www.openstreetmap.org/copyright",
+        "license": "ODbL-1.0 + CC0-1.0",
+        "retrieved_at": "2026-07-01T00:00:00Z",
+        "confidence": "OSM-snapped corridor route legs with illustrative timetable & causal run events"
+      }
+    },
+    {
+      "train_number": "12302",
+      "name": "New Delhi - Prayagraj Rajdhani",
+      "category": "rajdhani",
+      "rake_type": "LHB-22",
+      "livery": "crimson_rajdhani",
+      "run_days_bitmask": 127,
+      "origin_code": "NDLS",
+      "destination_code": "PRYJ",
+      "corridor_3d_ready": false,
+      "valid_from": "2026-01-01",
+      "valid_to": null,
+      "provenance": {
+        "source_name": "Railify Phase 2 Dual-Corridor Schedule Baseline",
+        "source_url": "https://www.openstreetmap.org/copyright",
+        "license": "ODbL-1.0 + CC0-1.0",
+        "retrieved_at": "2026-07-01T00:00:00Z",
+        "confidence": "OSM-snapped corridor route legs with illustrative timetable & causal run events"
+      }
+    },
+    {
+      "train_number": "12560",
+      "name": "Shiv Ganga Superfast Express",
+      "category": "superfast",
+      "rake_type": "LHB-22",
+      "livery": "utkrisht_blue",
+      "run_days_bitmask": 127,
+      "origin_code": "NDLS",
+      "destination_code": "PRYJ",
+      "corridor_3d_ready": false,
+      "valid_from": "2026-01-01",
+      "valid_to": null,
+      "provenance": {
+        "source_name": "Railify Phase 2 Dual-Corridor Schedule Baseline",
+        "source_url": "https://www.openstreetmap.org/copyright",
+        "license": "ODbL-1.0 + CC0-1.0",
+        "retrieved_at": "2026-07-01T00:00:00Z",
+        "confidence": "OSM-snapped corridor route legs with illustrative timetable & causal run events"
+      }
+    },
+    {
+      "train_number": "04182",
+      "name": "Kanpur - Prayagraj MEMU",
+      "category": "memu",
+      "rake_type": "MEMU-12",
+      "livery": "memu_silver_blue",
+      "run_days_bitmask": 127,
+      "origin_code": "CNB",
+      "destination_code": "PRYJ",
+      "corridor_3d_ready": false,
+      "valid_from": "2026-01-01",
+      "valid_to": null,
+      "provenance": {
+        "source_name": "Railify Phase 2 Dual-Corridor Schedule Baseline",
+        "source_url": "https://www.openstreetmap.org/copyright",
+        "license": "ODbL-1.0 + CC0-1.0",
+        "retrieved_at": "2026-07-01T00:00:00Z",
+        "confidence": "OSM-snapped corridor route legs with illustrative timetable & causal run events"
+      }
+    },
+    {
+      "train_number": "26401",
+      "name": "Katra - Srinagar USBRL Vande Bharat",
+      "category": "vande_bharat",
+      "rake_type": "EMU-8",
+      "livery": "saffron_white",
+      "run_days_bitmask": 127,
+      "origin_code": "SVDK",
+      "destination_code": "SINA",
+      "corridor_3d_ready": true,
+      "valid_from": "2026-01-01",
+      "valid_to": null,
+      "provenance": {
+        "source_name": "Railify Phase 2 Dual-Corridor Schedule Baseline",
+        "source_url": "https://www.openstreetmap.org/copyright",
+        "license": "ODbL-1.0 + CC0-1.0",
+        "retrieved_at": "2026-07-01T00:00:00Z",
+        "confidence": "OSM-snapped corridor route legs with illustrative timetable & causal run events"
+      }
+    },
+    {
+      "train_number": "14612",
+      "name": "Kashmir Valley Vistadome Express",
+      "category": "express",
+      "rake_type": "LHB-16",
+      "livery": "vistadome_green",
+      "run_days_bitmask": 127,
+      "origin_code": "SINA",
+      "destination_code": "SVDK",
+      "corridor_3d_ready": true,
+      "valid_from": "2026-01-01",
+      "valid_to": null,
+      "provenance": {
+        "source_name": "Railify Phase 2 Dual-Corridor Schedule Baseline",
+        "source_url": "https://www.openstreetmap.org/copyright",
+        "license": "ODbL-1.0 + CC0-1.0",
+        "retrieved_at": "2026-07-01T00:00:00Z",
+        "confidence": "OSM-snapped corridor route legs with illustrative timetable & causal run events"
+      }
+    },
+    {
+      "train_number": "12004",
+      "name": "New Delhi - Prayagraj Swarna Shatabdi",
+      "category": "shatabdi",
+      "rake_type": "LHB-18",
+      "livery": "utkrisht_blue",
+      "run_days_bitmask": 127,
+      "origin_code": "NDLS",
+      "destination_code": "PRYJ",
+      "corridor_3d_ready": false,
+      "valid_from": "2026-01-01",
+      "valid_to": null,
+      "provenance": {
+        "source_name": "Railify Phase 2 Dual-Corridor Schedule Baseline",
+        "source_url": "https://www.openstreetmap.org/copyright",
+        "license": "ODbL-1.0 + CC0-1.0",
+        "retrieved_at": "2026-07-01T00:00:00Z",
+        "confidence": "OSM-snapped corridor route legs with illustrative timetable & causal run events"
+      }
+    }
+  ],
+  "stops": [
+    {
+      "train_number": "22436",
+      "seq": 1,
+      "station_code": "NDLS",
+      "is_halt": true,
+      "arr_offset_min": null,
+      "dep_offset_min": 600,
+      "min_halt_min": 0,
+      "dist_km": 0.0
+    },
+    {
+      "train_number": "22436",
+      "seq": 2,
+      "station_code": "CSB",
+      "is_halt": false,
+      "arr_offset_min": 604,
+      "dep_offset_min": 604,
+      "min_halt_min": 0,
+      "dist_km": 1.168
+    },
+    {
+      "train_number": "22436",
+      "seq": 3,
+      "station_code": "GZB",
+      "is_halt": false,
+      "arr_offset_min": 624,
+      "dep_offset_min": 624,
+      "min_halt_min": 0,
+      "dist_km": 236.924
+    },
+    {
+      "train_number": "22436",
+      "seq": 4,
+      "station_code": "ALJN",
+      "is_halt": false,
+      "arr_offset_min": 705,
+      "dep_offset_min": 705,
+      "min_halt_min": 0,
+      "dist_km": 343.006
+    },
+    {
+      "train_number": "22436",
+      "seq": 5,
+      "station_code": "TDL",
+      "is_halt": false,
+      "arr_offset_min": 755,
+      "dep_offset_min": 755,
+      "min_halt_min": 0,
+      "dist_km": 421.104
+    },
+    {
+      "train_number": "22436",
+      "seq": 6,
+      "station_code": "ETW",
+      "is_halt": false,
+      "arr_offset_min": 805,
+      "dep_offset_min": 805,
+      "min_halt_min": 0,
+      "dist_km": 584.667
+    },
+    {
+      "train_number": "22436",
+      "seq": 7,
+      "station_code": "CNB",
+      "is_halt": true,
+      "arr_offset_min": 855,
+      "dep_offset_min": 862,
+      "min_halt_min": 3,
+      "dist_km": 724.248
+    },
+    {
+      "train_number": "22436",
+      "seq": 8,
+      "station_code": "FTP",
+      "is_halt": false,
+      "arr_offset_min": 905,
+      "dep_offset_min": 905,
+      "min_halt_min": 0,
+      "dist_km": 801.98
+    },
+    {
+      "train_number": "22436",
+      "seq": 9,
+      "station_code": "PRYJ",
+      "is_halt": true,
+      "arr_offset_min": 975,
+      "dep_offset_min": null,
+      "min_halt_min": 0,
+      "dist_km": 918.793
+    },
+    {
+      "train_number": "12302",
+      "seq": 1,
+      "station_code": "NDLS",
+      "is_halt": true,
+      "arr_offset_min": null,
+      "dep_offset_min": 1260,
+      "min_halt_min": 0,
+      "dist_km": 0.0
+    },
+    {
+      "train_number": "12302",
+      "seq": 2,
+      "station_code": "GZB",
+      "is_halt": false,
+      "arr_offset_min": 1288,
+      "dep_offset_min": 1288,
+      "min_halt_min": 0,
+      "dist_km": 235.89
+    },
+    {
+      "train_number": "12302",
+      "seq": 3,
+      "station_code": "ALJN",
+      "is_halt": false,
+      "arr_offset_min": 1375,
+      "dep_offset_min": 1375,
+      "min_halt_min": 0,
+      "dist_km": 341.972
+    },
+    {
+      "train_number": "12302",
+      "seq": 4,
+      "station_code": "TDL",
+      "is_halt": false,
+      "arr_offset_min": 1435,
+      "dep_offset_min": 1435,
+      "min_halt_min": 0,
+      "dist_km": 420.07
+    },
+    {
+      "train_number": "12302",
+      "seq": 5,
+      "station_code": "ETW",
+      "is_halt": false,
+      "arr_offset_min": 1495,
+      "dep_offset_min": 1495,
+      "min_halt_min": 0,
+      "dist_km": 583.633
+    },
+    {
+      "train_number": "12302",
+      "seq": 6,
+      "station_code": "CNB",
+      "is_halt": true,
+      "arr_offset_min": 1590,
+      "dep_offset_min": 1600,
+      "min_halt_min": 3,
+      "dist_km": 723.214
+    },
+    {
+      "train_number": "12302",
+      "seq": 7,
+      "station_code": "FTP",
+      "is_halt": false,
+      "arr_offset_min": 1650,
+      "dep_offset_min": 1650,
+      "min_halt_min": 0,
+      "dist_km": 800.946
+    },
+    {
+      "train_number": "12302",
+      "seq": 8,
+      "station_code": "PRYJ",
+      "is_halt": true,
+      "arr_offset_min": 1740,
+      "dep_offset_min": null,
+      "min_halt_min": 0,
+      "dist_km": 917.759
+    },
+    {
+      "train_number": "12560",
+      "seq": 1,
+      "station_code": "NDLS",
+      "is_halt": true,
+      "arr_offset_min": null,
+      "dep_offset_min": 480,
+      "min_halt_min": 0,
+      "dist_km": 0.0
+    },
+    {
+      "train_number": "12560",
+      "seq": 2,
+      "station_code": "GZB",
+      "is_halt": true,
+      "arr_offset_min": 508,
+      "dep_offset_min": 510,
+      "min_halt_min": 2,
+      "dist_km": 235.89
+    },
+    {
+      "train_number": "12560",
+      "seq": 3,
+      "station_code": "ALJN",
+      "is_halt": true,
+      "arr_offset_min": 595,
+      "dep_offset_min": 598,
+      "min_halt_min": 2,
+      "dist_km": 341.972
+    },
+    {
+      "train_number": "12560",
+      "seq": 4,
+      "station_code": "TDL",
+      "is_halt": true,
+      "arr_offset_min": 660,
+      "dep_offset_min": 665,
+      "min_halt_min": 2,
+      "dist_km": 420.07
+    },
+    {
+      "train_number": "12560",
+      "seq": 5,
+      "station_code": "ETW",
+      "is_halt": true,
+      "arr_offset_min": 725,
+      "dep_offset_min": 727,
+      "min_halt_min": 2,
+      "dist_km": 583.633
+    },
+    {
+      "train_number": "12560",
+      "seq": 6,
+      "station_code": "CNB",
+      "is_halt": true,
+      "arr_offset_min": 830,
+      "dep_offset_min": 840,
+      "min_halt_min": 3,
+      "dist_km": 723.214
+    },
+    {
+      "train_number": "12560",
+      "seq": 7,
+      "station_code": "FTP",
+      "is_halt": true,
+      "arr_offset_min": 892,
+      "dep_offset_min": 894,
+      "min_halt_min": 2,
+      "dist_km": 800.946
+    },
+    {
+      "train_number": "12560",
+      "seq": 8,
+      "station_code": "PRYJ",
+      "is_halt": true,
+      "arr_offset_min": 980,
+      "dep_offset_min": null,
+      "min_halt_min": 0,
+      "dist_km": 917.759
+    },
+    {
+      "train_number": "04182",
+      "seq": 1,
+      "station_code": "CNB",
+      "is_halt": true,
+      "arr_offset_min": null,
+      "dep_offset_min": 810,
+      "min_halt_min": 0,
+      "dist_km": 0.0
+    },
+    {
+      "train_number": "04182",
+      "seq": 2,
+      "station_code": "FTP",
+      "is_halt": true,
+      "arr_offset_min": 875,
+      "dep_offset_min": 877,
+      "min_halt_min": 2,
+      "dist_km": 77.732
+    },
+    {
+      "train_number": "04182",
+      "seq": 3,
+      "station_code": "PRYJ",
+      "is_halt": true,
+      "arr_offset_min": 965,
+      "dep_offset_min": null,
+      "min_halt_min": 0,
+      "dist_km": 194.545
+    },
+    {
+      "train_number": "26401",
+      "seq": 1,
+      "station_code": "SVDK",
+      "is_halt": true,
+      "arr_offset_min": null,
+      "dep_offset_min": 810,
+      "min_halt_min": 0,
+      "dist_km": 0.0
+    },
+    {
+      "train_number": "26401",
+      "seq": 2,
+      "station_code": "REAI",
+      "is_halt": true,
+      "arr_offset_min": 845,
+      "dep_offset_min": 848,
+      "min_halt_min": 2,
+      "dist_km": 18.342
+    },
+    {
+      "train_number": "26401",
+      "seq": 3,
+      "station_code": "SMBR",
+      "is_halt": false,
+      "arr_offset_min": 890,
+      "dep_offset_min": 890,
+      "min_halt_min": 0,
+      "dist_km": 82.71
+    },
+    {
+      "train_number": "26401",
+      "seq": 4,
+      "station_code": "BAHL",
+      "is_halt": true,
+      "arr_offset_min": 920,
+      "dep_offset_min": 924,
+      "min_halt_min": 2,
+      "dist_km": 111.449
+    },
+    {
+      "train_number": "26401",
+      "seq": 5,
+      "station_code": "QG",
+      "is_halt": true,
+      "arr_offset_min": 945,
+      "dep_offset_min": 947,
+      "min_halt_min": 2,
+      "dist_km": 223.058
+    },
+    {
+      "train_number": "26401",
+      "seq": 6,
+      "station_code": "ANT",
+      "is_halt": true,
+      "arr_offset_min": 970,
+      "dep_offset_min": 972,
+      "min_halt_min": 2,
+      "dist_km": 241.179
+    },
+    {
+      "train_number": "26401",
+      "seq": 7,
+      "station_code": "ATPA",
+      "is_halt": false,
+      "arr_offset_min": 992,
+      "dep_offset_min": 992,
+      "min_halt_min": 0,
+      "dist_km": 261.403
+    },
+    {
+      "train_number": "26401",
+      "seq": 8,
+      "station_code": "SINA",
+      "is_halt": true,
+      "arr_offset_min": 1015,
+      "dep_offset_min": null,
+      "min_halt_min": 0,
+      "dist_km": 324.15
+    },
+    {
+      "train_number": "14612",
+      "seq": 1,
+      "station_code": "SINA",
+      "is_halt": true,
+      "arr_offset_min": null,
+      "dep_offset_min": 760,
+      "min_halt_min": 0,
+      "dist_km": 0.0
+    },
+    {
+      "train_number": "14612",
+      "seq": 2,
+      "station_code": "ATPA",
+      "is_halt": true,
+      "arr_offset_min": 785,
+      "dep_offset_min": 787,
+      "min_halt_min": 2,
+      "dist_km": 62.747
+    },
+    {
+      "train_number": "14612",
+      "seq": 3,
+      "station_code": "ANT",
+      "is_halt": true,
+      "arr_offset_min": 812,
+      "dep_offset_min": 814,
+      "min_halt_min": 2,
+      "dist_km": 82.971
+    },
+    {
+      "train_number": "14612",
+      "seq": 4,
+      "station_code": "QG",
+      "is_halt": true,
+      "arr_offset_min": 840,
+      "dep_offset_min": 842,
+      "min_halt_min": 2,
+      "dist_km": 101.092
+    },
+    {
+      "train_number": "14612",
+      "seq": 5,
+      "station_code": "BAHL",
+      "is_halt": true,
+      "arr_offset_min": 865,
+      "dep_offset_min": 872,
+      "min_halt_min": 3,
+      "dist_km": 212.701
+    },
+    {
+      "train_number": "14612",
+      "seq": 6,
+      "station_code": "SMBR",
+      "is_halt": true,
+      "arr_offset_min": 902,
+      "dep_offset_min": 904,
+      "min_halt_min": 2,
+      "dist_km": 241.44
+    },
+    {
+      "train_number": "14612",
+      "seq": 7,
+      "station_code": "REAI",
+      "is_halt": true,
+      "arr_offset_min": 948,
+      "dep_offset_min": 950,
+      "min_halt_min": 2,
+      "dist_km": 305.808
+    },
+    {
+      "train_number": "14612",
+      "seq": 8,
+      "station_code": "SVDK",
+      "is_halt": true,
+      "arr_offset_min": 985,
+      "dep_offset_min": null,
+      "min_halt_min": 0,
+      "dist_km": 324.15
+    },
+    {
+      "train_number": "12004",
+      "seq": 1,
+      "station_code": "NDLS",
+      "is_halt": true,
+      "arr_offset_min": null,
+      "dep_offset_min": 540,
+      "min_halt_min": 0,
+      "dist_km": 0.0
+    },
+    {
+      "train_number": "12004",
+      "seq": 2,
+      "station_code": "GZB",
+      "is_halt": false,
+      "arr_offset_min": 566,
+      "dep_offset_min": 566,
+      "min_halt_min": 0,
+      "dist_km": 235.89
+    },
+    {
+      "train_number": "12004",
+      "seq": 3,
+      "station_code": "ALJN",
+      "is_halt": false,
+      "arr_offset_min": 650,
+      "dep_offset_min": 650,
+      "min_halt_min": 0,
+      "dist_km": 341.972
+    },
+    {
+      "train_number": "12004",
+      "seq": 4,
+      "station_code": "TDL",
+      "is_halt": false,
+      "arr_offset_min": 705,
+      "dep_offset_min": 705,
+      "min_halt_min": 0,
+      "dist_km": 420.07
+    },
+    {
+      "train_number": "12004",
+      "seq": 5,
+      "station_code": "ETW",
+      "is_halt": false,
+      "arr_offset_min": 760,
+      "dep_offset_min": 760,
+      "min_halt_min": 0,
+      "dist_km": 583.633
+    },
+    {
+      "train_number": "12004",
+      "seq": 6,
+      "station_code": "CNB",
+      "is_halt": true,
+      "arr_offset_min": 825,
+      "dep_offset_min": 830,
+      "min_halt_min": 3,
+      "dist_km": 723.214
+    },
+    {
+      "train_number": "12004",
+      "seq": 7,
+      "station_code": "FTP",
+      "is_halt": false,
+      "arr_offset_min": 875,
+      "dep_offset_min": 875,
+      "min_halt_min": 0,
+      "dist_km": 800.946
+    },
+    {
+      "train_number": "12004",
+      "seq": 8,
+      "station_code": "PRYJ",
+      "is_halt": true,
+      "arr_offset_min": 945,
+      "dep_offset_min": null,
+      "min_halt_min": 0,
+      "dist_km": 917.759
+    }
+  ],
+  "route_legs": [
+    {
+      "train_number": "22436",
+      "from_seq": 1,
+      "to_seq": 2,
+      "from_code": "NDLS",
+      "to_code": "CSB",
+      "section_ids": [
+        "section:NDLS-CSB"
+      ],
+      "start_cum_km": 0.0,
+      "end_cum_km": 1.1649,
+      "coordinates": [
+        [
+          77.2212277,
+          28.6416983
+        ],
+        [
+          77.2214975,
+          28.6382168
+        ],
+        [
+          77.2224666,
+          28.6363729
+        ],
+        [
+          77.2240111,
+          28.6348286
+        ],
+        [
+          77.2269003,
+          28.6334189
+        ]
+      ],
+      "vertex_cum_km": [
+        0.0,
+        0.388,
+        0.6138,
+        0.8423,
+        1.1649
+      ],
+      "graph_checksum": "d9e2e66e7c0286547dcd9ee21b7de3ba11bf4c762adb61d59110021ef6c39cdc"
+    },
+    {
+      "train_number": "22436",
+      "from_seq": 2,
+      "to_seq": 3,
+      "from_code": "CSB",
+      "to_code": "GZB",
+      "section_ids": [
+        "section:ALJN-CSB",
+        "section:ALJN-GZB"
+      ],
+      "start_cum_km": 1.1649,
+      "end_cum_km": 236.8919,
+      "coordinates": [
+        [
+          77.2269003,
+          28.6334189
+        ],
+        [
+          77.2357439,
+          28.6291508
+        ],
+        [
+          77.2429926,
+          28.624695
+        ],
+        [
+          77.2459079,
+          28.6209915
+        ],
+        [
+          77.2480564,
+          28.6152524
+        ],
+        [
+          77.2501679,
+          28.6136063
+        ],
+        [
+          77.2522005,
+          28.6132512
+        ],
+        [
+          77.254678,
+          28.6135047
+        ],
+        [
+          77.2700282,
+          28.6167239
+        ],
+        [
+          77.2755125,
+          28.6193865
+        ],
+        [
+          77.3413096,
+          28.6704653
+        ],
+        [
+          77.3440932,
+          28.6715503
+        ],
+        [
+          77.3560212,
+          28.6737733
+        ],
+        [
+          77.3676406,
+          28.6737967
+        ],
+        [
+          77.3740148,
+          28.6730961
+        ],
+        [
+          77.3784426,
+          28.6721431
+        ],
+        [
+          77.4120942,
+          28.6632052
+        ],
+        [
+          77.4171875,
+          28.6611911
+        ],
+        [
+          77.420543,
+          28.6591356
+        ],
+        [
+          77.4627019,
+          28.6258771
+        ],
+        [
+          77.5579138,
+          28.5146236
+        ],
+        [
+          77.7234469,
+          28.3196775
+        ],
+        [
+          78.0243292,
+          27.9628622
+        ],
+        [
+          78.0305296,
+          27.955097
+        ],
+        [
+          78.0747951,
+          27.8888228
+        ],
+        [
+          78.0305296,
+          27.955097
+        ],
+        [
+          78.0278977,
+          27.9584986
+        ],
+        [
+          77.7234469,
+          28.3196775
+        ],
+        [
+          77.6053823,
+          28.458845
+        ],
+        [
+          77.4645701,
+          28.6239299
+        ],
+        [
+          77.4606809,
+          28.627471
+        ],
+        [
+          77.4389133,
+          28.6446399
+        ],
+        [
+          77.4280481,
+          28.6524212
+        ]
+      ],
+      "vertex_cum_km": [
+        1.1649200672196822,
+        2.1499,
+        3.0136,
+        3.5142,
+        4.1859,
+        4.4616,
+        4.6639,
+        4.9074,
+        6.4479,
+        7.0597,
+        15.6321,
+        15.9293,
+        17.1189,
+        18.2525,
+        18.8792,
+        19.324,
+        22.7543,
+        23.2994,
+        23.6987,
+        29.2307,
+        44.7061,
+        71.761,
+        121.2032,
+        122.2598,
+        130.8168,
+        139.3738,
+        139.832,
+        189.8727,
+        209.1822,
+        232.1203,
+        232.6673,
+        235.5234,
+        236.8919
+      ],
+      "graph_checksum": "d9e2e66e7c0286547dcd9ee21b7de3ba11bf4c762adb61d59110021ef6c39cdc"
+    },
+    {
+      "train_number": "22436",
+      "from_seq": 3,
+      "to_seq": 4,
+      "from_code": "GZB",
+      "to_code": "ALJN",
+      "section_ids": [
+        "section:ALJN-GZB"
+      ],
+      "start_cum_km": 236.8919,
+      "end_cum_km": 342.967,
+      "coordinates": [
+        [
+          77.4280481,
+          28.6524212
+        ],
+        [
+          77.4389133,
+          28.6446399
+        ],
+        [
+          77.4606809,
+          28.627471
+        ],
+        [
+          77.4645701,
+          28.6239299
+        ],
+        [
+          77.6053823,
+          28.458845
+        ],
+        [
+          77.7234469,
+          28.3196775
+        ],
+        [
+          78.0278977,
+          27.9584986
+        ],
+        [
+          78.0305296,
+          27.955097
+        ],
+        [
+          78.0747951,
+          27.8888228
+        ]
+      ],
+      "vertex_cum_km": [
+        236.89191825290595,
+        238.2604,
+        241.1166,
+        241.6635,
+        264.6017,
+        283.9111,
+        333.9519,
+        334.41,
+        342.967
+      ],
+      "graph_checksum": "d9e2e66e7c0286547dcd9ee21b7de3ba11bf4c762adb61d59110021ef6c39cdc"
+    },
+    {
+      "train_number": "22436",
+      "from_seq": 4,
+      "to_seq": 5,
+      "from_code": "ALJN",
+      "to_code": "TDL",
+      "section_ids": [
+        "section:ALJN-TDL"
+      ],
+      "start_cum_km": 342.967,
+      "end_cum_km": 421.0565,
+      "coordinates": [
+        [
+          78.0747951,
+          27.8888228
+        ],
+        [
+          78.0895503,
+          27.866381
+        ],
+        [
+          78.0920821,
+          27.8613342
+        ],
+        [
+          78.0939504,
+          27.855165
+        ],
+        [
+          78.1395298,
+          27.6115728
+        ],
+        [
+          78.2100928,
+          27.2305609
+        ],
+        [
+          78.2127704,
+          27.2233575
+        ],
+        [
+          78.2151584,
+          27.2197972
+        ],
+        [
+          78.2178173,
+          27.2167851
+        ],
+        [
+          78.2251665,
+          27.2116735
+        ],
+        [
+          78.2286367,
+          27.209846
+        ],
+        [
+          78.2327945,
+          27.2085193
+        ]
+      ],
+      "vertex_cum_km": [
+        342.967023136818,
+        345.8533,
+        346.4672,
+        347.1773,
+        374.6325,
+        417.5678,
+        418.4114,
+        418.8724,
+        419.2982,
+        420.2208,
+        420.6196,
+        421.0565
+      ],
+      "graph_checksum": "d9e2e66e7c0286547dcd9ee21b7de3ba11bf4c762adb61d59110021ef6c39cdc"
+    },
+    {
+      "train_number": "22436",
+      "from_seq": 5,
+      "to_seq": 6,
+      "from_code": "TDL",
+      "to_code": "ETW",
+      "section_ids": [
+        "section:ETW-TDL"
+      ],
+      "start_cum_km": 421.0565,
+      "end_cum_km": 584.5073,
+      "coordinates": [
+        [
+          78.2327945,
+          27.2085193
+        ],
+        [
+          78.2281038,
+          27.2102298
+        ],
+        [
+          78.2191586,
+          27.216069
+        ],
+        [
+          78.2148709,
+          27.2174867
+        ],
+        [
+          78.2056208,
+          27.2187877
+        ],
+        [
+          78.1880108,
+          27.2256062
+        ],
+        [
+          78.1834874,
+          27.2270004
+        ],
+        [
+          78.1730636,
+          27.2285573
+        ],
+        [
+          78.1630238,
+          27.2280989
+        ],
+        [
+          78.1006537,
+          27.2177238
+        ],
+        [
+          78.0941757,
+          27.2162162
+        ],
+        [
+          78.0796275,
+          27.2102584
+        ],
+        [
+          78.0412544,
+          27.193278
+        ],
+        [
+          78.0372714,
+          27.1906707
+        ],
+        [
+          78.0333914,
+          27.1859058
+        ],
+        [
+          78.0321,
+          27.1849394
+        ],
+        [
+          78.0200618,
+          27.18363
+        ],
+        [
+          78.0148663,
+          27.1797162
+        ],
+        [
+          78.0086828,
+          27.1765977
+        ],
+        [
+          78.0061073,
+          27.1759366
+        ],
+        [
+          78.0039877,
+          27.1746293
+        ],
+        [
+          77.9929925,
+          27.1709172
+        ],
+        [
+          77.9919721,
+          27.169987
+        ],
+        [
+          77.9913658,
+          27.168663
+        ],
+        [
+          77.9894744,
+          27.1551389
+        ],
+        [
+          77.9879224,
+          27.1485463
+        ],
+        [
+          77.9658123,
+          27.0661665
+        ],
+        [
+          77.9655176,
+          27.0629115
+        ],
+        [
+          77.9659981,
+          27.0607805
+        ],
+        [
+          77.9679856,
+          27.0571364
+        ],
+        [
+          77.9699311,
+          27.0556076
+        ],
+        [
+          77.9724626,
+          27.0548494
+        ],
+        [
+          77.9828813,
+          27.0538343
+        ],
+        [
+          77.9860078,
+          27.0529415
+        ],
+        [
+          78.0024833,
+          27.042168
+        ],
+        [
+          78.0065856,
+          27.0407114
+        ],
+        [
+          78.0563137,
+          27.0410231
+        ],
+        [
+          78.1019344,
+          27.0356737
+        ],
+        [
+          78.1045437,
+          27.0349764
+        ],
+        [
+          78.1385588,
+          27.0203389
+        ],
+        [
+          78.1441556,
+          27.0192298
+        ],
+        [
+          78.1495294,
+          27.0195997
+        ],
+        [
+          78.1815849,
+          27.024466
+        ],
+        [
+          78.2101949,
+          27.0317023
+        ],
+        [
+          78.2456862,
+          27.0307826
+        ],
+        [
+          78.2486831,
+          27.0312796
+        ],
+        [
+          78.2599532,
+          27.0347599
+        ],
+        [
+          78.2619832,
+          27.0348801
+        ],
+        [
+          78.2640964,
+          27.0344679
+        ],
+        [
+          78.26955,
+          27.0315955
+        ],
+        [
+          78.3095953,
+          27.0149394
+        ],
+        [
+          78.3183034,
+          27.0095572
+        ],
+        [
+          78.3508036,
+          26.9764499
+        ],
+        [
+          78.3598343,
+          26.9687221
+        ],
+        [
+          78.3611367,
+          26.96585
+        ],
+        [
+          78.3609463,
+          26.9578496
+        ],
+        [
+          78.3613477,
+          26.9558981
+        ],
+        [
+          78.3627847,
+          26.9533664
+        ],
+        [
+          78.3649333,
+          26.9515672
+        ],
+        [
+          78.4133271,
+          26.9229401
+        ],
+        [
+          78.4539459,
+          26.9053872
+        ],
+        [
+          78.4646661,
+          26.898541
+        ],
+        [
+          78.469044,
+          26.8970782
+        ],
+        [
+          78.5017812,
+          26.8896966
+        ],
+        [
+          78.5075179,
+          26.8888998
+        ],
+        [
+          78.5120791,
+          26.890095
+        ],
+        [
+          78.543589,
+          26.905879
+        ],
+        [
+          78.5481442,
+          26.9076061
+        ],
+        [
+          78.5516936,
+          26.908036
+        ],
+        [
+          78.575455,
+          26.9073502
+        ],
+        [
+          78.5805917,
+          26.9062322
+        ],
+        [
+          78.5826945,
+          26.9051176
+        ],
+        [
+          78.585309,
+          26.9030127
+        ],
+        [
+          78.5875591,
+          26.9000738
+        ],
+        [
+          78.5999384,
+          26.8749483
+        ],
+        [
+          78.6017704,
+          26.8727328
+        ],
+        [
+          78.6044647,
+          26.8708798
+        ],
+        [
+          78.6696466,
+          26.8481424
+        ],
+        [
+          78.6833039,
+          26.8386537
+        ],
+        [
+          78.6872377,
+          26.836681
+        ],
+        [
+          78.6904149,
+          26.8360756
+        ],
+        [
+          78.7076971,
+          26.8350446
+        ],
+        [
+          78.7148527,
+          26.8350555
+        ],
+        [
+          78.7197913,
+          26.834337
+        ],
+        [
+          78.7413993,
+          26.8248901
+        ],
+        [
+          78.7646404,
+          26.8170898
+        ],
+        [
+          78.7726148,
+          26.8123912
+        ],
+        [
+          78.8139139,
+          26.7846491
+        ],
+        [
+          78.8183699,
+          26.7829176
+        ],
+        [
+          78.8311307,
+          26.7806485
+        ],
+        [
+          78.8341094,
+          26.7795092
+        ],
+        [
+          78.8607593,
+          26.7626089
+        ],
+        [
+          78.8981381,
+          26.7448899
+        ],
+        [
+          78.9342271,
+          26.7283721
+        ],
+        [
+          78.9411227,
+          26.7241302
+        ],
+        [
+          78.9428012,
+          26.7239761
+        ],
+        [
+          78.9448138,
+          26.7245807
+        ],
+        [
+          78.959017,
+          26.7349351
+        ],
+        [
+          78.9605749,
+          26.7365775
+        ],
+        [
+          78.9615777,
+          26.7396535
+        ],
+        [
+          78.9653221,
+          26.7693845
+        ],
+        [
+          78.9667654,
+          26.7744264
+        ],
+        [
+          78.96846,
+          26.777212
+        ],
+        [
+          78.9696836,
+          26.7784781
+        ],
+        [
+          78.9943776,
+          26.8001805
+        ],
+        [
+          78.9969413,
+          26.8013214
+        ],
+        [
+          78.9998618,
+          26.8007738
+        ],
+        [
+          79.0208639,
+          26.7871294
+        ]
+      ],
+      "vertex_cum_km": [
+        421.05645324696235,
+        421.5578,
+        422.6551,
+        423.1074,
+        424.0335,
+        425.9326,
+        426.406,
+        427.4511,
+        428.4451,
+        434.7191,
+        435.3812,
+        436.9651,
+        441.2038,
+        441.6929,
+        442.3472,
+        442.5141,
+        443.7137,
+        444.3871,
+        445.0902,
+        445.3554,
+        445.6105,
+        446.7739,
+        446.9184,
+        447.0774,
+        448.5928,
+        449.3418,
+        458.7598,
+        459.1229,
+        459.3646,
+        459.8151,
+        460.072,
+        460.3365,
+        461.3744,
+        461.6995,
+        463.7237,
+        464.1611,
+        469.0862,
+        473.6436,
+        473.9134,
+        477.6552,
+        478.2231,
+        478.757,
+        481.9781,
+        484.924,
+        488.4408,
+        488.7427,
+        489.9242,
+        490.1257,
+        490.34,
+        490.9675,
+        495.3452,
+        496.3952,
+        501.2862,
+        502.5269,
+        502.8713,
+        503.7611,
+        503.9818,
+        504.2972,
+        504.5894,
+        510.3468,
+        514.8222,
+        516.1297,
+        516.5933,
+        519.942,
+        520.5178,
+        520.9892,
+        524.5731,
+        525.0639,
+        525.4191,
+        527.7764,
+        528.3007,
+        528.5433,
+        528.8926,
+        529.2883,
+        532.3399,
+        532.6461,
+        532.9835,
+        539.9262,
+        541.6435,
+        542.0913,
+        542.4136,
+        544.1322,
+        544.8422,
+        545.3386,
+        547.7262,
+        550.1902,
+        551.1385,
+        556.2686,
+        556.751,
+        558.0426,
+        558.3643,
+        561.6095,
+        565.8114,
+        569.8385,
+        570.6701,
+        570.8377,
+        571.0486,
+        572.8694,
+        573.1087,
+        573.465,
+        576.7917,
+        577.3704,
+        577.7229,
+        577.9088,
+        581.3485,
+        581.6328,
+        581.929,
+        584.5073
+      ],
+      "graph_checksum": "d9e2e66e7c0286547dcd9ee21b7de3ba11bf4c762adb61d59110021ef6c39cdc"
+    },
+    {
+      "train_number": "22436",
+      "from_seq": 6,
+      "to_seq": 7,
+      "from_code": "ETW",
+      "to_code": "CNB",
+      "section_ids": [
+        "section:CNB-ETW"
+      ],
+      "start_cum_km": 584.5073,
+      "end_cum_km": 724.074,
+      "coordinates": [
+        [
+          79.0208639,
+          26.7871294
+        ],
+        [
+          79.0316601,
+          26.7807815
+        ],
+        [
+          79.035269,
+          26.7794012
+        ],
+        [
+          79.0398125,
+          26.7783172
+        ],
+        [
+          79.3319622,
+          26.7325446
+        ],
+        [
+          79.339513,
+          26.7308923
+        ],
+        [
+          79.3445933,
+          26.7293249
+        ],
+        [
+          79.3493923,
+          26.7274198
+        ],
+        [
+          79.5608943,
+          26.6292254
+        ],
+        [
+          79.7507368,
+          26.5479309
+        ],
+        [
+          79.8839201,
+          26.4902643
+        ],
+        [
+          79.8926201,
+          26.4872585
+        ],
+        [
+          79.9027892,
+          26.4856846
+        ],
+        [
+          80.3293813,
+          26.4525228
+        ],
+        [
+          80.3358561,
+          26.4511796
+        ],
+        [
+          80.3374653,
+          26.4512476
+        ],
+        [
+          80.3406163,
+          26.4523383
+        ],
+        [
+          80.3512896,
+          26.4540929
+        ]
+      ],
+      "vertex_cum_km": [
+        584.5072826074141,
+        585.7905,
+        586.1803,
+        586.6471,
+        616.0978,
+        616.8699,
+        617.4037,
+        617.9253,
+        641.6069,
+        662.5367,
+        677.2578,
+        678.1859,
+        679.213,
+        721.8353,
+        722.497,
+        722.6574,
+        722.9937,
+        724.074
+      ],
+      "graph_checksum": "d9e2e66e7c0286547dcd9ee21b7de3ba11bf4c762adb61d59110021ef6c39cdc"
+    },
+    {
+      "train_number": "22436",
+      "from_seq": 7,
+      "to_seq": 8,
+      "from_code": "CNB",
+      "to_code": "FTP",
+      "section_ids": [
+        "section:CNB-FTP"
+      ],
+      "start_cum_km": 724.074,
+      "end_cum_km": 801.7748,
+      "coordinates": [
+        [
+          80.3512896,
+          26.4540929
+        ],
+        [
+          80.3567166,
+          26.4559009
+        ],
+        [
+          80.3589405,
+          26.4559361
+        ],
+        [
+          80.3611268,
+          26.4548318
+        ],
+        [
+          80.3628752,
+          26.4520303
+        ],
+        [
+          80.3629323,
+          26.4500329
+        ],
+        [
+          80.3622316,
+          26.448275
+        ],
+        [
+          80.3571218,
+          26.4436672
+        ],
+        [
+          80.3555714,
+          26.4410502
+        ],
+        [
+          80.3548273,
+          26.4359704
+        ],
+        [
+          80.3552565,
+          26.4336743
+        ],
+        [
+          80.3562422,
+          26.4319498
+        ],
+        [
+          80.4409358,
+          26.3473072
+        ],
+        [
+          80.4443754,
+          26.3433221
+        ],
+        [
+          80.4475391,
+          26.3385655
+        ],
+        [
+          80.4497743,
+          26.3340064
+        ],
+        [
+          80.4947798,
+          26.2149528
+        ],
+        [
+          80.4981064,
+          26.2078858
+        ],
+        [
+          80.5024131,
+          26.2017143
+        ],
+        [
+          80.5082021,
+          26.1961319
+        ],
+        [
+          80.53048,
+          26.180216
+        ],
+        [
+          80.534908,
+          26.1764354
+        ],
+        [
+          80.5721583,
+          26.1281868
+        ],
+        [
+          80.5816169,
+          26.1154132
+        ],
+        [
+          80.5901473,
+          26.1057529
+        ],
+        [
+          80.7814978,
+          25.9291378
+        ],
+        [
+          80.78831,
+          25.9240302
+        ],
+        [
+          80.8016651,
+          25.9167524
+        ]
+      ],
+      "vertex_cum_km": [
+        724.0740284706794,
+        724.6505,
+        724.8719,
+        725.1218,
+        725.4787,
+        725.7008,
+        725.9084,
+        726.6304,
+        726.9598,
+        727.5295,
+        727.7884,
+        728.0038,
+        740.643,
+        741.2032,
+        741.819,
+        742.3727,
+        756.3507,
+        757.2038,
+        758.0134,
+        758.8613,
+        761.7027,
+        762.3126,
+        768.84,
+        770.5456,
+        771.9165,
+        799.3262,
+        800.2131,
+        801.7748
+      ],
+      "graph_checksum": "d9e2e66e7c0286547dcd9ee21b7de3ba11bf4c762adb61d59110021ef6c39cdc"
+    },
+    {
+      "train_number": "22436",
+      "from_seq": 8,
+      "to_seq": 9,
+      "from_code": "FTP",
+      "to_code": "PRYJ",
+      "section_ids": [
+        "section:FTP-PRYJ"
+      ],
+      "start_cum_km": 801.7748,
+      "end_cum_km": 918.5767,
+      "coordinates": [
+        [
+          80.8016651,
+          25.9167524
+        ],
+        [
+          80.920133,
+          25.8560759
+        ],
+        [
+          81.2601641,
+          25.6800907
+        ],
+        [
+          81.5043567,
+          25.5526428
+        ],
+        [
+          81.6961313,
+          25.4520254
+        ],
+        [
+          81.7035498,
+          25.4492734
+        ],
+        [
+          81.710893,
+          25.4477218
+        ],
+        [
+          81.7931378,
+          25.4399333
+        ],
+        [
+          81.7983628,
+          25.4405795
+        ],
+        [
+          81.8099644,
+          25.4455315
+        ],
+        [
+          81.8140061,
+          25.4466333
+        ],
+        [
+          81.8175213,
+          25.4467689
+        ],
+        [
+          81.8261612,
+          25.4454987
+        ]
+      ],
+      "vertex_cum_km": [
+        801.7747872956277,
+        815.412,
+        854.6846,
+        882.9743,
+        905.2366,
+        906.0418,
+        906.799,
+        915.1025,
+        915.6321,
+        916.9206,
+        917.3445,
+        917.6978,
+        918.5767
+      ],
+      "graph_checksum": "d9e2e66e7c0286547dcd9ee21b7de3ba11bf4c762adb61d59110021ef6c39cdc"
+    },
+    {
+      "train_number": "12302",
+      "from_seq": 1,
+      "to_seq": 2,
+      "from_code": "NDLS",
+      "to_code": "GZB",
+      "section_ids": [
+        "section:ALJN-NDLS",
+        "section:ALJN-GZB"
+      ],
+      "start_cum_km": 0.0,
+      "end_cum_km": 235.8542,
+      "coordinates": [
+        [
+          77.2212277,
+          28.6416983
+        ],
+        [
+          77.2192295,
+          28.651267
+        ],
+        [
+          77.2168185,
+          28.6601061
+        ],
+        [
+          77.2174381,
+          28.6617419
+        ],
+        [
+          77.218938,
+          28.662588
+        ],
+        [
+          77.2295055,
+          28.6618104
+        ],
+        [
+          77.2354136,
+          28.6608467
+        ],
+        [
+          77.2409277,
+          28.6606421
+        ],
+        [
+          77.26183,
+          28.6686304
+        ],
+        [
+          77.2859779,
+          28.6727911
+        ],
+        [
+          77.3670718,
+          28.6739232
+        ],
+        [
+          77.3740243,
+          28.6731318
+        ],
+        [
+          77.3784761,
+          28.6722018
+        ],
+        [
+          77.4120766,
+          28.6632622
+        ],
+        [
+          77.417063,
+          28.6613107
+        ],
+        [
+          77.420543,
+          28.6591356
+        ],
+        [
+          77.4627019,
+          28.6258771
+        ],
+        [
+          77.5579138,
+          28.5146236
+        ],
+        [
+          77.7234469,
+          28.3196775
+        ],
+        [
+          78.0243292,
+          27.9628622
+        ],
+        [
+          78.0305296,
+          27.955097
+        ],
+        [
+          78.0747951,
+          27.8888228
+        ],
+        [
+          78.0305296,
+          27.955097
+        ],
+        [
+          78.0278977,
+          27.9584986
+        ],
+        [
+          77.7234469,
+          28.3196775
+        ],
+        [
+          77.6053823,
+          28.458845
+        ],
+        [
+          77.4645701,
+          28.6239299
+        ],
+        [
+          77.4606809,
+          28.627471
+        ],
+        [
+          77.4389133,
+          28.6446399
+        ],
+        [
+          77.4280481,
+          28.6524212
+        ]
+      ],
+      "vertex_cum_km": [
+        0.0,
+        1.0817,
+        2.0923,
+        2.284,
+        2.458,
+        3.4927,
+        4.079,
+        4.6175,
+        6.8419,
+        9.2428,
+        17.1553,
+        17.8393,
+        18.2857,
+        21.7113,
+        22.244,
+        22.6609,
+        28.1929,
+        43.6684,
+        70.7232,
+        120.1654,
+        121.222,
+        129.779,
+        138.336,
+        138.7942,
+        188.8349,
+        208.1444,
+        231.0826,
+        231.6295,
+        234.4857,
+        235.8542
+      ],
+      "graph_checksum": "d9e2e66e7c0286547dcd9ee21b7de3ba11bf4c762adb61d59110021ef6c39cdc"
+    },
+    {
+      "train_number": "12302",
+      "from_seq": 2,
+      "to_seq": 3,
+      "from_code": "GZB",
+      "to_code": "ALJN",
+      "section_ids": [
+        "section:ALJN-GZB"
+      ],
+      "start_cum_km": 235.8542,
+      "end_cum_km": 341.9293,
+      "coordinates": [
+        [
+          77.4280481,
+          28.6524212
+        ],
+        [
+          77.4389133,
+          28.6446399
+        ],
+        [
+          77.4606809,
+          28.627471
+        ],
+        [
+          77.4645701,
+          28.6239299
+        ],
+        [
+          77.6053823,
+          28.458845
+        ],
+        [
+          77.7234469,
+          28.3196775
+        ],
+        [
+          78.0278977,
+          27.9584986
+        ],
+        [
+          78.0305296,
+          27.955097
+        ],
+        [
+          78.0747951,
+          27.8888228
+        ]
+      ],
+      "vertex_cum_km": [
+        235.85415169648635,
+        237.2226,
+        240.0788,
+        240.6257,
+        263.5639,
+        282.8734,
+        332.9141,
+        333.3723,
+        341.9293
+      ],
+      "graph_checksum": "d9e2e66e7c0286547dcd9ee21b7de3ba11bf4c762adb61d59110021ef6c39cdc"
+    },
+    {
+      "train_number": "12302",
+      "from_seq": 3,
+      "to_seq": 4,
+      "from_code": "ALJN",
+      "to_code": "TDL",
+      "section_ids": [
+        "section:ALJN-TDL"
+      ],
+      "start_cum_km": 341.9293,
+      "end_cum_km": 420.0187,
+      "coordinates": [
+        [
+          78.0747951,
+          27.8888228
+        ],
+        [
+          78.0895503,
+          27.866381
+        ],
+        [
+          78.0920821,
+          27.8613342
+        ],
+        [
+          78.0939504,
+          27.855165
+        ],
+        [
+          78.1395298,
+          27.6115728
+        ],
+        [
+          78.2100928,
+          27.2305609
+        ],
+        [
+          78.2127704,
+          27.2233575
+        ],
+        [
+          78.2151584,
+          27.2197972
+        ],
+        [
+          78.2178173,
+          27.2167851
+        ],
+        [
+          78.2251665,
+          27.2116735
+        ],
+        [
+          78.2286367,
+          27.209846
+        ],
+        [
+          78.2327945,
+          27.2085193
+        ]
+      ],
+      "vertex_cum_km": [
+        341.9292565803984,
+        344.8155,
+        345.4294,
+        346.1396,
+        373.5948,
+        416.5301,
+        417.3737,
+        417.8346,
+        418.2604,
+        419.183,
+        419.5819,
+        420.0187
+      ],
+      "graph_checksum": "d9e2e66e7c0286547dcd9ee21b7de3ba11bf4c762adb61d59110021ef6c39cdc"
+    },
+    {
+      "train_number": "12302",
+      "from_seq": 4,
+      "to_seq": 5,
+      "from_code": "TDL",
+      "to_code": "ETW",
+      "section_ids": [
+        "section:ETW-TDL"
+      ],
+      "start_cum_km": 420.0187,
+      "end_cum_km": 583.4695,
+      "coordinates": [
+        [
+          78.2327945,
+          27.2085193
+        ],
+        [
+          78.2281038,
+          27.2102298
+        ],
+        [
+          78.2191586,
+          27.216069
+        ],
+        [
+          78.2148709,
+          27.2174867
+        ],
+        [
+          78.2056208,
+          27.2187877
+        ],
+        [
+          78.1880108,
+          27.2256062
+        ],
+        [
+          78.1834874,
+          27.2270004
+        ],
+        [
+          78.1730636,
+          27.2285573
+        ],
+        [
+          78.1630238,
+          27.2280989
+        ],
+        [
+          78.1006537,
+          27.2177238
+        ],
+        [
+          78.0941757,
+          27.2162162
+        ],
+        [
+          78.0796275,
+          27.2102584
+        ],
+        [
+          78.0412544,
+          27.193278
+        ],
+        [
+          78.0372714,
+          27.1906707
+        ],
+        [
+          78.0333914,
+          27.1859058
+        ],
+        [
+          78.0321,
+          27.1849394
+        ],
+        [
+          78.0200618,
+          27.18363
+        ],
+        [
+          78.0148663,
+          27.1797162
+        ],
+        [
+          78.0086828,
+          27.1765977
+        ],
+        [
+          78.0061073,
+          27.1759366
+        ],
+        [
+          78.0039877,
+          27.1746293
+        ],
+        [
+          77.9929925,
+          27.1709172
+        ],
+        [
+          77.9919721,
+          27.169987
+        ],
+        [
+          77.9913658,
+          27.168663
+        ],
+        [
+          77.9894744,
+          27.1551389
+        ],
+        [
+          77.9879224,
+          27.1485463
+        ],
+        [
+          77.9658123,
+          27.0661665
+        ],
+        [
+          77.9655176,
+          27.0629115
+        ],
+        [
+          77.9659981,
+          27.0607805
+        ],
+        [
+          77.9679856,
+          27.0571364
+        ],
+        [
+          77.9699311,
+          27.0556076
+        ],
+        [
+          77.9724626,
+          27.0548494
+        ],
+        [
+          77.9828813,
+          27.0538343
+        ],
+        [
+          77.9860078,
+          27.0529415
+        ],
+        [
+          78.0024833,
+          27.042168
+        ],
+        [
+          78.0065856,
+          27.0407114
+        ],
+        [
+          78.0563137,
+          27.0410231
+        ],
+        [
+          78.1019344,
+          27.0356737
+        ],
+        [
+          78.1045437,
+          27.0349764
+        ],
+        [
+          78.1385588,
+          27.0203389
+        ],
+        [
+          78.1441556,
+          27.0192298
+        ],
+        [
+          78.1495294,
+          27.0195997
+        ],
+        [
+          78.1815849,
+          27.024466
+        ],
+        [
+          78.2101949,
+          27.0317023
+        ],
+        [
+          78.2456862,
+          27.0307826
+        ],
+        [
+          78.2486831,
+          27.0312796
+        ],
+        [
+          78.2599532,
+          27.0347599
+        ],
+        [
+          78.2619832,
+          27.0348801
+        ],
+        [
+          78.2640964,
+          27.0344679
+        ],
+        [
+          78.26955,
+          27.0315955
+        ],
+        [
+          78.3095953,
+          27.0149394
+        ],
+        [
+          78.3183034,
+          27.0095572
+        ],
+        [
+          78.3508036,
+          26.9764499
+        ],
+        [
+          78.3598343,
+          26.9687221
+        ],
+        [
+          78.3611367,
+          26.96585
+        ],
+        [
+          78.3609463,
+          26.9578496
+        ],
+        [
+          78.3613477,
+          26.9558981
+        ],
+        [
+          78.3627847,
+          26.9533664
+        ],
+        [
+          78.3649333,
+          26.9515672
+        ],
+        [
+          78.4133271,
+          26.9229401
+        ],
+        [
+          78.4539459,
+          26.9053872
+        ],
+        [
+          78.4646661,
+          26.898541
+        ],
+        [
+          78.469044,
+          26.8970782
+        ],
+        [
+          78.5017812,
+          26.8896966
+        ],
+        [
+          78.5075179,
+          26.8888998
+        ],
+        [
+          78.5120791,
+          26.890095
+        ],
+        [
+          78.543589,
+          26.905879
+        ],
+        [
+          78.5481442,
+          26.9076061
+        ],
+        [
+          78.5516936,
+          26.908036
+        ],
+        [
+          78.575455,
+          26.9073502
+        ],
+        [
+          78.5805917,
+          26.9062322
+        ],
+        [
+          78.5826945,
+          26.9051176
+        ],
+        [
+          78.585309,
+          26.9030127
+        ],
+        [
+          78.5875591,
+          26.9000738
+        ],
+        [
+          78.5999384,
+          26.8749483
+        ],
+        [
+          78.6017704,
+          26.8727328
+        ],
+        [
+          78.6044647,
+          26.8708798
+        ],
+        [
+          78.6696466,
+          26.8481424
+        ],
+        [
+          78.6833039,
+          26.8386537
+        ],
+        [
+          78.6872377,
+          26.836681
+        ],
+        [
+          78.6904149,
+          26.8360756
+        ],
+        [
+          78.7076971,
+          26.8350446
+        ],
+        [
+          78.7148527,
+          26.8350555
+        ],
+        [
+          78.7197913,
+          26.834337
+        ],
+        [
+          78.7413993,
+          26.8248901
+        ],
+        [
+          78.7646404,
+          26.8170898
+        ],
+        [
+          78.7726148,
+          26.8123912
+        ],
+        [
+          78.8139139,
+          26.7846491
+        ],
+        [
+          78.8183699,
+          26.7829176
+        ],
+        [
+          78.8311307,
+          26.7806485
+        ],
+        [
+          78.8341094,
+          26.7795092
+        ],
+        [
+          78.8607593,
+          26.7626089
+        ],
+        [
+          78.8981381,
+          26.7448899
+        ],
+        [
+          78.9342271,
+          26.7283721
+        ],
+        [
+          78.9411227,
+          26.7241302
+        ],
+        [
+          78.9428012,
+          26.7239761
+        ],
+        [
+          78.9448138,
+          26.7245807
+        ],
+        [
+          78.959017,
+          26.7349351
+        ],
+        [
+          78.9605749,
+          26.7365775
+        ],
+        [
+          78.9615777,
+          26.7396535
+        ],
+        [
+          78.9653221,
+          26.7693845
+        ],
+        [
+          78.9667654,
+          26.7744264
+        ],
+        [
+          78.96846,
+          26.777212
+        ],
+        [
+          78.9696836,
+          26.7784781
+        ],
+        [
+          78.9943776,
+          26.8001805
+        ],
+        [
+          78.9969413,
+          26.8013214
+        ],
+        [
+          78.9998618,
+          26.8007738
+        ],
+        [
+          79.0208639,
+          26.7871294
+        ]
+      ],
+      "vertex_cum_km": [
+        420.01868669054267,
+        420.52,
+        421.6173,
+        422.0697,
+        422.9957,
+        424.8949,
+        425.3682,
+        426.4133,
+        427.4073,
+        433.6813,
+        434.3435,
+        435.9273,
+        440.166,
+        440.6552,
+        441.3094,
+        441.4763,
+        442.6759,
+        443.3493,
+        444.0525,
+        444.3176,
+        444.5727,
+        445.7361,
+        445.8806,
+        446.0396,
+        447.555,
+        448.304,
+        457.722,
+        458.0851,
+        458.3268,
+        458.7773,
+        459.0342,
+        459.2987,
+        460.3366,
+        460.6617,
+        462.6859,
+        463.1233,
+        468.0485,
+        472.6058,
+        472.8756,
+        476.6174,
+        477.1854,
+        477.7193,
+        480.9403,
+        483.8862,
+        487.403,
+        487.705,
+        488.8864,
+        489.0879,
+        489.3022,
+        489.9297,
+        494.3075,
+        495.3574,
+        500.2484,
+        501.4891,
+        501.8336,
+        502.7234,
+        502.944,
+        503.2595,
+        503.5517,
+        509.309,
+        513.7844,
+        515.0919,
+        515.5555,
+        518.9042,
+        519.48,
+        519.9515,
+        523.5353,
+        524.0261,
+        524.3813,
+        526.7387,
+        527.263,
+        527.5055,
+        527.8548,
+        528.2505,
+        531.3022,
+        531.6083,
+        531.9457,
+        538.8885,
+        540.6058,
+        541.0535,
+        541.3758,
+        543.0944,
+        543.8044,
+        544.3009,
+        546.6884,
+        549.1524,
+        550.1007,
+        555.2308,
+        555.7132,
+        557.0048,
+        557.3265,
+        560.5717,
+        564.7737,
+        568.8008,
+        569.6323,
+        569.7999,
+        570.0108,
+        571.8316,
+        572.0709,
+        572.4272,
+        575.754,
+        576.3326,
+        576.6851,
+        576.871,
+        580.3108,
+        580.5951,
+        580.8913,
+        583.4695
+      ],
+      "graph_checksum": "d9e2e66e7c0286547dcd9ee21b7de3ba11bf4c762adb61d59110021ef6c39cdc"
+    },
+    {
+      "train_number": "12302",
+      "from_seq": 5,
+      "to_seq": 6,
+      "from_code": "ETW",
+      "to_code": "CNB",
+      "section_ids": [
+        "section:CNB-ETW"
+      ],
+      "start_cum_km": 583.4695,
+      "end_cum_km": 723.0363,
+      "coordinates": [
+        [
+          79.0208639,
+          26.7871294
+        ],
+        [
+          79.0316601,
+          26.7807815
+        ],
+        [
+          79.035269,
+          26.7794012
+        ],
+        [
+          79.0398125,
+          26.7783172
+        ],
+        [
+          79.3319622,
+          26.7325446
+        ],
+        [
+          79.339513,
+          26.7308923
+        ],
+        [
+          79.3445933,
+          26.7293249
+        ],
+        [
+          79.3493923,
+          26.7274198
+        ],
+        [
+          79.5608943,
+          26.6292254
+        ],
+        [
+          79.7507368,
+          26.5479309
+        ],
+        [
+          79.8839201,
+          26.4902643
+        ],
+        [
+          79.8926201,
+          26.4872585
+        ],
+        [
+          79.9027892,
+          26.4856846
+        ],
+        [
+          80.3293813,
+          26.4525228
+        ],
+        [
+          80.3358561,
+          26.4511796
+        ],
+        [
+          80.3374653,
+          26.4512476
+        ],
+        [
+          80.3406163,
+          26.4523383
+        ],
+        [
+          80.3512896,
+          26.4540929
+        ]
+      ],
+      "vertex_cum_km": [
+        583.4695160509945,
+        584.7528,
+        585.1425,
+        585.6094,
+        615.0601,
+        615.8321,
+        616.3659,
+        616.8875,
+        640.5691,
+        661.4989,
+        676.22,
+        677.1481,
+        678.1752,
+        720.7976,
+        721.4592,
+        721.6196,
+        721.9559,
+        723.0363
+      ],
+      "graph_checksum": "d9e2e66e7c0286547dcd9ee21b7de3ba11bf4c762adb61d59110021ef6c39cdc"
+    },
+    {
+      "train_number": "12302",
+      "from_seq": 6,
+      "to_seq": 7,
+      "from_code": "CNB",
+      "to_code": "FTP",
+      "section_ids": [
+        "section:CNB-FTP"
+      ],
+      "start_cum_km": 723.0363,
+      "end_cum_km": 800.737,
+      "coordinates": [
+        [
+          80.3512896,
+          26.4540929
+        ],
+        [
+          80.3567166,
+          26.4559009
+        ],
+        [
+          80.3589405,
+          26.4559361
+        ],
+        [
+          80.3611268,
+          26.4548318
+        ],
+        [
+          80.3628752,
+          26.4520303
+        ],
+        [
+          80.3629323,
+          26.4500329
+        ],
+        [
+          80.3622316,
+          26.448275
+        ],
+        [
+          80.3571218,
+          26.4436672
+        ],
+        [
+          80.3555714,
+          26.4410502
+        ],
+        [
+          80.3548273,
+          26.4359704
+        ],
+        [
+          80.3552565,
+          26.4336743
+        ],
+        [
+          80.3562422,
+          26.4319498
+        ],
+        [
+          80.4409358,
+          26.3473072
+        ],
+        [
+          80.4443754,
+          26.3433221
+        ],
+        [
+          80.4475391,
+          26.3385655
+        ],
+        [
+          80.4497743,
+          26.3340064
+        ],
+        [
+          80.4947798,
+          26.2149528
+        ],
+        [
+          80.4981064,
+          26.2078858
+        ],
+        [
+          80.5024131,
+          26.2017143
+        ],
+        [
+          80.5082021,
+          26.1961319
+        ],
+        [
+          80.53048,
+          26.180216
+        ],
+        [
+          80.534908,
+          26.1764354
+        ],
+        [
+          80.5721583,
+          26.1281868
+        ],
+        [
+          80.5816169,
+          26.1154132
+        ],
+        [
+          80.5901473,
+          26.1057529
+        ],
+        [
+          80.7814978,
+          25.9291378
+        ],
+        [
+          80.78831,
+          25.9240302
+        ],
+        [
+          80.8016651,
+          25.9167524
+        ]
+      ],
+      "vertex_cum_km": [
+        723.0362619142597,
+        723.6127,
+        723.8341,
+        724.084,
+        724.4409,
+        724.6631,
+        724.8706,
+        725.5926,
+        725.922,
+        726.4917,
+        726.7506,
+        726.966,
+        739.6053,
+        740.1655,
+        740.7812,
+        741.3349,
+        755.313,
+        756.166,
+        756.9757,
+        757.8235,
+        760.6649,
+        761.2748,
+        767.8022,
+        769.5078,
+        770.8787,
+        798.2884,
+        799.1754,
+        800.737
+      ],
+      "graph_checksum": "d9e2e66e7c0286547dcd9ee21b7de3ba11bf4c762adb61d59110021ef6c39cdc"
+    },
+    {
+      "train_number": "12302",
+      "from_seq": 7,
+      "to_seq": 8,
+      "from_code": "FTP",
+      "to_code": "PRYJ",
+      "section_ids": [
+        "section:FTP-PRYJ"
+      ],
+      "start_cum_km": 800.737,
+      "end_cum_km": 917.5389,
+      "coordinates": [
+        [
+          80.8016651,
+          25.9167524
+        ],
+        [
+          80.920133,
+          25.8560759
+        ],
+        [
+          81.2601641,
+          25.6800907
+        ],
+        [
+          81.5043567,
+          25.5526428
+        ],
+        [
+          81.6961313,
+          25.4520254
+        ],
+        [
+          81.7035498,
+          25.4492734
+        ],
+        [
+          81.710893,
+          25.4477218
+        ],
+        [
+          81.7931378,
+          25.4399333
+        ],
+        [
+          81.7983628,
+          25.4405795
+        ],
+        [
+          81.8099644,
+          25.4455315
+        ],
+        [
+          81.8140061,
+          25.4466333
+        ],
+        [
+          81.8175213,
+          25.4467689
+        ],
+        [
+          81.8261612,
+          25.4454987
+        ]
+      ],
+      "vertex_cum_km": [
+        800.737020739208,
+        814.3742,
+        853.6468,
+        881.9365,
+        904.1988,
+        905.0041,
+        905.7613,
+        914.0648,
+        914.5943,
+        915.8828,
+        916.3067,
+        916.66,
+        917.5389
+      ],
+      "graph_checksum": "d9e2e66e7c0286547dcd9ee21b7de3ba11bf4c762adb61d59110021ef6c39cdc"
+    },
+    {
+      "train_number": "12560",
+      "from_seq": 1,
+      "to_seq": 2,
+      "from_code": "NDLS",
+      "to_code": "GZB",
+      "section_ids": [
+        "section:ALJN-NDLS",
+        "section:ALJN-GZB"
+      ],
+      "start_cum_km": 0.0,
+      "end_cum_km": 235.8542,
+      "coordinates": [
+        [
+          77.2212277,
+          28.6416983
+        ],
+        [
+          77.2192295,
+          28.651267
+        ],
+        [
+          77.2168185,
+          28.6601061
+        ],
+        [
+          77.2174381,
+          28.6617419
+        ],
+        [
+          77.218938,
+          28.662588
+        ],
+        [
+          77.2295055,
+          28.6618104
+        ],
+        [
+          77.2354136,
+          28.6608467
+        ],
+        [
+          77.2409277,
+          28.6606421
+        ],
+        [
+          77.26183,
+          28.6686304
+        ],
+        [
+          77.2859779,
+          28.6727911
+        ],
+        [
+          77.3670718,
+          28.6739232
+        ],
+        [
+          77.3740243,
+          28.6731318
+        ],
+        [
+          77.3784761,
+          28.6722018
+        ],
+        [
+          77.4120766,
+          28.6632622
+        ],
+        [
+          77.417063,
+          28.6613107
+        ],
+        [
+          77.420543,
+          28.6591356
+        ],
+        [
+          77.4627019,
+          28.6258771
+        ],
+        [
+          77.5579138,
+          28.5146236
+        ],
+        [
+          77.7234469,
+          28.3196775
+        ],
+        [
+          78.0243292,
+          27.9628622
+        ],
+        [
+          78.0305296,
+          27.955097
+        ],
+        [
+          78.0747951,
+          27.8888228
+        ],
+        [
+          78.0305296,
+          27.955097
+        ],
+        [
+          78.0278977,
+          27.9584986
+        ],
+        [
+          77.7234469,
+          28.3196775
+        ],
+        [
+          77.6053823,
+          28.458845
+        ],
+        [
+          77.4645701,
+          28.6239299
+        ],
+        [
+          77.4606809,
+          28.627471
+        ],
+        [
+          77.4389133,
+          28.6446399
+        ],
+        [
+          77.4280481,
+          28.6524212
+        ]
+      ],
+      "vertex_cum_km": [
+        0.0,
+        1.0817,
+        2.0923,
+        2.284,
+        2.458,
+        3.4927,
+        4.079,
+        4.6175,
+        6.8419,
+        9.2428,
+        17.1553,
+        17.8393,
+        18.2857,
+        21.7113,
+        22.244,
+        22.6609,
+        28.1929,
+        43.6684,
+        70.7232,
+        120.1654,
+        121.222,
+        129.779,
+        138.336,
+        138.7942,
+        188.8349,
+        208.1444,
+        231.0826,
+        231.6295,
+        234.4857,
+        235.8542
+      ],
+      "graph_checksum": "d9e2e66e7c0286547dcd9ee21b7de3ba11bf4c762adb61d59110021ef6c39cdc"
+    },
+    {
+      "train_number": "12560",
+      "from_seq": 2,
+      "to_seq": 3,
+      "from_code": "GZB",
+      "to_code": "ALJN",
+      "section_ids": [
+        "section:ALJN-GZB"
+      ],
+      "start_cum_km": 235.8542,
+      "end_cum_km": 341.9293,
+      "coordinates": [
+        [
+          77.4280481,
+          28.6524212
+        ],
+        [
+          77.4389133,
+          28.6446399
+        ],
+        [
+          77.4606809,
+          28.627471
+        ],
+        [
+          77.4645701,
+          28.6239299
+        ],
+        [
+          77.6053823,
+          28.458845
+        ],
+        [
+          77.7234469,
+          28.3196775
+        ],
+        [
+          78.0278977,
+          27.9584986
+        ],
+        [
+          78.0305296,
+          27.955097
+        ],
+        [
+          78.0747951,
+          27.8888228
+        ]
+      ],
+      "vertex_cum_km": [
+        235.85415169648635,
+        237.2226,
+        240.0788,
+        240.6257,
+        263.5639,
+        282.8734,
+        332.9141,
+        333.3723,
+        341.9293
+      ],
+      "graph_checksum": "d9e2e66e7c0286547dcd9ee21b7de3ba11bf4c762adb61d59110021ef6c39cdc"
+    },
+    {
+      "train_number": "12560",
+      "from_seq": 3,
+      "to_seq": 4,
+      "from_code": "ALJN",
+      "to_code": "TDL",
+      "section_ids": [
+        "section:ALJN-TDL"
+      ],
+      "start_cum_km": 341.9293,
+      "end_cum_km": 420.0187,
+      "coordinates": [
+        [
+          78.0747951,
+          27.8888228
+        ],
+        [
+          78.0895503,
+          27.866381
+        ],
+        [
+          78.0920821,
+          27.8613342
+        ],
+        [
+          78.0939504,
+          27.855165
+        ],
+        [
+          78.1395298,
+          27.6115728
+        ],
+        [
+          78.2100928,
+          27.2305609
+        ],
+        [
+          78.2127704,
+          27.2233575
+        ],
+        [
+          78.2151584,
+          27.2197972
+        ],
+        [
+          78.2178173,
+          27.2167851
+        ],
+        [
+          78.2251665,
+          27.2116735
+        ],
+        [
+          78.2286367,
+          27.209846
+        ],
+        [
+          78.2327945,
+          27.2085193
+        ]
+      ],
+      "vertex_cum_km": [
+        341.9292565803984,
+        344.8155,
+        345.4294,
+        346.1396,
+        373.5948,
+        416.5301,
+        417.3737,
+        417.8346,
+        418.2604,
+        419.183,
+        419.5819,
+        420.0187
+      ],
+      "graph_checksum": "d9e2e66e7c0286547dcd9ee21b7de3ba11bf4c762adb61d59110021ef6c39cdc"
+    },
+    {
+      "train_number": "12560",
+      "from_seq": 4,
+      "to_seq": 5,
+      "from_code": "TDL",
+      "to_code": "ETW",
+      "section_ids": [
+        "section:ETW-TDL"
+      ],
+      "start_cum_km": 420.0187,
+      "end_cum_km": 583.4695,
+      "coordinates": [
+        [
+          78.2327945,
+          27.2085193
+        ],
+        [
+          78.2281038,
+          27.2102298
+        ],
+        [
+          78.2191586,
+          27.216069
+        ],
+        [
+          78.2148709,
+          27.2174867
+        ],
+        [
+          78.2056208,
+          27.2187877
+        ],
+        [
+          78.1880108,
+          27.2256062
+        ],
+        [
+          78.1834874,
+          27.2270004
+        ],
+        [
+          78.1730636,
+          27.2285573
+        ],
+        [
+          78.1630238,
+          27.2280989
+        ],
+        [
+          78.1006537,
+          27.2177238
+        ],
+        [
+          78.0941757,
+          27.2162162
+        ],
+        [
+          78.0796275,
+          27.2102584
+        ],
+        [
+          78.0412544,
+          27.193278
+        ],
+        [
+          78.0372714,
+          27.1906707
+        ],
+        [
+          78.0333914,
+          27.1859058
+        ],
+        [
+          78.0321,
+          27.1849394
+        ],
+        [
+          78.0200618,
+          27.18363
+        ],
+        [
+          78.0148663,
+          27.1797162
+        ],
+        [
+          78.0086828,
+          27.1765977
+        ],
+        [
+          78.0061073,
+          27.1759366
+        ],
+        [
+          78.0039877,
+          27.1746293
+        ],
+        [
+          77.9929925,
+          27.1709172
+        ],
+        [
+          77.9919721,
+          27.169987
+        ],
+        [
+          77.9913658,
+          27.168663
+        ],
+        [
+          77.9894744,
+          27.1551389
+        ],
+        [
+          77.9879224,
+          27.1485463
+        ],
+        [
+          77.9658123,
+          27.0661665
+        ],
+        [
+          77.9655176,
+          27.0629115
+        ],
+        [
+          77.9659981,
+          27.0607805
+        ],
+        [
+          77.9679856,
+          27.0571364
+        ],
+        [
+          77.9699311,
+          27.0556076
+        ],
+        [
+          77.9724626,
+          27.0548494
+        ],
+        [
+          77.9828813,
+          27.0538343
+        ],
+        [
+          77.9860078,
+          27.0529415
+        ],
+        [
+          78.0024833,
+          27.042168
+        ],
+        [
+          78.0065856,
+          27.0407114
+        ],
+        [
+          78.0563137,
+          27.0410231
+        ],
+        [
+          78.1019344,
+          27.0356737
+        ],
+        [
+          78.1045437,
+          27.0349764
+        ],
+        [
+          78.1385588,
+          27.0203389
+        ],
+        [
+          78.1441556,
+          27.0192298
+        ],
+        [
+          78.1495294,
+          27.0195997
+        ],
+        [
+          78.1815849,
+          27.024466
+        ],
+        [
+          78.2101949,
+          27.0317023
+        ],
+        [
+          78.2456862,
+          27.0307826
+        ],
+        [
+          78.2486831,
+          27.0312796
+        ],
+        [
+          78.2599532,
+          27.0347599
+        ],
+        [
+          78.2619832,
+          27.0348801
+        ],
+        [
+          78.2640964,
+          27.0344679
+        ],
+        [
+          78.26955,
+          27.0315955
+        ],
+        [
+          78.3095953,
+          27.0149394
+        ],
+        [
+          78.3183034,
+          27.0095572
+        ],
+        [
+          78.3508036,
+          26.9764499
+        ],
+        [
+          78.3598343,
+          26.9687221
+        ],
+        [
+          78.3611367,
+          26.96585
+        ],
+        [
+          78.3609463,
+          26.9578496
+        ],
+        [
+          78.3613477,
+          26.9558981
+        ],
+        [
+          78.3627847,
+          26.9533664
+        ],
+        [
+          78.3649333,
+          26.9515672
+        ],
+        [
+          78.4133271,
+          26.9229401
+        ],
+        [
+          78.4539459,
+          26.9053872
+        ],
+        [
+          78.4646661,
+          26.898541
+        ],
+        [
+          78.469044,
+          26.8970782
+        ],
+        [
+          78.5017812,
+          26.8896966
+        ],
+        [
+          78.5075179,
+          26.8888998
+        ],
+        [
+          78.5120791,
+          26.890095
+        ],
+        [
+          78.543589,
+          26.905879
+        ],
+        [
+          78.5481442,
+          26.9076061
+        ],
+        [
+          78.5516936,
+          26.908036
+        ],
+        [
+          78.575455,
+          26.9073502
+        ],
+        [
+          78.5805917,
+          26.9062322
+        ],
+        [
+          78.5826945,
+          26.9051176
+        ],
+        [
+          78.585309,
+          26.9030127
+        ],
+        [
+          78.5875591,
+          26.9000738
+        ],
+        [
+          78.5999384,
+          26.8749483
+        ],
+        [
+          78.6017704,
+          26.8727328
+        ],
+        [
+          78.6044647,
+          26.8708798
+        ],
+        [
+          78.6696466,
+          26.8481424
+        ],
+        [
+          78.6833039,
+          26.8386537
+        ],
+        [
+          78.6872377,
+          26.836681
+        ],
+        [
+          78.6904149,
+          26.8360756
+        ],
+        [
+          78.7076971,
+          26.8350446
+        ],
+        [
+          78.7148527,
+          26.8350555
+        ],
+        [
+          78.7197913,
+          26.834337
+        ],
+        [
+          78.7413993,
+          26.8248901
+        ],
+        [
+          78.7646404,
+          26.8170898
+        ],
+        [
+          78.7726148,
+          26.8123912
+        ],
+        [
+          78.8139139,
+          26.7846491
+        ],
+        [
+          78.8183699,
+          26.7829176
+        ],
+        [
+          78.8311307,
+          26.7806485
+        ],
+        [
+          78.8341094,
+          26.7795092
+        ],
+        [
+          78.8607593,
+          26.7626089
+        ],
+        [
+          78.8981381,
+          26.7448899
+        ],
+        [
+          78.9342271,
+          26.7283721
+        ],
+        [
+          78.9411227,
+          26.7241302
+        ],
+        [
+          78.9428012,
+          26.7239761
+        ],
+        [
+          78.9448138,
+          26.7245807
+        ],
+        [
+          78.959017,
+          26.7349351
+        ],
+        [
+          78.9605749,
+          26.7365775
+        ],
+        [
+          78.9615777,
+          26.7396535
+        ],
+        [
+          78.9653221,
+          26.7693845
+        ],
+        [
+          78.9667654,
+          26.7744264
+        ],
+        [
+          78.96846,
+          26.777212
+        ],
+        [
+          78.9696836,
+          26.7784781
+        ],
+        [
+          78.9943776,
+          26.8001805
+        ],
+        [
+          78.9969413,
+          26.8013214
+        ],
+        [
+          78.9998618,
+          26.8007738
+        ],
+        [
+          79.0208639,
+          26.7871294
+        ]
+      ],
+      "vertex_cum_km": [
+        420.01868669054267,
+        420.52,
+        421.6173,
+        422.0697,
+        422.9957,
+        424.8949,
+        425.3682,
+        426.4133,
+        427.4073,
+        433.6813,
+        434.3435,
+        435.9273,
+        440.166,
+        440.6552,
+        441.3094,
+        441.4763,
+        442.6759,
+        443.3493,
+        444.0525,
+        444.3176,
+        444.5727,
+        445.7361,
+        445.8806,
+        446.0396,
+        447.555,
+        448.304,
+        457.722,
+        458.0851,
+        458.3268,
+        458.7773,
+        459.0342,
+        459.2987,
+        460.3366,
+        460.6617,
+        462.6859,
+        463.1233,
+        468.0485,
+        472.6058,
+        472.8756,
+        476.6174,
+        477.1854,
+        477.7193,
+        480.9403,
+        483.8862,
+        487.403,
+        487.705,
+        488.8864,
+        489.0879,
+        489.3022,
+        489.9297,
+        494.3075,
+        495.3574,
+        500.2484,
+        501.4891,
+        501.8336,
+        502.7234,
+        502.944,
+        503.2595,
+        503.5517,
+        509.309,
+        513.7844,
+        515.0919,
+        515.5555,
+        518.9042,
+        519.48,
+        519.9515,
+        523.5353,
+        524.0261,
+        524.3813,
+        526.7387,
+        527.263,
+        527.5055,
+        527.8548,
+        528.2505,
+        531.3022,
+        531.6083,
+        531.9457,
+        538.8885,
+        540.6058,
+        541.0535,
+        541.3758,
+        543.0944,
+        543.8044,
+        544.3009,
+        546.6884,
+        549.1524,
+        550.1007,
+        555.2308,
+        555.7132,
+        557.0048,
+        557.3265,
+        560.5717,
+        564.7737,
+        568.8008,
+        569.6323,
+        569.7999,
+        570.0108,
+        571.8316,
+        572.0709,
+        572.4272,
+        575.754,
+        576.3326,
+        576.6851,
+        576.871,
+        580.3108,
+        580.5951,
+        580.8913,
+        583.4695
+      ],
+      "graph_checksum": "d9e2e66e7c0286547dcd9ee21b7de3ba11bf4c762adb61d59110021ef6c39cdc"
+    },
+    {
+      "train_number": "12560",
+      "from_seq": 5,
+      "to_seq": 6,
+      "from_code": "ETW",
+      "to_code": "CNB",
+      "section_ids": [
+        "section:CNB-ETW"
+      ],
+      "start_cum_km": 583.4695,
+      "end_cum_km": 723.0363,
+      "coordinates": [
+        [
+          79.0208639,
+          26.7871294
+        ],
+        [
+          79.0316601,
+          26.7807815
+        ],
+        [
+          79.035269,
+          26.7794012
+        ],
+        [
+          79.0398125,
+          26.7783172
+        ],
+        [
+          79.3319622,
+          26.7325446
+        ],
+        [
+          79.339513,
+          26.7308923
+        ],
+        [
+          79.3445933,
+          26.7293249
+        ],
+        [
+          79.3493923,
+          26.7274198
+        ],
+        [
+          79.5608943,
+          26.6292254
+        ],
+        [
+          79.7507368,
+          26.5479309
+        ],
+        [
+          79.8839201,
+          26.4902643
+        ],
+        [
+          79.8926201,
+          26.4872585
+        ],
+        [
+          79.9027892,
+          26.4856846
+        ],
+        [
+          80.3293813,
+          26.4525228
+        ],
+        [
+          80.3358561,
+          26.4511796
+        ],
+        [
+          80.3374653,
+          26.4512476
+        ],
+        [
+          80.3406163,
+          26.4523383
+        ],
+        [
+          80.3512896,
+          26.4540929
+        ]
+      ],
+      "vertex_cum_km": [
+        583.4695160509945,
+        584.7528,
+        585.1425,
+        585.6094,
+        615.0601,
+        615.8321,
+        616.3659,
+        616.8875,
+        640.5691,
+        661.4989,
+        676.22,
+        677.1481,
+        678.1752,
+        720.7976,
+        721.4592,
+        721.6196,
+        721.9559,
+        723.0363
+      ],
+      "graph_checksum": "d9e2e66e7c0286547dcd9ee21b7de3ba11bf4c762adb61d59110021ef6c39cdc"
+    },
+    {
+      "train_number": "12560",
+      "from_seq": 6,
+      "to_seq": 7,
+      "from_code": "CNB",
+      "to_code": "FTP",
+      "section_ids": [
+        "section:CNB-FTP"
+      ],
+      "start_cum_km": 723.0363,
+      "end_cum_km": 800.737,
+      "coordinates": [
+        [
+          80.3512896,
+          26.4540929
+        ],
+        [
+          80.3567166,
+          26.4559009
+        ],
+        [
+          80.3589405,
+          26.4559361
+        ],
+        [
+          80.3611268,
+          26.4548318
+        ],
+        [
+          80.3628752,
+          26.4520303
+        ],
+        [
+          80.3629323,
+          26.4500329
+        ],
+        [
+          80.3622316,
+          26.448275
+        ],
+        [
+          80.3571218,
+          26.4436672
+        ],
+        [
+          80.3555714,
+          26.4410502
+        ],
+        [
+          80.3548273,
+          26.4359704
+        ],
+        [
+          80.3552565,
+          26.4336743
+        ],
+        [
+          80.3562422,
+          26.4319498
+        ],
+        [
+          80.4409358,
+          26.3473072
+        ],
+        [
+          80.4443754,
+          26.3433221
+        ],
+        [
+          80.4475391,
+          26.3385655
+        ],
+        [
+          80.4497743,
+          26.3340064
+        ],
+        [
+          80.4947798,
+          26.2149528
+        ],
+        [
+          80.4981064,
+          26.2078858
+        ],
+        [
+          80.5024131,
+          26.2017143
+        ],
+        [
+          80.5082021,
+          26.1961319
+        ],
+        [
+          80.53048,
+          26.180216
+        ],
+        [
+          80.534908,
+          26.1764354
+        ],
+        [
+          80.5721583,
+          26.1281868
+        ],
+        [
+          80.5816169,
+          26.1154132
+        ],
+        [
+          80.5901473,
+          26.1057529
+        ],
+        [
+          80.7814978,
+          25.9291378
+        ],
+        [
+          80.78831,
+          25.9240302
+        ],
+        [
+          80.8016651,
+          25.9167524
+        ]
+      ],
+      "vertex_cum_km": [
+        723.0362619142597,
+        723.6127,
+        723.8341,
+        724.084,
+        724.4409,
+        724.6631,
+        724.8706,
+        725.5926,
+        725.922,
+        726.4917,
+        726.7506,
+        726.966,
+        739.6053,
+        740.1655,
+        740.7812,
+        741.3349,
+        755.313,
+        756.166,
+        756.9757,
+        757.8235,
+        760.6649,
+        761.2748,
+        767.8022,
+        769.5078,
+        770.8787,
+        798.2884,
+        799.1754,
+        800.737
+      ],
+      "graph_checksum": "d9e2e66e7c0286547dcd9ee21b7de3ba11bf4c762adb61d59110021ef6c39cdc"
+    },
+    {
+      "train_number": "12560",
+      "from_seq": 7,
+      "to_seq": 8,
+      "from_code": "FTP",
+      "to_code": "PRYJ",
+      "section_ids": [
+        "section:FTP-PRYJ"
+      ],
+      "start_cum_km": 800.737,
+      "end_cum_km": 917.5389,
+      "coordinates": [
+        [
+          80.8016651,
+          25.9167524
+        ],
+        [
+          80.920133,
+          25.8560759
+        ],
+        [
+          81.2601641,
+          25.6800907
+        ],
+        [
+          81.5043567,
+          25.5526428
+        ],
+        [
+          81.6961313,
+          25.4520254
+        ],
+        [
+          81.7035498,
+          25.4492734
+        ],
+        [
+          81.710893,
+          25.4477218
+        ],
+        [
+          81.7931378,
+          25.4399333
+        ],
+        [
+          81.7983628,
+          25.4405795
+        ],
+        [
+          81.8099644,
+          25.4455315
+        ],
+        [
+          81.8140061,
+          25.4466333
+        ],
+        [
+          81.8175213,
+          25.4467689
+        ],
+        [
+          81.8261612,
+          25.4454987
+        ]
+      ],
+      "vertex_cum_km": [
+        800.737020739208,
+        814.3742,
+        853.6468,
+        881.9365,
+        904.1988,
+        905.0041,
+        905.7613,
+        914.0648,
+        914.5943,
+        915.8828,
+        916.3067,
+        916.66,
+        917.5389
+      ],
+      "graph_checksum": "d9e2e66e7c0286547dcd9ee21b7de3ba11bf4c762adb61d59110021ef6c39cdc"
+    },
+    {
+      "train_number": "04182",
+      "from_seq": 1,
+      "to_seq": 2,
+      "from_code": "CNB",
+      "to_code": "FTP",
+      "section_ids": [
+        "section:CNB-FTP"
+      ],
+      "start_cum_km": 0.0,
+      "end_cum_km": 77.7008,
+      "coordinates": [
+        [
+          80.3512896,
+          26.4540929
+        ],
+        [
+          80.3567166,
+          26.4559009
+        ],
+        [
+          80.3589405,
+          26.4559361
+        ],
+        [
+          80.3611268,
+          26.4548318
+        ],
+        [
+          80.3628752,
+          26.4520303
+        ],
+        [
+          80.3629323,
+          26.4500329
+        ],
+        [
+          80.3622316,
+          26.448275
+        ],
+        [
+          80.3571218,
+          26.4436672
+        ],
+        [
+          80.3555714,
+          26.4410502
+        ],
+        [
+          80.3548273,
+          26.4359704
+        ],
+        [
+          80.3552565,
+          26.4336743
+        ],
+        [
+          80.3562422,
+          26.4319498
+        ],
+        [
+          80.4409358,
+          26.3473072
+        ],
+        [
+          80.4443754,
+          26.3433221
+        ],
+        [
+          80.4475391,
+          26.3385655
+        ],
+        [
+          80.4497743,
+          26.3340064
+        ],
+        [
+          80.4947798,
+          26.2149528
+        ],
+        [
+          80.4981064,
+          26.2078858
+        ],
+        [
+          80.5024131,
+          26.2017143
+        ],
+        [
+          80.5082021,
+          26.1961319
+        ],
+        [
+          80.53048,
+          26.180216
+        ],
+        [
+          80.534908,
+          26.1764354
+        ],
+        [
+          80.5721583,
+          26.1281868
+        ],
+        [
+          80.5816169,
+          26.1154132
+        ],
+        [
+          80.5901473,
+          26.1057529
+        ],
+        [
+          80.7814978,
+          25.9291378
+        ],
+        [
+          80.78831,
+          25.9240302
+        ],
+        [
+          80.8016651,
+          25.9167524
+        ]
+      ],
+      "vertex_cum_km": [
+        0.0,
+        0.5765,
+        0.7979,
+        1.0478,
+        1.4046,
+        1.6268,
+        1.8343,
+        2.5564,
+        2.8858,
+        3.4555,
+        3.7143,
+        3.9297,
+        16.569,
+        17.1292,
+        17.745,
+        18.2987,
+        32.2767,
+        33.1297,
+        33.9394,
+        34.7873,
+        37.6286,
+        38.2385,
+        44.7659,
+        46.4716,
+        47.8424,
+        75.2522,
+        76.1391,
+        77.7008
+      ],
+      "graph_checksum": "d9e2e66e7c0286547dcd9ee21b7de3ba11bf4c762adb61d59110021ef6c39cdc"
+    },
+    {
+      "train_number": "04182",
+      "from_seq": 2,
+      "to_seq": 3,
+      "from_code": "FTP",
+      "to_code": "PRYJ",
+      "section_ids": [
+        "section:FTP-PRYJ"
+      ],
+      "start_cum_km": 77.7008,
+      "end_cum_km": 194.5027,
+      "coordinates": [
+        [
+          80.8016651,
+          25.9167524
+        ],
+        [
+          80.920133,
+          25.8560759
+        ],
+        [
+          81.2601641,
+          25.6800907
+        ],
+        [
+          81.5043567,
+          25.5526428
+        ],
+        [
+          81.6961313,
+          25.4520254
+        ],
+        [
+          81.7035498,
+          25.4492734
+        ],
+        [
+          81.710893,
+          25.4477218
+        ],
+        [
+          81.7931378,
+          25.4399333
+        ],
+        [
+          81.7983628,
+          25.4405795
+        ],
+        [
+          81.8099644,
+          25.4455315
+        ],
+        [
+          81.8140061,
+          25.4466333
+        ],
+        [
+          81.8175213,
+          25.4467689
+        ],
+        [
+          81.8261612,
+          25.4454987
+        ]
+      ],
+      "vertex_cum_km": [
+        77.70075882494822,
+        91.338,
+        130.6106,
+        158.9002,
+        181.1625,
+        181.9678,
+        182.725,
+        191.0285,
+        191.5581,
+        192.8466,
+        193.2705,
+        193.6237,
+        194.5027
+      ],
+      "graph_checksum": "d9e2e66e7c0286547dcd9ee21b7de3ba11bf4c762adb61d59110021ef6c39cdc"
+    },
+    {
+      "train_number": "26401",
+      "from_seq": 1,
+      "to_seq": 2,
+      "from_code": "SVDK",
+      "to_code": "REAI",
+      "section_ids": [
+        "section:REAI-SVDK"
+      ],
+      "start_cum_km": 0.0,
+      "end_cum_km": 18.2892,
+      "coordinates": [
+        [
+          74.9355589,
+          32.9826641
+        ],
+        [
+          74.9246065,
+          32.9797093
+        ],
+        [
+          74.9218658,
+          32.9802207
+        ],
+        [
+          74.9198632,
+          32.9818836
+        ],
+        [
+          74.9192276,
+          32.9837171
+        ],
+        [
+          74.9195791,
+          32.9855341
+        ],
+        [
+          74.9265744,
+          32.9929189
+        ],
+        [
+          74.9278994,
+          32.997564
+        ],
+        [
+          74.9279277,
+          32.9988531
+        ],
+        [
+          74.92721,
+          33.0004161
+        ],
+        [
+          74.9257469,
+          33.0015902
+        ],
+        [
+          74.9241798,
+          33.0020838
+        ],
+        [
+          74.9203187,
+          33.0024209
+        ],
+        [
+          74.9180718,
+          33.0038355
+        ],
+        [
+          74.9134952,
+          33.0158297
+        ],
+        [
+          74.9136237,
+          33.0186963
+        ],
+        [
+          74.9165635,
+          33.0269482
+        ],
+        [
+          74.9168758,
+          33.0292389
+        ],
+        [
+          74.9123981,
+          33.0459839
+        ],
+        [
+          74.9122365,
+          33.0482805
+        ],
+        [
+          74.9203445,
+          33.0692614
+        ],
+        [
+          74.9205814,
+          33.071911
+        ],
+        [
+          74.9197283,
+          33.0745785
+        ],
+        [
+          74.9182146,
+          33.0765251
+        ],
+        [
+          74.9101474,
+          33.0837938
+        ],
+        [
+          74.9072061,
+          33.0855465
+        ],
+        [
+          74.9042581,
+          33.0862327
+        ],
+        [
+          74.901158,
+          33.0861035
+        ],
+        [
+          74.8988334,
+          33.0854162
+        ],
+        [
+          74.8915093,
+          33.0820223
+        ],
+        [
+          74.8888316,
+          33.081576
+        ],
+        [
+          74.8862188,
+          33.0817555
+        ],
+        [
+          74.8834669,
+          33.0826542
+        ],
+        [
+          74.8811057,
+          33.0842662
+        ],
+        [
+          74.8761316,
+          33.0912493
+        ]
+      ],
+      "vertex_cum_km": [
+        0.0,
+        1.0731,
+        1.335,
+        1.5979,
+        1.8102,
+        2.0149,
+        3.0637,
+        3.5947,
+        3.7381,
+        3.9243,
+        4.1132,
+        4.2693,
+        4.6313,
+        4.8933,
+        6.2936,
+        6.6126,
+        7.5702,
+        7.8266,
+        9.7348,
+        9.9906,
+        12.4429,
+        12.7383,
+        13.0454,
+        13.3037,
+        14.4075,
+        14.7437,
+        15.0288,
+        15.318,
+        15.5476,
+        16.3274,
+        16.5818,
+        16.826,
+        17.1012,
+        17.385,
+        18.2892
+      ],
+      "graph_checksum": "d9e2e66e7c0286547dcd9ee21b7de3ba11bf4c762adb61d59110021ef6c39cdc"
+    },
+    {
+      "train_number": "26401",
+      "from_seq": 2,
+      "to_seq": 3,
+      "from_code": "REAI",
+      "to_code": "SMBR",
+      "section_ids": [
+        "section:REAI-SMBR"
+      ],
+      "start_cum_km": 18.2892,
+      "end_cum_km": 82.5265,
+      "coordinates": [
+        [
+          74.8761316,
+          33.0912493
+        ],
+        [
+          74.8746636,
+          33.0935113
+        ],
+        [
+          74.8740049,
+          33.0953625
+        ],
+        [
+          74.873898,
+          33.0973904
+        ],
+        [
+          74.8744365,
+          33.0994697
+        ],
+        [
+          74.8948947,
+          33.1322622
+        ],
+        [
+          74.8959259,
+          33.1346835
+        ],
+        [
+          74.8962729,
+          33.1373445
+        ],
+        [
+          74.8952431,
+          33.1415466
+        ],
+        [
+          74.8924631,
+          33.1450741
+        ],
+        [
+          74.876326,
+          33.1546417
+        ],
+        [
+          74.8747221,
+          33.1560619
+        ],
+        [
+          74.8737829,
+          33.1578456
+        ],
+        [
+          74.8736126,
+          33.1597931
+        ],
+        [
+          74.8742056,
+          33.1616257
+        ],
+        [
+          74.8755157,
+          33.1632255
+        ],
+        [
+          74.8777041,
+          33.1644904
+        ],
+        [
+          74.8862976,
+          33.1675084
+        ],
+        [
+          74.8883471,
+          33.1678464
+        ],
+        [
+          74.8916918,
+          33.1672575
+        ],
+        [
+          74.8960215,
+          33.1646124
+        ],
+        [
+          74.89793,
+          33.1639301
+        ],
+        [
+          74.9007183,
+          33.1638151
+        ],
+        [
+          74.9033168,
+          33.164625
+        ],
+        [
+          74.9054478,
+          33.1663779
+        ],
+        [
+          74.9065284,
+          33.1689539
+        ],
+        [
+          74.9063765,
+          33.170859
+        ],
+        [
+          74.9046131,
+          33.1754052
+        ],
+        [
+          74.9047528,
+          33.1774618
+        ],
+        [
+          74.9055104,
+          33.1792175
+        ],
+        [
+          74.9071371,
+          33.1810068
+        ],
+        [
+          74.9096406,
+          33.1825611
+        ],
+        [
+          74.9124622,
+          33.183586
+        ],
+        [
+          74.9157598,
+          33.1840662
+        ],
+        [
+          74.9209185,
+          33.1834374
+        ],
+        [
+          74.9618876,
+          33.1701257
+        ],
+        [
+          74.9650415,
+          33.1694931
+        ],
+        [
+          74.9682948,
+          33.1695079
+        ],
+        [
+          74.9714327,
+          33.170161
+        ],
+        [
+          74.9995035,
+          33.1809796
+        ],
+        [
+          75.0022759,
+          33.1815503
+        ],
+        [
+          75.0059285,
+          33.1807927
+        ],
+        [
+          75.0131069,
+          33.1755153
+        ],
+        [
+          75.0161881,
+          33.1741905
+        ],
+        [
+          75.0433295,
+          33.1694761
+        ],
+        [
+          75.0458407,
+          33.169558
+        ],
+        [
+          75.0482348,
+          33.1704323
+        ],
+        [
+          75.0506475,
+          33.1728788
+        ],
+        [
+          75.051186,
+          33.1758064
+        ],
+        [
+          75.0448964,
+          33.1947014
+        ],
+        [
+          75.0431921,
+          33.196851
+        ],
+        [
+          75.0293234,
+          33.206618
+        ],
+        [
+          75.0284013,
+          33.2082502
+        ],
+        [
+          75.0281356,
+          33.210107
+        ],
+        [
+          75.0285847,
+          33.211905
+        ],
+        [
+          75.0297132,
+          33.2135135
+        ],
+        [
+          75.031581,
+          33.2148226
+        ],
+        [
+          75.0339202,
+          33.2155067
+        ],
+        [
+          75.1032156,
+          33.2228723
+        ],
+        [
+          75.1074975,
+          33.2247683
+        ],
+        [
+          75.1107206,
+          33.2278461
+        ],
+        [
+          75.112407,
+          33.2316621
+        ],
+        [
+          75.1123692,
+          33.2356794
+        ],
+        [
+          75.1111963,
+          33.2385916
+        ],
+        [
+          75.1090875,
+          33.2411618
+        ],
+        [
+          75.1062776,
+          33.2431157
+        ],
+        [
+          75.102959,
+          33.2443594
+        ],
+        [
+          75.0990648,
+          33.2448134
+        ],
+        [
+          75.0784056,
+          33.2441589
+        ],
+        [
+          75.0749252,
+          33.2450621
+        ],
+        [
+          75.072763,
+          33.2469201
+        ],
+        [
+          75.0666436,
+          33.256597
+        ],
+        [
+          75.0588225,
+          33.2648386
+        ],
+        [
+          75.0558807,
+          33.2661169
+        ],
+        [
+          75.0428983,
+          33.2680854
+        ],
+        [
+          75.0409869,
+          33.2690428
+        ],
+        [
+          75.0346971,
+          33.2739425
+        ],
+        [
+          75.0258302,
+          33.2759873
+        ],
+        [
+          75.0239949,
+          33.2773676
+        ],
+        [
+          75.0228778,
+          33.2791678
+        ],
+        [
+          75.0225825,
+          33.2811858
+        ],
+        [
+          75.0231631,
+          33.283187
+        ],
+        [
+          75.0241735,
+          33.2845382
+        ],
+        [
+          75.0256393,
+          33.2856311
+        ],
+        [
+          75.0514044,
+          33.2992993
+        ],
+        [
+          75.0536457,
+          33.3000241
+        ],
+        [
+          75.0563848,
+          33.3000037
+        ],
+        [
+          75.0588271,
+          33.2991263
+        ],
+        [
+          75.0776667,
+          33.2850924
+        ],
+        [
+          75.0797813,
+          33.2841122
+        ],
+        [
+          75.0819384,
+          33.2838006
+        ],
+        [
+          75.0853457,
+          33.2845017
+        ],
+        [
+          75.1169406,
+          33.2983934
+        ]
+      ],
+      "vertex_cum_km": [
+        18.28921438790041,
+        18.5755,
+        18.7903,
+        19.016,
+        19.2526,
+        23.3668,
+        23.6526,
+        23.9503,
+        24.4272,
+        24.8972,
+        26.7381,
+        26.9554,
+        27.1721,
+        27.3893,
+        27.6004,
+        27.8161,
+        28.0636,
+        28.931,
+        29.1255,
+        29.4436,
+        29.9425,
+        30.1357,
+        30.3956,
+        30.6536,
+        30.9317,
+        31.2353,
+        31.4476,
+        31.9791,
+        32.2082,
+        32.4157,
+        32.6658,
+        32.9558,
+        33.2421,
+        33.5536,
+        34.0387,
+        38.1289,
+        38.4308,
+        38.7336,
+        39.0345,
+        41.9107,
+        42.1764,
+        42.5266,
+        43.4158,
+        43.7382,
+        46.3182,
+        46.5521,
+        46.7952,
+        47.148,
+        47.4774,
+        49.6584,
+        49.9452,
+        51.6318,
+        51.8326,
+        52.0405,
+        52.2448,
+        52.4522,
+        52.6788,
+        52.9094,
+        59.4073,
+        59.8579,
+        60.3129,
+        60.7653,
+        61.212,
+        61.5537,
+        61.9003,
+        62.2402,
+        62.5784,
+        62.944,
+        64.8666,
+        65.2055,
+        65.4938,
+        66.711,
+        67.8809,
+        68.1892,
+        69.4159,
+        69.623,
+        70.4223,
+        71.2773,
+        71.5068,
+        71.7323,
+        71.9584,
+        72.1874,
+        72.3646,
+        72.5471,
+        75.3835,
+        75.6068,
+        75.8614,
+        76.1085,
+        78.454,
+        78.6787,
+        78.8822,
+        79.2084,
+        82.5265
+      ],
+      "graph_checksum": "d9e2e66e7c0286547dcd9ee21b7de3ba11bf4c762adb61d59110021ef6c39cdc"
+    },
+    {
+      "train_number": "26401",
+      "from_seq": 3,
+      "to_seq": 4,
+      "from_code": "SMBR",
+      "to_code": "BAHL",
+      "section_ids": [
+        "section:BAHL-SMBR"
+      ],
+      "start_cum_km": 82.5265,
+      "end_cum_km": 111.2053,
+      "coordinates": [
+        [
+          75.1169406,
+          33.2983934
+        ],
+        [
+          75.1184955,
+          33.3000517
+        ],
+        [
+          75.1219329,
+          33.3063169
+        ],
+        [
+          75.1233618,
+          33.3075212
+        ],
+        [
+          75.1253175,
+          33.3083754
+        ],
+        [
+          75.1273365,
+          33.3086687
+        ],
+        [
+          75.1295054,
+          33.3084204
+        ],
+        [
+          75.1352162,
+          33.3057746
+        ],
+        [
+          75.1395332,
+          33.3048714
+        ],
+        [
+          75.1439612,
+          33.3052095
+        ],
+        [
+          75.1481691,
+          33.3068422
+        ],
+        [
+          75.1518012,
+          33.3100283
+        ],
+        [
+          75.1604798,
+          33.3229891
+        ],
+        [
+          75.1612518,
+          33.3252383
+        ],
+        [
+          75.1614485,
+          33.3273762
+        ],
+        [
+          75.1585654,
+          33.3680673
+        ],
+        [
+          75.1576057,
+          33.3699538
+        ],
+        [
+          75.1558615,
+          33.3717553
+        ],
+        [
+          75.1484102,
+          33.3756685
+        ],
+        [
+          75.146691,
+          33.377118
+        ],
+        [
+          75.1444425,
+          33.3820797
+        ],
+        [
+          75.1358238,
+          33.393905
+        ],
+        [
+          75.135417,
+          33.396381
+        ],
+        [
+          75.1362872,
+          33.3980509
+        ],
+        [
+          75.1379878,
+          33.399241
+        ],
+        [
+          75.1401233,
+          33.3996649
+        ],
+        [
+          75.1422849,
+          33.3992408
+        ],
+        [
+          75.1742611,
+          33.3801821
+        ],
+        [
+          75.1769472,
+          33.3790449
+        ],
+        [
+          75.1798544,
+          33.3786723
+        ],
+        [
+          75.1824999,
+          33.3789984
+        ],
+        [
+          75.185147,
+          33.3800523
+        ],
+        [
+          75.187188,
+          33.3816381
+        ],
+        [
+          75.1885916,
+          33.3836679
+        ],
+        [
+          75.1891809,
+          33.3856339
+        ],
+        [
+          75.1892752,
+          33.3987532
+        ],
+        [
+          75.1897635,
+          33.4018783
+        ],
+        [
+          75.1915944,
+          33.4056829
+        ],
+        [
+          75.1970382,
+          33.413239
+        ],
+        [
+          75.1977067,
+          33.4155597
+        ],
+        [
+          75.1974334,
+          33.4173334
+        ],
+        [
+          75.1955509,
+          33.4216419
+        ],
+        [
+          75.1958927,
+          33.4263527
+        ],
+        [
+          75.1946308,
+          33.4301623
+        ],
+        [
+          75.1936339,
+          33.4320279
+        ],
+        [
+          75.188066,
+          33.438855
+        ],
+        [
+          75.1868942,
+          33.4415435
+        ],
+        [
+          75.1867416,
+          33.4458556
+        ],
+        [
+          75.1884005,
+          33.4501874
+        ]
+      ],
+      "vertex_cum_km": [
+        82.52650832197675,
+        82.7608,
+        83.5272,
+        83.7158,
+        83.9208,
+        84.1113,
+        84.3147,
+        84.9215,
+        85.3351,
+        85.7483,
+        86.1794,
+        86.6688,
+        88.3202,
+        88.5804,
+        88.8188,
+        93.3514,
+        93.5793,
+        93.8369,
+        94.6543,
+        94.8811,
+        95.471,
+        97.0103,
+        97.2882,
+        97.4907,
+        97.6967,
+        97.9004,
+        98.1066,
+        101.7541,
+        102.0338,
+        102.3069,
+        102.5552,
+        102.8275,
+        103.0863,
+        103.3469,
+        103.5723,
+        105.0311,
+        105.3816,
+        105.8375,
+        106.8179,
+        107.0833,
+        107.2822,
+        107.7921,
+        108.3169,
+        108.7564,
+        108.9835,
+        109.9018,
+        110.2199,
+        110.6996,
+        111.2053
+      ],
+      "graph_checksum": "d9e2e66e7c0286547dcd9ee21b7de3ba11bf4c762adb61d59110021ef6c39cdc"
+    },
+    {
+      "train_number": "26401",
+      "from_seq": 4,
+      "to_seq": 5,
+      "from_code": "BAHL",
+      "to_code": "QG",
+      "section_ids": [
+        "section:BAHL-SMBR",
+        "section:ANT-SMBR",
+        "section:ANT-QG"
+      ],
+      "start_cum_km": 111.2053,
+      "end_cum_km": 222.6213,
+      "coordinates": [
+        [
+          75.1884005,
+          33.4501874
+        ],
+        [
+          75.1867416,
+          33.4458556
+        ],
+        [
+          75.1868942,
+          33.4415435
+        ],
+        [
+          75.188066,
+          33.438855
+        ],
+        [
+          75.1936339,
+          33.4320279
+        ],
+        [
+          75.1946308,
+          33.4301623
+        ],
+        [
+          75.1958927,
+          33.4263527
+        ],
+        [
+          75.1955509,
+          33.4216419
+        ],
+        [
+          75.1974334,
+          33.4173334
+        ],
+        [
+          75.1977067,
+          33.4155597
+        ],
+        [
+          75.1970382,
+          33.413239
+        ],
+        [
+          75.1915944,
+          33.4056829
+        ],
+        [
+          75.1897635,
+          33.4018783
+        ],
+        [
+          75.1892752,
+          33.3987532
+        ],
+        [
+          75.1891809,
+          33.3856339
+        ],
+        [
+          75.1885916,
+          33.3836679
+        ],
+        [
+          75.187188,
+          33.3816381
+        ],
+        [
+          75.185147,
+          33.3800523
+        ],
+        [
+          75.1824999,
+          33.3789984
+        ],
+        [
+          75.1798544,
+          33.3786723
+        ],
+        [
+          75.1769472,
+          33.3790449
+        ],
+        [
+          75.1742611,
+          33.3801821
+        ],
+        [
+          75.1422849,
+          33.3992408
+        ],
+        [
+          75.1401233,
+          33.3996649
+        ],
+        [
+          75.1379878,
+          33.399241
+        ],
+        [
+          75.1362872,
+          33.3980509
+        ],
+        [
+          75.135417,
+          33.396381
+        ],
+        [
+          75.1358238,
+          33.393905
+        ],
+        [
+          75.1444425,
+          33.3820797
+        ],
+        [
+          75.146691,
+          33.377118
+        ],
+        [
+          75.1484102,
+          33.3756685
+        ],
+        [
+          75.1558615,
+          33.3717553
+        ],
+        [
+          75.1576057,
+          33.3699538
+        ],
+        [
+          75.1585654,
+          33.3680673
+        ],
+        [
+          75.1614485,
+          33.3273762
+        ],
+        [
+          75.1612518,
+          33.3252383
+        ],
+        [
+          75.1604798,
+          33.3229891
+        ],
+        [
+          75.1518012,
+          33.3100283
+        ],
+        [
+          75.1481691,
+          33.3068422
+        ],
+        [
+          75.1439612,
+          33.3052095
+        ],
+        [
+          75.1395332,
+          33.3048714
+        ],
+        [
+          75.1352162,
+          33.3057746
+        ],
+        [
+          75.1295054,
+          33.3084204
+        ],
+        [
+          75.1273365,
+          33.3086687
+        ],
+        [
+          75.1253175,
+          33.3083754
+        ],
+        [
+          75.1233618,
+          33.3075212
+        ],
+        [
+          75.1219329,
+          33.3063169
+        ],
+        [
+          75.1184955,
+          33.3000517
+        ],
+        [
+          75.1169406,
+          33.2983934
+        ],
+        [
+          75.1184955,
+          33.3000517
+        ],
+        [
+          75.1219329,
+          33.3063169
+        ],
+        [
+          75.1233618,
+          33.3075212
+        ],
+        [
+          75.1253175,
+          33.3083754
+        ],
+        [
+          75.1273365,
+          33.3086687
+        ],
+        [
+          75.1295054,
+          33.3084204
+        ],
+        [
+          75.1352162,
+          33.3057746
+        ],
+        [
+          75.1395332,
+          33.3048714
+        ],
+        [
+          75.1444024,
+          33.3053141
+        ],
+        [
+          75.1484749,
+          33.3070264
+        ],
+        [
+          75.1519908,
+          33.310288
+        ],
+        [
+          75.1599734,
+          33.3220662
+        ],
+        [
+          75.1612518,
+          33.3252383
+        ],
+        [
+          75.1614211,
+          33.3279011
+        ],
+        [
+          75.1585654,
+          33.3680673
+        ],
+        [
+          75.1576057,
+          33.3699538
+        ],
+        [
+          75.1558615,
+          33.3717553
+        ],
+        [
+          75.1483326,
+          33.3757147
+        ],
+        [
+          75.1465434,
+          33.3773052
+        ],
+        [
+          75.1444425,
+          33.3820797
+        ],
+        [
+          75.1357189,
+          33.3940973
+        ],
+        [
+          75.135368,
+          33.3961019
+        ],
+        [
+          75.1362109,
+          33.3979628
+        ],
+        [
+          75.137433,
+          33.3989689
+        ],
+        [
+          75.1390344,
+          33.3995581
+        ],
+        [
+          75.1408125,
+          33.399625
+        ],
+        [
+          75.1424765,
+          33.3991561
+        ],
+        [
+          75.1742611,
+          33.3801821
+        ],
+        [
+          75.1769472,
+          33.3790449
+        ],
+        [
+          75.1805392,
+          33.3786955
+        ],
+        [
+          75.1841188,
+          33.3795405
+        ],
+        [
+          75.187188,
+          33.3816381
+        ],
+        [
+          75.1889435,
+          33.3845734
+        ],
+        [
+          75.1892385,
+          33.3863946
+        ],
+        [
+          75.1892752,
+          33.3987532
+        ],
+        [
+          75.1897635,
+          33.4018783
+        ],
+        [
+          75.1915944,
+          33.4056829
+        ],
+        [
+          75.1970382,
+          33.413239
+        ],
+        [
+          75.1977067,
+          33.4155597
+        ],
+        [
+          75.1974334,
+          33.4173334
+        ],
+        [
+          75.1955509,
+          33.4216419
+        ],
+        [
+          75.1958927,
+          33.4263527
+        ],
+        [
+          75.1946308,
+          33.4301623
+        ],
+        [
+          75.1936339,
+          33.4320279
+        ],
+        [
+          75.1877611,
+          33.4393551
+        ],
+        [
+          75.1868942,
+          33.4415435
+        ],
+        [
+          75.1866014,
+          33.4439158
+        ],
+        [
+          75.1873656,
+          33.4472745
+        ],
+        [
+          75.1934922,
+          33.4599216
+        ],
+        [
+          75.1938953,
+          33.4614944
+        ],
+        [
+          75.1988658,
+          33.562403
+        ],
+        [
+          75.1981022,
+          33.5646535
+        ],
+        [
+          75.1960366,
+          33.5664899
+        ],
+        [
+          75.1885549,
+          33.5681051
+        ],
+        [
+          75.1796501,
+          33.5753296
+        ],
+        [
+          75.177396,
+          33.5762556
+        ],
+        [
+          75.1734346,
+          33.5769726
+        ],
+        [
+          75.1707842,
+          33.5781927
+        ],
+        [
+          75.1506909,
+          33.5942104
+        ],
+        [
+          75.14866,
+          33.5964003
+        ],
+        [
+          75.1480493,
+          33.5980787
+        ],
+        [
+          75.1483442,
+          33.6006045
+        ],
+        [
+          75.1522643,
+          33.605996
+        ],
+        [
+          75.1528755,
+          33.6090132
+        ],
+        [
+          75.1520455,
+          33.6111189
+        ],
+        [
+          75.1391691,
+          33.6284188
+        ],
+        [
+          75.1378711,
+          33.6311599
+        ],
+        [
+          75.1359665,
+          33.6393967
+        ],
+        [
+          75.1359571,
+          33.6418939
+        ],
+        [
+          75.1366976,
+          33.6439311
+        ],
+        [
+          75.1414271,
+          33.6520527
+        ],
+        [
+          75.1418184,
+          33.6551576
+        ],
+        [
+          75.1285668,
+          33.7016408
+        ],
+        [
+          75.1288746,
+          33.7078634
+        ],
+        [
+          75.1280716,
+          33.7097209
+        ],
+        [
+          75.1270038,
+          33.7108815
+        ],
+        [
+          75.1162335,
+          33.7198497
+        ],
+        [
+          75.11299,
+          33.7285418
+        ],
+        [
+          75.1071311,
+          33.7385342
+        ],
+        [
+          75.11299,
+          33.7285418
+        ],
+        [
+          75.1162335,
+          33.7198497
+        ],
+        [
+          75.1263321,
+          33.711498
+        ],
+        [
+          75.1286445,
+          33.7086077
+        ],
+        [
+          75.1290742,
+          33.7070885
+        ],
+        [
+          75.1284726,
+          33.7033514
+        ],
+        [
+          75.1285668,
+          33.7016408
+        ],
+        [
+          75.1418184,
+          33.6551576
+        ],
+        [
+          75.1412193,
+          33.6515892
+        ],
+        [
+          75.1362244,
+          33.6428673
+        ],
+        [
+          75.1358693,
+          33.6410131
+        ],
+        [
+          75.1360351,
+          33.639037
+        ],
+        [
+          75.1384893,
+          33.6295146
+        ],
+        [
+          75.1525522,
+          33.6101361
+        ],
+        [
+          75.1528977,
+          33.6081771
+        ],
+        [
+          75.1525248,
+          33.6065218
+        ],
+        [
+          75.1487248,
+          33.6013838
+        ],
+        [
+          75.1481479,
+          33.5999735
+        ],
+        [
+          75.1480493,
+          33.5980787
+        ],
+        [
+          75.14866,
+          33.5964003
+        ],
+        [
+          75.1496497,
+          33.5951219
+        ],
+        [
+          75.1553719,
+          33.5906608
+        ]
+      ],
+      "vertex_cum_km": [
+        111.20528315458411,
+        111.711,
+        112.1906,
+        112.5088,
+        113.427,
+        113.6542,
+        114.0937,
+        114.6184,
+        115.1284,
+        115.3272,
+        115.5926,
+        116.5731,
+        117.029,
+        117.3794,
+        118.8383,
+        119.0636,
+        119.3242,
+        119.5831,
+        119.8554,
+        120.1037,
+        120.3768,
+        120.6565,
+        124.304,
+        124.5101,
+        124.7139,
+        124.9199,
+        125.1224,
+        125.4003,
+        126.9395,
+        127.5294,
+        127.7563,
+        128.5737,
+        128.8313,
+        129.0592,
+        133.5917,
+        133.8302,
+        134.0904,
+        135.7418,
+        136.2311,
+        136.6623,
+        137.0755,
+        137.4891,
+        138.0958,
+        138.2993,
+        138.4897,
+        138.6948,
+        138.8834,
+        139.6498,
+        139.8841,
+        140.1183,
+        140.8847,
+        141.0733,
+        141.2784,
+        141.4688,
+        141.6723,
+        142.2791,
+        142.6926,
+        143.1478,
+        143.5715,
+        144.0596,
+        145.5647,
+        145.9369,
+        146.2334,
+        150.7076,
+        150.9355,
+        151.1931,
+        152.0193,
+        152.262,
+        152.8276,
+        154.3902,
+        154.6154,
+        154.8367,
+        154.996,
+        155.1584,
+        155.3237,
+        155.4867,
+        159.1143,
+        159.3939,
+        159.7297,
+        160.0751,
+        160.4434,
+        160.8082,
+        161.0126,
+        162.3868,
+        162.7372,
+        163.1931,
+        164.1736,
+        164.439,
+        164.6378,
+        165.1478,
+        165.6726,
+        166.1121,
+        166.3392,
+        167.3194,
+        167.5757,
+        167.8409,
+        168.221,
+        169.7378,
+        169.9167,
+        181.1467,
+        181.4067,
+        181.6866,
+        182.4027,
+        183.5542,
+        183.787,
+        184.1626,
+        184.4431,
+        187.0192,
+        187.3269,
+        187.522,
+        187.8041,
+        188.505,
+        188.8452,
+        189.0917,
+        191.3549,
+        191.6825,
+        192.6152,
+        192.8929,
+        193.1296,
+        194.1332,
+        194.4803,
+        199.7925,
+        200.485,
+        200.7045,
+        200.867,
+        202.2765,
+        203.2885,
+        204.5247,
+        205.7609,
+        206.7729,
+        208.09,
+        208.4761,
+        208.6496,
+        209.0688,
+        209.2593,
+        214.5714,
+        214.9721,
+        216.0465,
+        216.2553,
+        216.4755,
+        217.5585,
+        220.0762,
+        220.2963,
+        220.4836,
+        221.1546,
+        221.3203,
+        221.5312,
+        221.7262,
+        221.8953,
+        222.6213
+      ],
+      "graph_checksum": "d9e2e66e7c0286547dcd9ee21b7de3ba11bf4c762adb61d59110021ef6c39cdc"
+    },
+    {
+      "train_number": "26401",
+      "from_seq": 5,
+      "to_seq": 6,
+      "from_code": "QG",
+      "to_code": "ANT",
+      "section_ids": [
+        "section:ANT-QG"
+      ],
+      "start_cum_km": 222.6213,
+      "end_cum_km": 240.7178,
+      "coordinates": [
+        [
+          75.1553719,
+          33.5906608
+        ],
+        [
+          75.1496497,
+          33.5951219
+        ],
+        [
+          75.14866,
+          33.5964003
+        ],
+        [
+          75.1480493,
+          33.5980787
+        ],
+        [
+          75.1481479,
+          33.5999735
+        ],
+        [
+          75.1487248,
+          33.6013838
+        ],
+        [
+          75.1525248,
+          33.6065218
+        ],
+        [
+          75.1528977,
+          33.6081771
+        ],
+        [
+          75.1525522,
+          33.6101361
+        ],
+        [
+          75.1384893,
+          33.6295146
+        ],
+        [
+          75.1360351,
+          33.639037
+        ],
+        [
+          75.1358693,
+          33.6410131
+        ],
+        [
+          75.1362244,
+          33.6428673
+        ],
+        [
+          75.1412193,
+          33.6515892
+        ],
+        [
+          75.1418184,
+          33.6551576
+        ],
+        [
+          75.1285668,
+          33.7016408
+        ],
+        [
+          75.1284726,
+          33.7033514
+        ],
+        [
+          75.1290742,
+          33.7070885
+        ],
+        [
+          75.1286445,
+          33.7086077
+        ],
+        [
+          75.1263321,
+          33.711498
+        ],
+        [
+          75.1162335,
+          33.7198497
+        ],
+        [
+          75.11299,
+          33.7285418
+        ],
+        [
+          75.1071311,
+          33.7385342
+        ]
+      ],
+      "vertex_cum_km": [
+        222.6212701039303,
+        223.3472,
+        223.5164,
+        223.7114,
+        223.9223,
+        224.0879,
+        224.7589,
+        224.9462,
+        225.1664,
+        227.6841,
+        228.767,
+        228.9873,
+        229.1961,
+        230.2705,
+        230.6711,
+        235.9833,
+        236.1737,
+        236.5929,
+        236.7665,
+        237.1525,
+        238.4697,
+        239.4817,
+        240.7178
+      ],
+      "graph_checksum": "d9e2e66e7c0286547dcd9ee21b7de3ba11bf4c762adb61d59110021ef6c39cdc"
+    },
+    {
+      "train_number": "26401",
+      "from_seq": 6,
+      "to_seq": 7,
+      "from_code": "ANT",
+      "to_code": "ATPA",
+      "section_ids": [
+        "section:ANT-ATPA"
+      ],
+      "start_cum_km": 240.7178,
+      "end_cum_km": 260.9371,
+      "coordinates": [
+        [
+          75.1071311,
+          33.7385342
+        ],
+        [
+          75.0846938,
+          33.7766205
+        ],
+        [
+          75.0413468,
+          33.8363914
+        ],
+        [
+          75.0404744,
+          33.8382741
+        ],
+        [
+          75.0362766,
+          33.8543395
+        ],
+        [
+          75.0345562,
+          33.8576585
+        ],
+        [
+          75.0330114,
+          33.859046
+        ],
+        [
+          74.9907764,
+          33.888325
+        ]
+      ],
+      "vertex_cum_km": [
+        240.7178448967075,
+        245.4336,
+        253.1932,
+        253.4175,
+        255.2455,
+        255.6473,
+        255.8574,
+        260.9371
+      ],
+      "graph_checksum": "d9e2e66e7c0286547dcd9ee21b7de3ba11bf4c762adb61d59110021ef6c39cdc"
+    },
+    {
+      "train_number": "26401",
+      "from_seq": 7,
+      "to_seq": 8,
+      "from_code": "ATPA",
+      "to_code": "SINA",
+      "section_ids": [
+        "section:ANT-ATPA",
+        "section:ANT-SINA"
+      ],
+      "start_cum_km": 260.9371,
+      "end_cum_km": 323.6586,
+      "coordinates": [
+        [
+          74.9907764,
+          33.888325
+        ],
+        [
+          75.0330114,
+          33.859046
+        ],
+        [
+          75.0345562,
+          33.8576585
+        ],
+        [
+          75.0362766,
+          33.8543395
+        ],
+        [
+          75.0404744,
+          33.8382741
+        ],
+        [
+          75.0413468,
+          33.8363914
+        ],
+        [
+          75.0846938,
+          33.7766205
+        ],
+        [
+          75.1071311,
+          33.7385342
+        ],
+        [
+          75.0846938,
+          33.7766205
+        ],
+        [
+          75.0413468,
+          33.8363914
+        ],
+        [
+          75.0404744,
+          33.8382741
+        ],
+        [
+          75.0362766,
+          33.8543395
+        ],
+        [
+          75.0352366,
+          33.8567674
+        ],
+        [
+          75.0342248,
+          33.8580239
+        ],
+        [
+          74.9772528,
+          33.8981703
+        ],
+        [
+          74.9759162,
+          33.8999086
+        ],
+        [
+          74.9634894,
+          33.9230314
+        ],
+        [
+          74.9618623,
+          33.9250343
+        ],
+        [
+          74.9592849,
+          33.9266938
+        ],
+        [
+          74.9242178,
+          33.9432158
+        ],
+        [
+          74.9214506,
+          33.9448526
+        ],
+        [
+          74.9188996,
+          33.9470885
+        ],
+        [
+          74.8965065,
+          33.9712681
+        ],
+        [
+          74.8949616,
+          33.9735157
+        ],
+        [
+          74.8943714,
+          33.9758218
+        ],
+        [
+          74.8947265,
+          34.0073441
+        ],
+        [
+          74.8939545,
+          34.0102258
+        ],
+        [
+          74.8929081,
+          34.0123559
+        ],
+        [
+          74.8895031,
+          34.0163566
+        ],
+        [
+          74.8849902,
+          34.0192279
+        ],
+        [
+          74.8797572,
+          34.0208597
+        ],
+        [
+          74.8657756,
+          34.0231227
+        ],
+        [
+          74.8472917,
+          34.0236781
+        ]
+      ],
+      "vertex_cum_km": [
+        260.93712782419306,
+        266.0168,
+        266.2269,
+        266.6287,
+        268.4567,
+        268.681,
+        276.4407,
+        281.1564,
+        285.8721,
+        293.6318,
+        293.8561,
+        295.6841,
+        295.9706,
+        296.1387,
+        303.0373,
+        303.2666,
+        306.0819,
+        306.3504,
+        306.6514,
+        310.3718,
+        310.6853,
+        311.0276,
+        314.418,
+        314.7056,
+        314.9678,
+        318.4731,
+        318.8013,
+        319.057,
+        319.6015,
+        320.1258,
+        320.6411,
+        321.954,
+        323.6586
+      ],
+      "graph_checksum": "d9e2e66e7c0286547dcd9ee21b7de3ba11bf4c762adb61d59110021ef6c39cdc"
+    },
+    {
+      "train_number": "14612",
+      "from_seq": 1,
+      "to_seq": 2,
+      "from_code": "SINA",
+      "to_code": "ATPA",
+      "section_ids": [
+        "section:ANT-SINA",
+        "section:ANT-ATPA"
+      ],
+      "start_cum_km": 0.0,
+      "end_cum_km": 62.7215,
+      "coordinates": [
+        [
+          74.8472917,
+          34.0236781
+        ],
+        [
+          74.8657756,
+          34.0231227
+        ],
+        [
+          74.8797572,
+          34.0208597
+        ],
+        [
+          74.8849902,
+          34.0192279
+        ],
+        [
+          74.8895031,
+          34.0163566
+        ],
+        [
+          74.8929081,
+          34.0123559
+        ],
+        [
+          74.8939545,
+          34.0102258
+        ],
+        [
+          74.8947265,
+          34.0073441
+        ],
+        [
+          74.8943714,
+          33.9758218
+        ],
+        [
+          74.8949616,
+          33.9735157
+        ],
+        [
+          74.8965065,
+          33.9712681
+        ],
+        [
+          74.9188996,
+          33.9470885
+        ],
+        [
+          74.9214506,
+          33.9448526
+        ],
+        [
+          74.9242178,
+          33.9432158
+        ],
+        [
+          74.9592849,
+          33.9266938
+        ],
+        [
+          74.9618623,
+          33.9250343
+        ],
+        [
+          74.9634894,
+          33.9230314
+        ],
+        [
+          74.9759162,
+          33.8999086
+        ],
+        [
+          74.9772528,
+          33.8981703
+        ],
+        [
+          75.0342248,
+          33.8580239
+        ],
+        [
+          75.0352366,
+          33.8567674
+        ],
+        [
+          75.0362766,
+          33.8543395
+        ],
+        [
+          75.0404744,
+          33.8382741
+        ],
+        [
+          75.0413468,
+          33.8363914
+        ],
+        [
+          75.0846938,
+          33.7766205
+        ],
+        [
+          75.1071311,
+          33.7385342
+        ],
+        [
+          75.0846938,
+          33.7766205
+        ],
+        [
+          75.0413468,
+          33.8363914
+        ],
+        [
+          75.0404744,
+          33.8382741
+        ],
+        [
+          75.0362766,
+          33.8543395
+        ],
+        [
+          75.0345562,
+          33.8576585
+        ],
+        [
+          75.0330114,
+          33.859046
+        ],
+        [
+          74.9907764,
+          33.888325
+        ]
+      ],
+      "vertex_cum_km": [
+        0.0,
+        1.7046,
+        3.0175,
+        3.5328,
+        4.0571,
+        4.6015,
+        4.8573,
+        5.1855,
+        8.6908,
+        8.9529,
+        9.2406,
+        12.6309,
+        12.9733,
+        13.2868,
+        17.0071,
+        17.3081,
+        17.5767,
+        20.392,
+        20.6213,
+        27.5199,
+        27.688,
+        27.9745,
+        29.8025,
+        30.0268,
+        37.7865,
+        42.5022,
+        47.2179,
+        54.9776,
+        55.2019,
+        57.0298,
+        57.4316,
+        57.6418,
+        62.7215
+      ],
+      "graph_checksum": "d9e2e66e7c0286547dcd9ee21b7de3ba11bf4c762adb61d59110021ef6c39cdc"
+    },
+    {
+      "train_number": "14612",
+      "from_seq": 2,
+      "to_seq": 3,
+      "from_code": "ATPA",
+      "to_code": "ANT",
+      "section_ids": [
+        "section:ANT-ATPA"
+      ],
+      "start_cum_km": 62.7215,
+      "end_cum_km": 82.9407,
+      "coordinates": [
+        [
+          74.9907764,
+          33.888325
+        ],
+        [
+          75.0330114,
+          33.859046
+        ],
+        [
+          75.0345562,
+          33.8576585
+        ],
+        [
+          75.0362766,
+          33.8543395
+        ],
+        [
+          75.0404744,
+          33.8382741
+        ],
+        [
+          75.0413468,
+          33.8363914
+        ],
+        [
+          75.0846938,
+          33.7766205
+        ],
+        [
+          75.1071311,
+          33.7385342
+        ]
+      ],
+      "vertex_cum_km": [
+        62.72145544229191,
+        67.8011,
+        68.0113,
+        68.4131,
+        70.241,
+        70.4654,
+        78.225,
+        82.9407
+      ],
+      "graph_checksum": "d9e2e66e7c0286547dcd9ee21b7de3ba11bf4c762adb61d59110021ef6c39cdc"
+    },
+    {
+      "train_number": "14612",
+      "from_seq": 3,
+      "to_seq": 4,
+      "from_code": "ANT",
+      "to_code": "QG",
+      "section_ids": [
+        "section:ANT-QG"
+      ],
+      "start_cum_km": 82.9407,
+      "end_cum_km": 101.0373,
+      "coordinates": [
+        [
+          75.1071311,
+          33.7385342
+        ],
+        [
+          75.11299,
+          33.7285418
+        ],
+        [
+          75.1162335,
+          33.7198497
+        ],
+        [
+          75.1263321,
+          33.711498
+        ],
+        [
+          75.1286445,
+          33.7086077
+        ],
+        [
+          75.1290742,
+          33.7070885
+        ],
+        [
+          75.1284726,
+          33.7033514
+        ],
+        [
+          75.1285668,
+          33.7016408
+        ],
+        [
+          75.1418184,
+          33.6551576
+        ],
+        [
+          75.1412193,
+          33.6515892
+        ],
+        [
+          75.1362244,
+          33.6428673
+        ],
+        [
+          75.1358693,
+          33.6410131
+        ],
+        [
+          75.1360351,
+          33.639037
+        ],
+        [
+          75.1384893,
+          33.6295146
+        ],
+        [
+          75.1525522,
+          33.6101361
+        ],
+        [
+          75.1528977,
+          33.6081771
+        ],
+        [
+          75.1525248,
+          33.6065218
+        ],
+        [
+          75.1487248,
+          33.6013838
+        ],
+        [
+          75.1481479,
+          33.5999735
+        ],
+        [
+          75.1480493,
+          33.5980787
+        ],
+        [
+          75.14866,
+          33.5964003
+        ],
+        [
+          75.1496497,
+          33.5951219
+        ],
+        [
+          75.1553719,
+          33.5906608
+        ]
+      ],
+      "vertex_cum_km": [
+        82.94073836977748,
+        84.1769,
+        85.1889,
+        86.506,
+        86.8921,
+        87.0656,
+        87.4849,
+        87.6753,
+        92.9875,
+        93.3881,
+        94.4625,
+        94.6713,
+        94.8916,
+        95.9745,
+        98.4922,
+        98.7124,
+        98.8996,
+        99.5707,
+        99.7363,
+        99.9472,
+        100.1422,
+        100.3114,
+        101.0373
+      ],
+      "graph_checksum": "d9e2e66e7c0286547dcd9ee21b7de3ba11bf4c762adb61d59110021ef6c39cdc"
+    },
+    {
+      "train_number": "14612",
+      "from_seq": 4,
+      "to_seq": 5,
+      "from_code": "QG",
+      "to_code": "BAHL",
+      "section_ids": [
+        "section:ANT-QG",
+        "section:ANT-SMBR",
+        "section:BAHL-SMBR"
+      ],
+      "start_cum_km": 101.0373,
+      "end_cum_km": 212.4533,
+      "coordinates": [
+        [
+          75.1553719,
+          33.5906608
+        ],
+        [
+          75.1496497,
+          33.5951219
+        ],
+        [
+          75.14866,
+          33.5964003
+        ],
+        [
+          75.1480493,
+          33.5980787
+        ],
+        [
+          75.1481479,
+          33.5999735
+        ],
+        [
+          75.1487248,
+          33.6013838
+        ],
+        [
+          75.1525248,
+          33.6065218
+        ],
+        [
+          75.1528977,
+          33.6081771
+        ],
+        [
+          75.1525522,
+          33.6101361
+        ],
+        [
+          75.1384893,
+          33.6295146
+        ],
+        [
+          75.1360351,
+          33.639037
+        ],
+        [
+          75.1358693,
+          33.6410131
+        ],
+        [
+          75.1362244,
+          33.6428673
+        ],
+        [
+          75.1412193,
+          33.6515892
+        ],
+        [
+          75.1418184,
+          33.6551576
+        ],
+        [
+          75.1285668,
+          33.7016408
+        ],
+        [
+          75.1284726,
+          33.7033514
+        ],
+        [
+          75.1290742,
+          33.7070885
+        ],
+        [
+          75.1286445,
+          33.7086077
+        ],
+        [
+          75.1263321,
+          33.711498
+        ],
+        [
+          75.1162335,
+          33.7198497
+        ],
+        [
+          75.11299,
+          33.7285418
+        ],
+        [
+          75.1071311,
+          33.7385342
+        ],
+        [
+          75.11299,
+          33.7285418
+        ],
+        [
+          75.1162335,
+          33.7198497
+        ],
+        [
+          75.1270038,
+          33.7108815
+        ],
+        [
+          75.1280716,
+          33.7097209
+        ],
+        [
+          75.1288746,
+          33.7078634
+        ],
+        [
+          75.1285668,
+          33.7016408
+        ],
+        [
+          75.1418184,
+          33.6551576
+        ],
+        [
+          75.1414271,
+          33.6520527
+        ],
+        [
+          75.1366976,
+          33.6439311
+        ],
+        [
+          75.1359571,
+          33.6418939
+        ],
+        [
+          75.1359665,
+          33.6393967
+        ],
+        [
+          75.1378711,
+          33.6311599
+        ],
+        [
+          75.1391691,
+          33.6284188
+        ],
+        [
+          75.1520455,
+          33.6111189
+        ],
+        [
+          75.1528755,
+          33.6090132
+        ],
+        [
+          75.1522643,
+          33.605996
+        ],
+        [
+          75.1483442,
+          33.6006045
+        ],
+        [
+          75.1480493,
+          33.5980787
+        ],
+        [
+          75.14866,
+          33.5964003
+        ],
+        [
+          75.1506909,
+          33.5942104
+        ],
+        [
+          75.1707842,
+          33.5781927
+        ],
+        [
+          75.1734346,
+          33.5769726
+        ],
+        [
+          75.177396,
+          33.5762556
+        ],
+        [
+          75.1796501,
+          33.5753296
+        ],
+        [
+          75.1885549,
+          33.5681051
+        ],
+        [
+          75.1960366,
+          33.5664899
+        ],
+        [
+          75.1981022,
+          33.5646535
+        ],
+        [
+          75.1988658,
+          33.562403
+        ],
+        [
+          75.1938953,
+          33.4614944
+        ],
+        [
+          75.1934922,
+          33.4599216
+        ],
+        [
+          75.1873656,
+          33.4472745
+        ],
+        [
+          75.1866014,
+          33.4439158
+        ],
+        [
+          75.1868942,
+          33.4415435
+        ],
+        [
+          75.1877611,
+          33.4393551
+        ],
+        [
+          75.1936339,
+          33.4320279
+        ],
+        [
+          75.1946308,
+          33.4301623
+        ],
+        [
+          75.1958927,
+          33.4263527
+        ],
+        [
+          75.1955509,
+          33.4216419
+        ],
+        [
+          75.1974334,
+          33.4173334
+        ],
+        [
+          75.1977067,
+          33.4155597
+        ],
+        [
+          75.1970382,
+          33.413239
+        ],
+        [
+          75.1915944,
+          33.4056829
+        ],
+        [
+          75.1897635,
+          33.4018783
+        ],
+        [
+          75.1892752,
+          33.3987532
+        ],
+        [
+          75.1892385,
+          33.3863946
+        ],
+        [
+          75.1889435,
+          33.3845734
+        ],
+        [
+          75.187188,
+          33.3816381
+        ],
+        [
+          75.1841188,
+          33.3795405
+        ],
+        [
+          75.1805392,
+          33.3786955
+        ],
+        [
+          75.1769472,
+          33.3790449
+        ],
+        [
+          75.1742611,
+          33.3801821
+        ],
+        [
+          75.1424765,
+          33.3991561
+        ],
+        [
+          75.1408125,
+          33.399625
+        ],
+        [
+          75.1390344,
+          33.3995581
+        ],
+        [
+          75.137433,
+          33.3989689
+        ],
+        [
+          75.1362109,
+          33.3979628
+        ],
+        [
+          75.135368,
+          33.3961019
+        ],
+        [
+          75.1357189,
+          33.3940973
+        ],
+        [
+          75.1444425,
+          33.3820797
+        ],
+        [
+          75.1465434,
+          33.3773052
+        ],
+        [
+          75.1483326,
+          33.3757147
+        ],
+        [
+          75.1558615,
+          33.3717553
+        ],
+        [
+          75.1576057,
+          33.3699538
+        ],
+        [
+          75.1585654,
+          33.3680673
+        ],
+        [
+          75.1614211,
+          33.3279011
+        ],
+        [
+          75.1612518,
+          33.3252383
+        ],
+        [
+          75.1599734,
+          33.3220662
+        ],
+        [
+          75.1519908,
+          33.310288
+        ],
+        [
+          75.1484749,
+          33.3070264
+        ],
+        [
+          75.1444024,
+          33.3053141
+        ],
+        [
+          75.1395332,
+          33.3048714
+        ],
+        [
+          75.1352162,
+          33.3057746
+        ],
+        [
+          75.1295054,
+          33.3084204
+        ],
+        [
+          75.1273365,
+          33.3086687
+        ],
+        [
+          75.1253175,
+          33.3083754
+        ],
+        [
+          75.1233618,
+          33.3075212
+        ],
+        [
+          75.1219329,
+          33.3063169
+        ],
+        [
+          75.1184955,
+          33.3000517
+        ],
+        [
+          75.1169406,
+          33.2983934
+        ],
+        [
+          75.1184955,
+          33.3000517
+        ],
+        [
+          75.1219329,
+          33.3063169
+        ],
+        [
+          75.1233618,
+          33.3075212
+        ],
+        [
+          75.1253175,
+          33.3083754
+        ],
+        [
+          75.1273365,
+          33.3086687
+        ],
+        [
+          75.1295054,
+          33.3084204
+        ],
+        [
+          75.1352162,
+          33.3057746
+        ],
+        [
+          75.1395332,
+          33.3048714
+        ],
+        [
+          75.1439612,
+          33.3052095
+        ],
+        [
+          75.1481691,
+          33.3068422
+        ],
+        [
+          75.1518012,
+          33.3100283
+        ],
+        [
+          75.1604798,
+          33.3229891
+        ],
+        [
+          75.1612518,
+          33.3252383
+        ],
+        [
+          75.1614485,
+          33.3273762
+        ],
+        [
+          75.1585654,
+          33.3680673
+        ],
+        [
+          75.1576057,
+          33.3699538
+        ],
+        [
+          75.1558615,
+          33.3717553
+        ],
+        [
+          75.1484102,
+          33.3756685
+        ],
+        [
+          75.146691,
+          33.377118
+        ],
+        [
+          75.1444425,
+          33.3820797
+        ],
+        [
+          75.1358238,
+          33.393905
+        ],
+        [
+          75.135417,
+          33.396381
+        ],
+        [
+          75.1362872,
+          33.3980509
+        ],
+        [
+          75.1379878,
+          33.399241
+        ],
+        [
+          75.1401233,
+          33.3996649
+        ],
+        [
+          75.1422849,
+          33.3992408
+        ],
+        [
+          75.1742611,
+          33.3801821
+        ],
+        [
+          75.1769472,
+          33.3790449
+        ],
+        [
+          75.1798544,
+          33.3786723
+        ],
+        [
+          75.1824999,
+          33.3789984
+        ],
+        [
+          75.185147,
+          33.3800523
+        ],
+        [
+          75.187188,
+          33.3816381
+        ],
+        [
+          75.1885916,
+          33.3836679
+        ],
+        [
+          75.1891809,
+          33.3856339
+        ],
+        [
+          75.1892752,
+          33.3987532
+        ],
+        [
+          75.1897635,
+          33.4018783
+        ],
+        [
+          75.1915944,
+          33.4056829
+        ],
+        [
+          75.1970382,
+          33.413239
+        ],
+        [
+          75.1977067,
+          33.4155597
+        ],
+        [
+          75.1974334,
+          33.4173334
+        ],
+        [
+          75.1955509,
+          33.4216419
+        ],
+        [
+          75.1958927,
+          33.4263527
+        ],
+        [
+          75.1946308,
+          33.4301623
+        ],
+        [
+          75.1936339,
+          33.4320279
+        ],
+        [
+          75.188066,
+          33.438855
+        ],
+        [
+          75.1868942,
+          33.4415435
+        ],
+        [
+          75.1867416,
+          33.4458556
+        ],
+        [
+          75.1884005,
+          33.4501874
+        ]
+      ],
+      "vertex_cum_km": [
+        101.0373131625547,
+        101.7632,
+        101.9324,
+        102.1274,
+        102.3383,
+        102.504,
+        103.175,
+        103.3623,
+        103.5824,
+        106.1001,
+        107.1831,
+        107.4033,
+        107.6121,
+        108.6865,
+        109.0872,
+        114.3993,
+        114.5897,
+        115.009,
+        115.1825,
+        115.5686,
+        116.8857,
+        117.8977,
+        119.1339,
+        120.37,
+        121.382,
+        122.7916,
+        122.9541,
+        123.1736,
+        123.8661,
+        129.1783,
+        129.5254,
+        130.529,
+        130.7657,
+        131.0434,
+        131.9761,
+        132.3037,
+        134.5669,
+        134.8133,
+        135.1536,
+        135.8544,
+        136.1366,
+        136.3316,
+        136.6393,
+        139.2155,
+        139.496,
+        139.8716,
+        140.1044,
+        141.2559,
+        141.972,
+        142.2519,
+        142.5119,
+        153.7419,
+        153.9208,
+        155.4376,
+        155.8177,
+        156.0829,
+        156.3392,
+        157.3194,
+        157.5465,
+        157.986,
+        158.5108,
+        159.0207,
+        159.2196,
+        159.485,
+        160.4654,
+        160.9214,
+        161.2718,
+        162.646,
+        162.8504,
+        163.2152,
+        163.5835,
+        163.9289,
+        164.2646,
+        164.5443,
+        168.1719,
+        168.3349,
+        168.5001,
+        168.6626,
+        168.8219,
+        169.0432,
+        169.2684,
+        170.831,
+        171.3966,
+        171.6393,
+        172.4655,
+        172.7231,
+        172.951,
+        177.4251,
+        177.7217,
+        178.0938,
+        179.599,
+        180.0871,
+        180.5108,
+        180.966,
+        181.3795,
+        181.9863,
+        182.1898,
+        182.3802,
+        182.5853,
+        182.7738,
+        183.5403,
+        183.7745,
+        184.0088,
+        184.7752,
+        184.9638,
+        185.1689,
+        185.3593,
+        185.5627,
+        186.1695,
+        186.5831,
+        186.9963,
+        187.4274,
+        187.9168,
+        189.5682,
+        189.8284,
+        190.0668,
+        194.5994,
+        194.8273,
+        195.0849,
+        195.9023,
+        196.1291,
+        196.719,
+        198.2583,
+        198.5362,
+        198.7387,
+        198.9447,
+        199.1485,
+        199.3546,
+        203.0021,
+        203.2818,
+        203.5549,
+        203.8032,
+        204.0755,
+        204.3343,
+        204.595,
+        204.8203,
+        206.2791,
+        206.6296,
+        207.0855,
+        208.0659,
+        208.3313,
+        208.5302,
+        209.0401,
+        209.5649,
+        210.0044,
+        210.2316,
+        211.1498,
+        211.4679,
+        211.9476,
+        212.4533
+      ],
+      "graph_checksum": "d9e2e66e7c0286547dcd9ee21b7de3ba11bf4c762adb61d59110021ef6c39cdc"
+    },
+    {
+      "train_number": "14612",
+      "from_seq": 5,
+      "to_seq": 6,
+      "from_code": "BAHL",
+      "to_code": "SMBR",
+      "section_ids": [
+        "section:BAHL-SMBR"
+      ],
+      "start_cum_km": 212.4533,
+      "end_cum_km": 241.1321,
+      "coordinates": [
+        [
+          75.1884005,
+          33.4501874
+        ],
+        [
+          75.1867416,
+          33.4458556
+        ],
+        [
+          75.1868942,
+          33.4415435
+        ],
+        [
+          75.188066,
+          33.438855
+        ],
+        [
+          75.1936339,
+          33.4320279
+        ],
+        [
+          75.1946308,
+          33.4301623
+        ],
+        [
+          75.1958927,
+          33.4263527
+        ],
+        [
+          75.1955509,
+          33.4216419
+        ],
+        [
+          75.1974334,
+          33.4173334
+        ],
+        [
+          75.1977067,
+          33.4155597
+        ],
+        [
+          75.1970382,
+          33.413239
+        ],
+        [
+          75.1915944,
+          33.4056829
+        ],
+        [
+          75.1897635,
+          33.4018783
+        ],
+        [
+          75.1892752,
+          33.3987532
+        ],
+        [
+          75.1891809,
+          33.3856339
+        ],
+        [
+          75.1885916,
+          33.3836679
+        ],
+        [
+          75.187188,
+          33.3816381
+        ],
+        [
+          75.185147,
+          33.3800523
+        ],
+        [
+          75.1824999,
+          33.3789984
+        ],
+        [
+          75.1798544,
+          33.3786723
+        ],
+        [
+          75.1769472,
+          33.3790449
+        ],
+        [
+          75.1742611,
+          33.3801821
+        ],
+        [
+          75.1422849,
+          33.3992408
+        ],
+        [
+          75.1401233,
+          33.3996649
+        ],
+        [
+          75.1379878,
+          33.399241
+        ],
+        [
+          75.1362872,
+          33.3980509
+        ],
+        [
+          75.135417,
+          33.396381
+        ],
+        [
+          75.1358238,
+          33.393905
+        ],
+        [
+          75.1444425,
+          33.3820797
+        ],
+        [
+          75.146691,
+          33.377118
+        ],
+        [
+          75.1484102,
+          33.3756685
+        ],
+        [
+          75.1558615,
+          33.3717553
+        ],
+        [
+          75.1576057,
+          33.3699538
+        ],
+        [
+          75.1585654,
+          33.3680673
+        ],
+        [
+          75.1614485,
+          33.3273762
+        ],
+        [
+          75.1612518,
+          33.3252383
+        ],
+        [
+          75.1604798,
+          33.3229891
+        ],
+        [
+          75.1518012,
+          33.3100283
+        ],
+        [
+          75.1481691,
+          33.3068422
+        ],
+        [
+          75.1439612,
+          33.3052095
+        ],
+        [
+          75.1395332,
+          33.3048714
+        ],
+        [
+          75.1352162,
+          33.3057746
+        ],
+        [
+          75.1295054,
+          33.3084204
+        ],
+        [
+          75.1273365,
+          33.3086687
+        ],
+        [
+          75.1253175,
+          33.3083754
+        ],
+        [
+          75.1233618,
+          33.3075212
+        ],
+        [
+          75.1219329,
+          33.3063169
+        ],
+        [
+          75.1184955,
+          33.3000517
+        ],
+        [
+          75.1169406,
+          33.2983934
+        ]
+      ],
+      "vertex_cum_km": [
+        212.45330011190092,
+        212.959,
+        213.4387,
+        213.7568,
+        214.675,
+        214.9022,
+        215.3417,
+        215.8665,
+        216.3764,
+        216.5753,
+        216.8407,
+        217.8211,
+        218.277,
+        218.6275,
+        220.0863,
+        220.3116,
+        220.5723,
+        220.8311,
+        221.1034,
+        221.3517,
+        221.6248,
+        221.9045,
+        225.552,
+        225.7581,
+        225.9619,
+        226.1679,
+        226.3704,
+        226.6483,
+        228.1876,
+        228.7775,
+        229.0043,
+        229.8217,
+        230.0793,
+        230.3072,
+        234.8398,
+        235.0782,
+        235.3384,
+        236.9898,
+        237.4792,
+        237.9103,
+        238.3235,
+        238.7371,
+        239.3439,
+        239.5473,
+        239.7377,
+        239.9428,
+        240.1314,
+        240.8978,
+        241.1321
+      ],
+      "graph_checksum": "d9e2e66e7c0286547dcd9ee21b7de3ba11bf4c762adb61d59110021ef6c39cdc"
+    },
+    {
+      "train_number": "14612",
+      "from_seq": 6,
+      "to_seq": 7,
+      "from_code": "SMBR",
+      "to_code": "REAI",
+      "section_ids": [
+        "section:REAI-SMBR"
+      ],
+      "start_cum_km": 241.1321,
+      "end_cum_km": 305.3694,
+      "coordinates": [
+        [
+          75.1169406,
+          33.2983934
+        ],
+        [
+          75.0853457,
+          33.2845017
+        ],
+        [
+          75.0819384,
+          33.2838006
+        ],
+        [
+          75.0797813,
+          33.2841122
+        ],
+        [
+          75.0776667,
+          33.2850924
+        ],
+        [
+          75.0588271,
+          33.2991263
+        ],
+        [
+          75.0563848,
+          33.3000037
+        ],
+        [
+          75.0536457,
+          33.3000241
+        ],
+        [
+          75.0514044,
+          33.2992993
+        ],
+        [
+          75.0256393,
+          33.2856311
+        ],
+        [
+          75.0241735,
+          33.2845382
+        ],
+        [
+          75.0231631,
+          33.283187
+        ],
+        [
+          75.0225825,
+          33.2811858
+        ],
+        [
+          75.0228778,
+          33.2791678
+        ],
+        [
+          75.0239949,
+          33.2773676
+        ],
+        [
+          75.0258302,
+          33.2759873
+        ],
+        [
+          75.0346971,
+          33.2739425
+        ],
+        [
+          75.0409869,
+          33.2690428
+        ],
+        [
+          75.0428983,
+          33.2680854
+        ],
+        [
+          75.0558807,
+          33.2661169
+        ],
+        [
+          75.0588225,
+          33.2648386
+        ],
+        [
+          75.0666436,
+          33.256597
+        ],
+        [
+          75.072763,
+          33.2469201
+        ],
+        [
+          75.0749252,
+          33.2450621
+        ],
+        [
+          75.0784056,
+          33.2441589
+        ],
+        [
+          75.0990648,
+          33.2448134
+        ],
+        [
+          75.102959,
+          33.2443594
+        ],
+        [
+          75.1062776,
+          33.2431157
+        ],
+        [
+          75.1090875,
+          33.2411618
+        ],
+        [
+          75.1111963,
+          33.2385916
+        ],
+        [
+          75.1123692,
+          33.2356794
+        ],
+        [
+          75.112407,
+          33.2316621
+        ],
+        [
+          75.1107206,
+          33.2278461
+        ],
+        [
+          75.1074975,
+          33.2247683
+        ],
+        [
+          75.1032156,
+          33.2228723
+        ],
+        [
+          75.0339202,
+          33.2155067
+        ],
+        [
+          75.031581,
+          33.2148226
+        ],
+        [
+          75.0297132,
+          33.2135135
+        ],
+        [
+          75.0285847,
+          33.211905
+        ],
+        [
+          75.0281356,
+          33.210107
+        ],
+        [
+          75.0284013,
+          33.2082502
+        ],
+        [
+          75.0293234,
+          33.206618
+        ],
+        [
+          75.0431921,
+          33.196851
+        ],
+        [
+          75.0448964,
+          33.1947014
+        ],
+        [
+          75.051186,
+          33.1758064
+        ],
+        [
+          75.0506475,
+          33.1728788
+        ],
+        [
+          75.0482348,
+          33.1704323
+        ],
+        [
+          75.0458407,
+          33.169558
+        ],
+        [
+          75.0433295,
+          33.1694761
+        ],
+        [
+          75.0161881,
+          33.1741905
+        ],
+        [
+          75.0131069,
+          33.1755153
+        ],
+        [
+          75.0059285,
+          33.1807927
+        ],
+        [
+          75.0022759,
+          33.1815503
+        ],
+        [
+          74.9995035,
+          33.1809796
+        ],
+        [
+          74.9714327,
+          33.170161
+        ],
+        [
+          74.9682948,
+          33.1695079
+        ],
+        [
+          74.9650415,
+          33.1694931
+        ],
+        [
+          74.9618876,
+          33.1701257
+        ],
+        [
+          74.9209185,
+          33.1834374
+        ],
+        [
+          74.9157598,
+          33.1840662
+        ],
+        [
+          74.9124622,
+          33.183586
+        ],
+        [
+          74.9096406,
+          33.1825611
+        ],
+        [
+          74.9071371,
+          33.1810068
+        ],
+        [
+          74.9055104,
+          33.1792175
+        ],
+        [
+          74.9047528,
+          33.1774618
+        ],
+        [
+          74.9046131,
+          33.1754052
+        ],
+        [
+          74.9063765,
+          33.170859
+        ],
+        [
+          74.9065284,
+          33.1689539
+        ],
+        [
+          74.9054478,
+          33.1663779
+        ],
+        [
+          74.9033168,
+          33.164625
+        ],
+        [
+          74.9007183,
+          33.1638151
+        ],
+        [
+          74.89793,
+          33.1639301
+        ],
+        [
+          74.8960215,
+          33.1646124
+        ],
+        [
+          74.8916918,
+          33.1672575
+        ],
+        [
+          74.8883471,
+          33.1678464
+        ],
+        [
+          74.8862976,
+          33.1675084
+        ],
+        [
+          74.8777041,
+          33.1644904
+        ],
+        [
+          74.8755157,
+          33.1632255
+        ],
+        [
+          74.8742056,
+          33.1616257
+        ],
+        [
+          74.8736126,
+          33.1597931
+        ],
+        [
+          74.8737829,
+          33.1578456
+        ],
+        [
+          74.8747221,
+          33.1560619
+        ],
+        [
+          74.876326,
+          33.1546417
+        ],
+        [
+          74.8924631,
+          33.1450741
+        ],
+        [
+          74.8952431,
+          33.1415466
+        ],
+        [
+          74.8962729,
+          33.1373445
+        ],
+        [
+          74.8959259,
+          33.1346835
+        ],
+        [
+          74.8948947,
+          33.1322622
+        ],
+        [
+          74.8744365,
+          33.0994697
+        ],
+        [
+          74.873898,
+          33.0973904
+        ],
+        [
+          74.8740049,
+          33.0953625
+        ],
+        [
+          74.8746636,
+          33.0935113
+        ],
+        [
+          74.8761316,
+          33.0912493
+        ]
+      ],
+      "vertex_cum_km": [
+        241.1320749445083,
+        244.4502,
+        244.7764,
+        244.9799,
+        245.2046,
+        247.5501,
+        247.7972,
+        248.0518,
+        248.2751,
+        251.1114,
+        251.294,
+        251.4712,
+        251.7002,
+        251.9262,
+        252.1517,
+        252.3812,
+        253.2363,
+        254.0356,
+        254.2427,
+        255.4694,
+        255.7776,
+        256.9475,
+        258.1648,
+        258.4531,
+        258.7919,
+        260.7146,
+        261.0802,
+        261.4184,
+        261.7582,
+        262.1049,
+        262.4466,
+        262.8933,
+        263.3457,
+        263.8006,
+        264.2513,
+        270.7492,
+        270.9798,
+        271.2064,
+        271.4138,
+        271.6181,
+        271.826,
+        272.0268,
+        273.7133,
+        274.0002,
+        276.1812,
+        276.5106,
+        276.8633,
+        277.1065,
+        277.3404,
+        279.9203,
+        280.2427,
+        281.1319,
+        281.4822,
+        281.7479,
+        284.6241,
+        284.925,
+        285.2278,
+        285.5297,
+        289.6199,
+        290.105,
+        290.4165,
+        290.7027,
+        290.9928,
+        291.2428,
+        291.4504,
+        291.6795,
+        292.2109,
+        292.4233,
+        292.7268,
+        293.0049,
+        293.263,
+        293.5229,
+        293.7161,
+        294.215,
+        294.5331,
+        294.7275,
+        295.595,
+        295.8425,
+        296.0582,
+        296.2693,
+        296.4864,
+        296.7032,
+        296.9205,
+        298.7614,
+        299.2313,
+        299.7083,
+        300.006,
+        300.2918,
+        304.406,
+        304.6426,
+        304.8683,
+        305.0831,
+        305.3694
+      ],
+      "graph_checksum": "d9e2e66e7c0286547dcd9ee21b7de3ba11bf4c762adb61d59110021ef6c39cdc"
+    },
+    {
+      "train_number": "14612",
+      "from_seq": 7,
+      "to_seq": 8,
+      "from_code": "REAI",
+      "to_code": "SVDK",
+      "section_ids": [
+        "section:REAI-SVDK"
+      ],
+      "start_cum_km": 305.3694,
+      "end_cum_km": 323.6586,
+      "coordinates": [
+        [
+          74.8761316,
+          33.0912493
+        ],
+        [
+          74.8811057,
+          33.0842662
+        ],
+        [
+          74.8834669,
+          33.0826542
+        ],
+        [
+          74.8862188,
+          33.0817555
+        ],
+        [
+          74.8888316,
+          33.081576
+        ],
+        [
+          74.8915093,
+          33.0820223
+        ],
+        [
+          74.8988334,
+          33.0854162
+        ],
+        [
+          74.901158,
+          33.0861035
+        ],
+        [
+          74.9042581,
+          33.0862327
+        ],
+        [
+          74.9072061,
+          33.0855465
+        ],
+        [
+          74.9101474,
+          33.0837938
+        ],
+        [
+          74.9182146,
+          33.0765251
+        ],
+        [
+          74.9197283,
+          33.0745785
+        ],
+        [
+          74.9205814,
+          33.071911
+        ],
+        [
+          74.9203445,
+          33.0692614
+        ],
+        [
+          74.9122365,
+          33.0482805
+        ],
+        [
+          74.9123981,
+          33.0459839
+        ],
+        [
+          74.9168758,
+          33.0292389
+        ],
+        [
+          74.9165635,
+          33.0269482
+        ],
+        [
+          74.9136237,
+          33.0186963
+        ],
+        [
+          74.9134952,
+          33.0158297
+        ],
+        [
+          74.9180718,
+          33.0038355
+        ],
+        [
+          74.9203187,
+          33.0024209
+        ],
+        [
+          74.9241798,
+          33.0020838
+        ],
+        [
+          74.9257469,
+          33.0015902
+        ],
+        [
+          74.92721,
+          33.0004161
+        ],
+        [
+          74.9279277,
+          32.9988531
+        ],
+        [
+          74.9278994,
+          32.997564
+        ],
+        [
+          74.9265744,
+          32.9929189
+        ],
+        [
+          74.9195791,
+          32.9855341
+        ],
+        [
+          74.9192276,
+          32.9837171
+        ],
+        [
+          74.9198632,
+          32.9818836
+        ],
+        [
+          74.9218658,
+          32.9802207
+        ],
+        [
+          74.9246065,
+          32.9797093
+        ],
+        [
+          74.9355589,
+          32.9826641
+        ]
+      ],
+      "vertex_cum_km": [
+        305.3693688785849,
+        306.2736,
+        306.5574,
+        306.8326,
+        307.0768,
+        307.3312,
+        308.111,
+        308.3406,
+        308.6298,
+        308.9148,
+        309.2511,
+        310.3548,
+        310.6132,
+        310.9203,
+        311.2157,
+        313.668,
+        313.9238,
+        315.832,
+        316.0884,
+        317.046,
+        317.365,
+        318.7653,
+        319.0273,
+        319.3893,
+        319.5454,
+        319.7342,
+        319.9205,
+        320.0638,
+        320.5949,
+        321.6437,
+        321.8484,
+        322.0607,
+        322.3236,
+        322.5855,
+        323.6586
+      ],
+      "graph_checksum": "d9e2e66e7c0286547dcd9ee21b7de3ba11bf4c762adb61d59110021ef6c39cdc"
+    },
+    {
+      "train_number": "12004",
+      "from_seq": 1,
+      "to_seq": 2,
+      "from_code": "NDLS",
+      "to_code": "GZB",
+      "section_ids": [
+        "section:ALJN-NDLS",
+        "section:ALJN-GZB"
+      ],
+      "start_cum_km": 0.0,
+      "end_cum_km": 235.8542,
+      "coordinates": [
+        [
+          77.2212277,
+          28.6416983
+        ],
+        [
+          77.2192295,
+          28.651267
+        ],
+        [
+          77.2168185,
+          28.6601061
+        ],
+        [
+          77.2174381,
+          28.6617419
+        ],
+        [
+          77.218938,
+          28.662588
+        ],
+        [
+          77.2295055,
+          28.6618104
+        ],
+        [
+          77.2354136,
+          28.6608467
+        ],
+        [
+          77.2409277,
+          28.6606421
+        ],
+        [
+          77.26183,
+          28.6686304
+        ],
+        [
+          77.2859779,
+          28.6727911
+        ],
+        [
+          77.3670718,
+          28.6739232
+        ],
+        [
+          77.3740243,
+          28.6731318
+        ],
+        [
+          77.3784761,
+          28.6722018
+        ],
+        [
+          77.4120766,
+          28.6632622
+        ],
+        [
+          77.417063,
+          28.6613107
+        ],
+        [
+          77.420543,
+          28.6591356
+        ],
+        [
+          77.4627019,
+          28.6258771
+        ],
+        [
+          77.5579138,
+          28.5146236
+        ],
+        [
+          77.7234469,
+          28.3196775
+        ],
+        [
+          78.0243292,
+          27.9628622
+        ],
+        [
+          78.0305296,
+          27.955097
+        ],
+        [
+          78.0747951,
+          27.8888228
+        ],
+        [
+          78.0305296,
+          27.955097
+        ],
+        [
+          78.0278977,
+          27.9584986
+        ],
+        [
+          77.7234469,
+          28.3196775
+        ],
+        [
+          77.6053823,
+          28.458845
+        ],
+        [
+          77.4645701,
+          28.6239299
+        ],
+        [
+          77.4606809,
+          28.627471
+        ],
+        [
+          77.4389133,
+          28.6446399
+        ],
+        [
+          77.4280481,
+          28.6524212
+        ]
+      ],
+      "vertex_cum_km": [
+        0.0,
+        1.0817,
+        2.0923,
+        2.284,
+        2.458,
+        3.4927,
+        4.079,
+        4.6175,
+        6.8419,
+        9.2428,
+        17.1553,
+        17.8393,
+        18.2857,
+        21.7113,
+        22.244,
+        22.6609,
+        28.1929,
+        43.6684,
+        70.7232,
+        120.1654,
+        121.222,
+        129.779,
+        138.336,
+        138.7942,
+        188.8349,
+        208.1444,
+        231.0826,
+        231.6295,
+        234.4857,
+        235.8542
+      ],
+      "graph_checksum": "d9e2e66e7c0286547dcd9ee21b7de3ba11bf4c762adb61d59110021ef6c39cdc"
+    },
+    {
+      "train_number": "12004",
+      "from_seq": 2,
+      "to_seq": 3,
+      "from_code": "GZB",
+      "to_code": "ALJN",
+      "section_ids": [
+        "section:ALJN-GZB"
+      ],
+      "start_cum_km": 235.8542,
+      "end_cum_km": 341.9293,
+      "coordinates": [
+        [
+          77.4280481,
+          28.6524212
+        ],
+        [
+          77.4389133,
+          28.6446399
+        ],
+        [
+          77.4606809,
+          28.627471
+        ],
+        [
+          77.4645701,
+          28.6239299
+        ],
+        [
+          77.6053823,
+          28.458845
+        ],
+        [
+          77.7234469,
+          28.3196775
+        ],
+        [
+          78.0278977,
+          27.9584986
+        ],
+        [
+          78.0305296,
+          27.955097
+        ],
+        [
+          78.0747951,
+          27.8888228
+        ]
+      ],
+      "vertex_cum_km": [
+        235.85415169648635,
+        237.2226,
+        240.0788,
+        240.6257,
+        263.5639,
+        282.8734,
+        332.9141,
+        333.3723,
+        341.9293
+      ],
+      "graph_checksum": "d9e2e66e7c0286547dcd9ee21b7de3ba11bf4c762adb61d59110021ef6c39cdc"
+    },
+    {
+      "train_number": "12004",
+      "from_seq": 3,
+      "to_seq": 4,
+      "from_code": "ALJN",
+      "to_code": "TDL",
+      "section_ids": [
+        "section:ALJN-TDL"
+      ],
+      "start_cum_km": 341.9293,
+      "end_cum_km": 420.0187,
+      "coordinates": [
+        [
+          78.0747951,
+          27.8888228
+        ],
+        [
+          78.0895503,
+          27.866381
+        ],
+        [
+          78.0920821,
+          27.8613342
+        ],
+        [
+          78.0939504,
+          27.855165
+        ],
+        [
+          78.1395298,
+          27.6115728
+        ],
+        [
+          78.2100928,
+          27.2305609
+        ],
+        [
+          78.2127704,
+          27.2233575
+        ],
+        [
+          78.2151584,
+          27.2197972
+        ],
+        [
+          78.2178173,
+          27.2167851
+        ],
+        [
+          78.2251665,
+          27.2116735
+        ],
+        [
+          78.2286367,
+          27.209846
+        ],
+        [
+          78.2327945,
+          27.2085193
+        ]
+      ],
+      "vertex_cum_km": [
+        341.9292565803984,
+        344.8155,
+        345.4294,
+        346.1396,
+        373.5948,
+        416.5301,
+        417.3737,
+        417.8346,
+        418.2604,
+        419.183,
+        419.5819,
+        420.0187
+      ],
+      "graph_checksum": "d9e2e66e7c0286547dcd9ee21b7de3ba11bf4c762adb61d59110021ef6c39cdc"
+    },
+    {
+      "train_number": "12004",
+      "from_seq": 4,
+      "to_seq": 5,
+      "from_code": "TDL",
+      "to_code": "ETW",
+      "section_ids": [
+        "section:ETW-TDL"
+      ],
+      "start_cum_km": 420.0187,
+      "end_cum_km": 583.4695,
+      "coordinates": [
+        [
+          78.2327945,
+          27.2085193
+        ],
+        [
+          78.2281038,
+          27.2102298
+        ],
+        [
+          78.2191586,
+          27.216069
+        ],
+        [
+          78.2148709,
+          27.2174867
+        ],
+        [
+          78.2056208,
+          27.2187877
+        ],
+        [
+          78.1880108,
+          27.2256062
+        ],
+        [
+          78.1834874,
+          27.2270004
+        ],
+        [
+          78.1730636,
+          27.2285573
+        ],
+        [
+          78.1630238,
+          27.2280989
+        ],
+        [
+          78.1006537,
+          27.2177238
+        ],
+        [
+          78.0941757,
+          27.2162162
+        ],
+        [
+          78.0796275,
+          27.2102584
+        ],
+        [
+          78.0412544,
+          27.193278
+        ],
+        [
+          78.0372714,
+          27.1906707
+        ],
+        [
+          78.0333914,
+          27.1859058
+        ],
+        [
+          78.0321,
+          27.1849394
+        ],
+        [
+          78.0200618,
+          27.18363
+        ],
+        [
+          78.0148663,
+          27.1797162
+        ],
+        [
+          78.0086828,
+          27.1765977
+        ],
+        [
+          78.0061073,
+          27.1759366
+        ],
+        [
+          78.0039877,
+          27.1746293
+        ],
+        [
+          77.9929925,
+          27.1709172
+        ],
+        [
+          77.9919721,
+          27.169987
+        ],
+        [
+          77.9913658,
+          27.168663
+        ],
+        [
+          77.9894744,
+          27.1551389
+        ],
+        [
+          77.9879224,
+          27.1485463
+        ],
+        [
+          77.9658123,
+          27.0661665
+        ],
+        [
+          77.9655176,
+          27.0629115
+        ],
+        [
+          77.9659981,
+          27.0607805
+        ],
+        [
+          77.9679856,
+          27.0571364
+        ],
+        [
+          77.9699311,
+          27.0556076
+        ],
+        [
+          77.9724626,
+          27.0548494
+        ],
+        [
+          77.9828813,
+          27.0538343
+        ],
+        [
+          77.9860078,
+          27.0529415
+        ],
+        [
+          78.0024833,
+          27.042168
+        ],
+        [
+          78.0065856,
+          27.0407114
+        ],
+        [
+          78.0563137,
+          27.0410231
+        ],
+        [
+          78.1019344,
+          27.0356737
+        ],
+        [
+          78.1045437,
+          27.0349764
+        ],
+        [
+          78.1385588,
+          27.0203389
+        ],
+        [
+          78.1441556,
+          27.0192298
+        ],
+        [
+          78.1495294,
+          27.0195997
+        ],
+        [
+          78.1815849,
+          27.024466
+        ],
+        [
+          78.2101949,
+          27.0317023
+        ],
+        [
+          78.2456862,
+          27.0307826
+        ],
+        [
+          78.2486831,
+          27.0312796
+        ],
+        [
+          78.2599532,
+          27.0347599
+        ],
+        [
+          78.2619832,
+          27.0348801
+        ],
+        [
+          78.2640964,
+          27.0344679
+        ],
+        [
+          78.26955,
+          27.0315955
+        ],
+        [
+          78.3095953,
+          27.0149394
+        ],
+        [
+          78.3183034,
+          27.0095572
+        ],
+        [
+          78.3508036,
+          26.9764499
+        ],
+        [
+          78.3598343,
+          26.9687221
+        ],
+        [
+          78.3611367,
+          26.96585
+        ],
+        [
+          78.3609463,
+          26.9578496
+        ],
+        [
+          78.3613477,
+          26.9558981
+        ],
+        [
+          78.3627847,
+          26.9533664
+        ],
+        [
+          78.3649333,
+          26.9515672
+        ],
+        [
+          78.4133271,
+          26.9229401
+        ],
+        [
+          78.4539459,
+          26.9053872
+        ],
+        [
+          78.4646661,
+          26.898541
+        ],
+        [
+          78.469044,
+          26.8970782
+        ],
+        [
+          78.5017812,
+          26.8896966
+        ],
+        [
+          78.5075179,
+          26.8888998
+        ],
+        [
+          78.5120791,
+          26.890095
+        ],
+        [
+          78.543589,
+          26.905879
+        ],
+        [
+          78.5481442,
+          26.9076061
+        ],
+        [
+          78.5516936,
+          26.908036
+        ],
+        [
+          78.575455,
+          26.9073502
+        ],
+        [
+          78.5805917,
+          26.9062322
+        ],
+        [
+          78.5826945,
+          26.9051176
+        ],
+        [
+          78.585309,
+          26.9030127
+        ],
+        [
+          78.5875591,
+          26.9000738
+        ],
+        [
+          78.5999384,
+          26.8749483
+        ],
+        [
+          78.6017704,
+          26.8727328
+        ],
+        [
+          78.6044647,
+          26.8708798
+        ],
+        [
+          78.6696466,
+          26.8481424
+        ],
+        [
+          78.6833039,
+          26.8386537
+        ],
+        [
+          78.6872377,
+          26.836681
+        ],
+        [
+          78.6904149,
+          26.8360756
+        ],
+        [
+          78.7076971,
+          26.8350446
+        ],
+        [
+          78.7148527,
+          26.8350555
+        ],
+        [
+          78.7197913,
+          26.834337
+        ],
+        [
+          78.7413993,
+          26.8248901
+        ],
+        [
+          78.7646404,
+          26.8170898
+        ],
+        [
+          78.7726148,
+          26.8123912
+        ],
+        [
+          78.8139139,
+          26.7846491
+        ],
+        [
+          78.8183699,
+          26.7829176
+        ],
+        [
+          78.8311307,
+          26.7806485
+        ],
+        [
+          78.8341094,
+          26.7795092
+        ],
+        [
+          78.8607593,
+          26.7626089
+        ],
+        [
+          78.8981381,
+          26.7448899
+        ],
+        [
+          78.9342271,
+          26.7283721
+        ],
+        [
+          78.9411227,
+          26.7241302
+        ],
+        [
+          78.9428012,
+          26.7239761
+        ],
+        [
+          78.9448138,
+          26.7245807
+        ],
+        [
+          78.959017,
+          26.7349351
+        ],
+        [
+          78.9605749,
+          26.7365775
+        ],
+        [
+          78.9615777,
+          26.7396535
+        ],
+        [
+          78.9653221,
+          26.7693845
+        ],
+        [
+          78.9667654,
+          26.7744264
+        ],
+        [
+          78.96846,
+          26.777212
+        ],
+        [
+          78.9696836,
+          26.7784781
+        ],
+        [
+          78.9943776,
+          26.8001805
+        ],
+        [
+          78.9969413,
+          26.8013214
+        ],
+        [
+          78.9998618,
+          26.8007738
+        ],
+        [
+          79.0208639,
+          26.7871294
+        ]
+      ],
+      "vertex_cum_km": [
+        420.01868669054267,
+        420.52,
+        421.6173,
+        422.0697,
+        422.9957,
+        424.8949,
+        425.3682,
+        426.4133,
+        427.4073,
+        433.6813,
+        434.3435,
+        435.9273,
+        440.166,
+        440.6552,
+        441.3094,
+        441.4763,
+        442.6759,
+        443.3493,
+        444.0525,
+        444.3176,
+        444.5727,
+        445.7361,
+        445.8806,
+        446.0396,
+        447.555,
+        448.304,
+        457.722,
+        458.0851,
+        458.3268,
+        458.7773,
+        459.0342,
+        459.2987,
+        460.3366,
+        460.6617,
+        462.6859,
+        463.1233,
+        468.0485,
+        472.6058,
+        472.8756,
+        476.6174,
+        477.1854,
+        477.7193,
+        480.9403,
+        483.8862,
+        487.403,
+        487.705,
+        488.8864,
+        489.0879,
+        489.3022,
+        489.9297,
+        494.3075,
+        495.3574,
+        500.2484,
+        501.4891,
+        501.8336,
+        502.7234,
+        502.944,
+        503.2595,
+        503.5517,
+        509.309,
+        513.7844,
+        515.0919,
+        515.5555,
+        518.9042,
+        519.48,
+        519.9515,
+        523.5353,
+        524.0261,
+        524.3813,
+        526.7387,
+        527.263,
+        527.5055,
+        527.8548,
+        528.2505,
+        531.3022,
+        531.6083,
+        531.9457,
+        538.8885,
+        540.6058,
+        541.0535,
+        541.3758,
+        543.0944,
+        543.8044,
+        544.3009,
+        546.6884,
+        549.1524,
+        550.1007,
+        555.2308,
+        555.7132,
+        557.0048,
+        557.3265,
+        560.5717,
+        564.7737,
+        568.8008,
+        569.6323,
+        569.7999,
+        570.0108,
+        571.8316,
+        572.0709,
+        572.4272,
+        575.754,
+        576.3326,
+        576.6851,
+        576.871,
+        580.3108,
+        580.5951,
+        580.8913,
+        583.4695
+      ],
+      "graph_checksum": "d9e2e66e7c0286547dcd9ee21b7de3ba11bf4c762adb61d59110021ef6c39cdc"
+    },
+    {
+      "train_number": "12004",
+      "from_seq": 5,
+      "to_seq": 6,
+      "from_code": "ETW",
+      "to_code": "CNB",
+      "section_ids": [
+        "section:CNB-ETW"
+      ],
+      "start_cum_km": 583.4695,
+      "end_cum_km": 723.0363,
+      "coordinates": [
+        [
+          79.0208639,
+          26.7871294
+        ],
+        [
+          79.0316601,
+          26.7807815
+        ],
+        [
+          79.035269,
+          26.7794012
+        ],
+        [
+          79.0398125,
+          26.7783172
+        ],
+        [
+          79.3319622,
+          26.7325446
+        ],
+        [
+          79.339513,
+          26.7308923
+        ],
+        [
+          79.3445933,
+          26.7293249
+        ],
+        [
+          79.3493923,
+          26.7274198
+        ],
+        [
+          79.5608943,
+          26.6292254
+        ],
+        [
+          79.7507368,
+          26.5479309
+        ],
+        [
+          79.8839201,
+          26.4902643
+        ],
+        [
+          79.8926201,
+          26.4872585
+        ],
+        [
+          79.9027892,
+          26.4856846
+        ],
+        [
+          80.3293813,
+          26.4525228
+        ],
+        [
+          80.3358561,
+          26.4511796
+        ],
+        [
+          80.3374653,
+          26.4512476
+        ],
+        [
+          80.3406163,
+          26.4523383
+        ],
+        [
+          80.3512896,
+          26.4540929
+        ]
+      ],
+      "vertex_cum_km": [
+        583.4695160509945,
+        584.7528,
+        585.1425,
+        585.6094,
+        615.0601,
+        615.8321,
+        616.3659,
+        616.8875,
+        640.5691,
+        661.4989,
+        676.22,
+        677.1481,
+        678.1752,
+        720.7976,
+        721.4592,
+        721.6196,
+        721.9559,
+        723.0363
+      ],
+      "graph_checksum": "d9e2e66e7c0286547dcd9ee21b7de3ba11bf4c762adb61d59110021ef6c39cdc"
+    },
+    {
+      "train_number": "12004",
+      "from_seq": 6,
+      "to_seq": 7,
+      "from_code": "CNB",
+      "to_code": "FTP",
+      "section_ids": [
+        "section:CNB-FTP"
+      ],
+      "start_cum_km": 723.0363,
+      "end_cum_km": 800.737,
+      "coordinates": [
+        [
+          80.3512896,
+          26.4540929
+        ],
+        [
+          80.3567166,
+          26.4559009
+        ],
+        [
+          80.3589405,
+          26.4559361
+        ],
+        [
+          80.3611268,
+          26.4548318
+        ],
+        [
+          80.3628752,
+          26.4520303
+        ],
+        [
+          80.3629323,
+          26.4500329
+        ],
+        [
+          80.3622316,
+          26.448275
+        ],
+        [
+          80.3571218,
+          26.4436672
+        ],
+        [
+          80.3555714,
+          26.4410502
+        ],
+        [
+          80.3548273,
+          26.4359704
+        ],
+        [
+          80.3552565,
+          26.4336743
+        ],
+        [
+          80.3562422,
+          26.4319498
+        ],
+        [
+          80.4409358,
+          26.3473072
+        ],
+        [
+          80.4443754,
+          26.3433221
+        ],
+        [
+          80.4475391,
+          26.3385655
+        ],
+        [
+          80.4497743,
+          26.3340064
+        ],
+        [
+          80.4947798,
+          26.2149528
+        ],
+        [
+          80.4981064,
+          26.2078858
+        ],
+        [
+          80.5024131,
+          26.2017143
+        ],
+        [
+          80.5082021,
+          26.1961319
+        ],
+        [
+          80.53048,
+          26.180216
+        ],
+        [
+          80.534908,
+          26.1764354
+        ],
+        [
+          80.5721583,
+          26.1281868
+        ],
+        [
+          80.5816169,
+          26.1154132
+        ],
+        [
+          80.5901473,
+          26.1057529
+        ],
+        [
+          80.7814978,
+          25.9291378
+        ],
+        [
+          80.78831,
+          25.9240302
+        ],
+        [
+          80.8016651,
+          25.9167524
+        ]
+      ],
+      "vertex_cum_km": [
+        723.0362619142597,
+        723.6127,
+        723.8341,
+        724.084,
+        724.4409,
+        724.6631,
+        724.8706,
+        725.5926,
+        725.922,
+        726.4917,
+        726.7506,
+        726.966,
+        739.6053,
+        740.1655,
+        740.7812,
+        741.3349,
+        755.313,
+        756.166,
+        756.9757,
+        757.8235,
+        760.6649,
+        761.2748,
+        767.8022,
+        769.5078,
+        770.8787,
+        798.2884,
+        799.1754,
+        800.737
+      ],
+      "graph_checksum": "d9e2e66e7c0286547dcd9ee21b7de3ba11bf4c762adb61d59110021ef6c39cdc"
+    },
+    {
+      "train_number": "12004",
+      "from_seq": 7,
+      "to_seq": 8,
+      "from_code": "FTP",
+      "to_code": "PRYJ",
+      "section_ids": [
+        "section:FTP-PRYJ"
+      ],
+      "start_cum_km": 800.737,
+      "end_cum_km": 917.5389,
+      "coordinates": [
+        [
+          80.8016651,
+          25.9167524
+        ],
+        [
+          80.920133,
+          25.8560759
+        ],
+        [
+          81.2601641,
+          25.6800907
+        ],
+        [
+          81.5043567,
+          25.5526428
+        ],
+        [
+          81.6961313,
+          25.4520254
+        ],
+        [
+          81.7035498,
+          25.4492734
+        ],
+        [
+          81.710893,
+          25.4477218
+        ],
+        [
+          81.7931378,
+          25.4399333
+        ],
+        [
+          81.7983628,
+          25.4405795
+        ],
+        [
+          81.8099644,
+          25.4455315
+        ],
+        [
+          81.8140061,
+          25.4466333
+        ],
+        [
+          81.8175213,
+          25.4467689
+        ],
+        [
+          81.8261612,
+          25.4454987
+        ]
+      ],
+      "vertex_cum_km": [
+        800.737020739208,
+        814.3742,
+        853.6468,
+        881.9365,
+        904.1988,
+        905.0041,
+        905.7613,
+        914.0648,
+        914.5943,
+        915.8828,
+        916.3067,
+        916.66,
+        917.5389
+      ],
+      "graph_checksum": "d9e2e66e7c0286547dcd9ee21b7de3ba11bf4c762adb61d59110021ef6c39cdc"
+    }
+  ],
+  "run_instances": [
+    {
+      "train_number": "22436",
+      "start_date_ist": "2026-07-02",
+      "status": "running",
+      "last_station_code": "CNB",
+      "last_event_at": "2026-07-02T14:22:00+05:30",
+      "delay_min": 4,
+      "confidence_tier": "live_anchored",
+      "uncertainty_km": 0.7,
+      "position_basis": null,
+      "source": "junction_board_sweep",
+      "updated_at": "2026-07-02T14:30:00+05:30"
+    },
+    {
+      "train_number": "12302",
+      "start_date_ist": "2026-07-01",
+      "status": "completed",
+      "last_station_code": "PRYJ",
+      "last_event_at": "2026-07-02T05:04:00+05:30",
+      "delay_min": 4,
+      "confidence_tier": "live_anchored",
+      "uncertainty_km": 0.3,
+      "position_basis": null,
+      "source": "junction_board_sweep",
+      "updated_at": "2026-07-02T05:04:00+05:30"
+    },
+    {
+      "train_number": "12302",
+      "start_date_ist": "2026-07-02",
+      "status": "scheduled",
+      "last_station_code": null,
+      "last_event_at": null,
+      "delay_min": 0,
+      "confidence_tier": "schedule_estimated",
+      "uncertainty_km": 5.0,
+      "position_basis": null,
+      "source": "schedule_baseline",
+      "updated_at": "2026-07-02T14:30:00+05:30"
+    },
+    {
+      "train_number": "12560",
+      "start_date_ist": "2026-07-02",
+      "status": "running",
+      "last_station_code": "CNB",
+      "last_event_at": "2026-07-02T14:08:00+05:30",
+      "delay_min": 18,
+      "confidence_tier": "delay_adjusted",
+      "uncertainty_km": 4.3,
+      "position_basis": null,
+      "source": "junction_board_sweep",
+      "updated_at": "2026-07-02T14:30:00+05:30"
+    },
+    {
+      "train_number": "04182",
+      "start_date_ist": "2026-07-02",
+      "status": "running",
+      "last_station_code": "CNB",
+      "last_event_at": "2026-07-02T13:35:00+05:30",
+      "delay_min": 3,
+      "confidence_tier": "delay_adjusted",
+      "uncertainty_km": 2.8,
+      "position_basis": null,
+      "source": "junction_board_sweep",
+      "updated_at": "2026-07-02T14:30:00+05:30"
+    },
+    {
+      "train_number": "26401",
+      "start_date_ist": "2026-07-02",
+      "status": "running",
+      "last_station_code": "REAI",
+      "last_event_at": "2026-07-02T14:20:00+05:30",
+      "delay_min": 2,
+      "confidence_tier": "live_anchored",
+      "uncertainty_km": 0.8,
+      "position_basis": null,
+      "source": "junction_board_sweep",
+      "updated_at": "2026-07-02T14:30:00+05:30"
+    },
+    {
+      "train_number": "14612",
+      "start_date_ist": "2026-07-02",
+      "status": "running",
+      "last_station_code": "BAHL",
+      "last_event_at": "2026-07-02T14:04:00+05:30",
+      "delay_min": 11,
+      "confidence_tier": "delay_adjusted",
+      "uncertainty_km": 3.5,
+      "position_basis": null,
+      "source": "junction_board_sweep",
+      "updated_at": "2026-07-02T14:30:00+05:30"
+    },
+    {
+      "train_number": "12004",
+      "start_date_ist": "2026-07-02",
+      "status": "running",
+      "last_station_code": null,
+      "last_event_at": null,
+      "delay_min": 10,
+      "confidence_tier": "historical_estimated",
+      "uncertainty_km": 6.0,
+      "position_basis": null,
+      "source": "historical_prior",
+      "updated_at": "2026-07-02T14:30:00+05:30"
+    }
+  ],
+  "run_events": [
+    {
+      "id": "ev-22436-ndls",
+      "train_number": "22436",
+      "start_date_ist": "2026-07-02",
+      "station_code": "NDLS",
+      "event_type": "dep",
+      "observed_at": "2026-07-02T10:02:00+05:30",
+      "delay_min": 2,
+      "source": "junction_board_sweep",
+      "confidence": "confirmed"
+    },
+    {
+      "id": "ev-22436-cnb",
+      "train_number": "22436",
+      "start_date_ist": "2026-07-02",
+      "station_code": "CNB",
+      "event_type": "dep",
+      "observed_at": "2026-07-02T14:22:00+05:30",
+      "delay_min": 4,
+      "source": "junction_board_sweep",
+      "confidence": "confirmed"
+    },
+    {
+      "id": "ev-12302-0701-cnb",
+      "train_number": "12302",
+      "start_date_ist": "2026-07-01",
+      "station_code": "CNB",
+      "event_type": "arr",
+      "observed_at": "2026-07-02T02:38:00+05:30",
+      "delay_min": 8,
+      "source": "junction_board_sweep",
+      "confidence": "confirmed"
+    },
+    {
+      "id": "ev-12560-etw",
+      "train_number": "12560",
+      "start_date_ist": "2026-07-02",
+      "station_code": "ETW",
+      "event_type": "dep",
+      "observed_at": "2026-07-02T12:22:00+05:30",
+      "delay_min": 15,
+      "source": "junction_board_sweep",
+      "confidence": "confirmed"
+    },
+    {
+      "id": "ev-12560-cnb",
+      "train_number": "12560",
+      "start_date_ist": "2026-07-02",
+      "station_code": "CNB",
+      "event_type": "dep",
+      "observed_at": "2026-07-02T14:08:00+05:30",
+      "delay_min": 18,
+      "source": "junction_board_sweep",
+      "confidence": "confirmed"
+    },
+    {
+      "id": "ev-04182-cnb",
+      "train_number": "04182",
+      "start_date_ist": "2026-07-02",
+      "station_code": "CNB",
+      "event_type": "dep",
+      "observed_at": "2026-07-02T13:35:00+05:30",
+      "delay_min": 3,
+      "source": "junction_board_sweep",
+      "confidence": "confirmed"
+    },
+    {
+      "id": "ev-26401-reai",
+      "train_number": "26401",
+      "start_date_ist": "2026-07-02",
+      "station_code": "REAI",
+      "event_type": "dep",
+      "observed_at": "2026-07-02T14:20:00+05:30",
+      "delay_min": 2,
+      "source": "junction_board_sweep",
+      "confidence": "confirmed"
+    },
+    {
+      "id": "ev-14612-bahl",
+      "train_number": "14612",
+      "start_date_ist": "2026-07-02",
+      "station_code": "BAHL",
+      "event_type": "arr",
+      "observed_at": "2026-07-02T14:04:00+05:30",
+      "delay_min": 11,
+      "source": "junction_board_sweep",
+      "confidence": "confirmed"
+    }
+  ],
+  "historical_events": [
+    {
+      "id": "hist-12004-ftp-1",
+      "train_number": "12004",
+      "start_date_ist": "2026-07-01",
+      "station_code": "FTP",
+      "event_type": "pass",
+      "observed_at": "2026-07-01T14:45:00+05:30",
+      "delay_min": 6,
+      "source": "historical_archive",
+      "confidence": "confirmed"
+    },
+    {
+      "id": "hist-12004-ftp-2",
+      "train_number": "12004",
+      "start_date_ist": "2026-06-30",
+      "station_code": "FTP",
+      "event_type": "pass",
+      "observed_at": "2026-06-30T14:45:00+05:30",
+      "delay_min": 8,
+      "source": "historical_archive",
+      "confidence": "confirmed"
+    },
+    {
+      "id": "hist-12004-ftp-3",
+      "train_number": "12004",
+      "start_date_ist": "2026-06-29",
+      "station_code": "FTP",
+      "event_type": "pass",
+      "observed_at": "2026-06-29T14:45:00+05:30",
+      "delay_min": 10,
+      "source": "historical_archive",
+      "confidence": "confirmed"
+    },
+    {
+      "id": "hist-12004-ftp-4",
+      "train_number": "12004",
+      "start_date_ist": "2026-06-28",
+      "station_code": "FTP",
+      "event_type": "pass",
+      "observed_at": "2026-06-28T14:45:00+05:30",
+      "delay_min": 10,
+      "source": "historical_archive",
+      "confidence": "confirmed"
+    },
+    {
+      "id": "hist-12004-ftp-5",
+      "train_number": "12004",
+      "start_date_ist": "2026-06-27",
+      "station_code": "FTP",
+      "event_type": "pass",
+      "observed_at": "2026-06-27T14:45:00+05:30",
+      "delay_min": 12,
+      "source": "historical_archive",
+      "confidence": "confirmed"
+    },
+    {
+      "id": "hist-12004-ftp-6",
+      "train_number": "12004",
+      "start_date_ist": "2026-06-26",
+      "station_code": "FTP",
+      "event_type": "pass",
+      "observed_at": "2026-06-26T14:45:00+05:30",
+      "delay_min": 24,
+      "source": "historical_archive",
+      "confidence": "confirmed"
+    },
+    {
+      "id": "hist-12560-ftp-1",
+      "train_number": "12560",
+      "start_date_ist": "2026-07-01",
+      "station_code": "FTP",
+      "event_type": "arr",
+      "observed_at": "2026-07-01T14:55:00+05:30",
+      "delay_min": 12,
+      "source": "historical_archive",
+      "confidence": "confirmed"
+    },
+    {
+      "id": "hist-12560-ftp-2",
+      "train_number": "12560",
+      "start_date_ist": "2026-06-30",
+      "station_code": "FTP",
+      "event_type": "arr",
+      "observed_at": "2026-06-30T14:55:00+05:30",
+      "delay_min": 16,
+      "source": "historical_archive",
+      "confidence": "confirmed"
+    },
+    {
+      "id": "hist-12560-ftp-3",
+      "train_number": "12560",
+      "start_date_ist": "2026-06-29",
+      "station_code": "FTP",
+      "event_type": "arr",
+      "observed_at": "2026-06-29T14:55:00+05:30",
+      "delay_min": 20,
+      "source": "historical_archive",
+      "confidence": "confirmed"
+    },
+    {
+      "id": "hist-12560-ftp-4",
+      "train_number": "12560",
+      "start_date_ist": "2026-06-28",
+      "station_code": "FTP",
+      "event_type": "arr",
+      "observed_at": "2026-06-28T14:55:00+05:30",
+      "delay_min": 28,
+      "source": "historical_archive",
+      "confidence": "confirmed"
+    },
+    {
+      "id": "hist-12560-ftp-5",
+      "train_number": "12560",
+      "start_date_ist": "2026-06-27",
+      "station_code": "FTP",
+      "event_type": "arr",
+      "observed_at": "2026-06-27T14:55:00+05:30",
+      "delay_min": 35,
+      "source": "historical_archive",
+      "confidence": "confirmed"
+    },
+    {
+      "id": "hist-26401-smbr-1",
+      "train_number": "26401",
+      "start_date_ist": "2026-07-01",
+      "station_code": "SMBR",
+      "event_type": "pass",
+      "observed_at": "2026-07-01T14:52:00+05:30",
+      "delay_min": 1,
+      "source": "historical_archive",
+      "confidence": "confirmed"
+    },
+    {
+      "id": "hist-26401-smbr-2",
+      "train_number": "26401",
+      "start_date_ist": "2026-06-30",
+      "station_code": "SMBR",
+      "event_type": "pass",
+      "observed_at": "2026-06-30T14:52:00+05:30",
+      "delay_min": 2,
+      "source": "historical_archive",
+      "confidence": "confirmed"
+    },
+    {
+      "id": "hist-26401-smbr-3",
+      "train_number": "26401",
+      "start_date_ist": "2026-06-29",
+      "station_code": "SMBR",
+      "event_type": "pass",
+      "observed_at": "2026-06-29T14:52:00+05:30",
+      "delay_min": 4,
+      "source": "historical_archive",
+      "confidence": "confirmed"
+    },
+    {
+      "id": "hist-26401-smbr-4",
+      "train_number": "26401",
+      "start_date_ist": "2026-06-28",
+      "station_code": "SMBR",
+      "event_type": "pass",
+      "observed_at": "2026-06-28T14:52:00+05:30",
+      "delay_min": 5,
+      "source": "historical_archive",
+      "confidence": "confirmed"
+    },
+    {
+      "id": "hist-26401-smbr-5",
+      "train_number": "26401",
+      "start_date_ist": "2026-06-27",
+      "station_code": "SMBR",
+      "event_type": "pass",
+      "observed_at": "2026-06-27T14:52:00+05:30",
+      "delay_min": 8,
+      "source": "historical_archive",
+      "confidence": "confirmed"
+    }
+  ]
+}

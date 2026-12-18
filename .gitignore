@@ -2,6 +2,7 @@
 graphify-out/
 data/builds/
 data/local/
+data/phase5/*.sqlite
 
 # Runtime and local secrets
 .env
@@ -18,4 +19,11 @@ __pycache__/
 .coverage
 .test-runtime/
 output/
+artifacts/
+railify.db
+railify.db-*
 .playwright-cli/
+playwright-report/
+test-results/
+frontend/playwright-report/
+frontend/test-results/

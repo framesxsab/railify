@@ -1,0 +1,4990 @@
+{
+  "dataset": {
+    "dataset": {
+      "id": "railify-dual-corridor-v1",
+      "name": "Railify Phase 2 Dual-Corridor Network (NDLS-CNB-PRYJ + SVDK-SINA)"
+    },
+    "version": "1.0.0",
+    "classification": "open",
+    "synthetic": false,
+    "provenance": {
+      "source_name": "OpenStreetMap India PBF (chain_walk + TurnPolicy)",
+      "source_url": "https://download.geofabrik.de/asia/india.html",
+      "license": "ODbL-1.0",
+      "retrieved_at": "2026-07-01T00:00:00Z",
+      "confidence": "Curved OSM physical railway geometry extracted via edge-based chain walk"
+    }
+  },
+  "stations": [
+    {
+      "id": "station:ALJN",
+      "code": "ALJN",
+      "name": "Aligarh Junction",
+      "state": {
+        "code": "UP",
+        "name": "Uttar Pradesh"
+      },
+      "zone": {
+        "code": "NCR",
+        "name": "North Central"
+      },
+      "latitude": 27.8888228,
+      "longitude": 78.0747951,
+      "provenance": {
+        "source_name": "OpenStreetMap + Wikidata P5696 corridor review",
+        "source_url": "https://download.geofabrik.de/asia/india.html",
+        "license": "ODbL-1.0",
+        "retrieved_at": "2026-07-01T00:00:00Z",
+        "confidence": "Phase 2 dual-corridor station identities snapped to OSM track nodes"
+      }
+    },
+    {
+      "id": "station:ANT",
+      "code": "ANT",
+      "name": "Anantnag",
+      "state": {
+        "code": "JK",
+        "name": "Jammu & Kashmir"
+      },
+      "zone": {
+        "code": "NR",
+        "name": "Northern"
+      },
+      "latitude": 33.7385342,
+      "longitude": 75.1071311,
+      "provenance": {
+        "source_name": "OpenStreetMap + Wikidata P5696 corridor review",
+        "source_url": "https://download.geofabrik.de/asia/india.html",
+        "license": "ODbL-1.0",
+        "retrieved_at": "2026-07-01T00:00:00Z",
+        "confidence": "Phase 2 dual-corridor station identities snapped to OSM track nodes"
+      }
+    },
+    {
+      "id": "station:ATPA",
+      "code": "ATPA",
+      "name": "Awantipura",
+      "state": {
+        "code": "JK",
+        "name": "Jammu & Kashmir"
+      },
+      "zone": {
+        "code": "NR",
+        "name": "Northern"
+      },
+      "latitude": 33.888325,
+      "longitude": 74.9907764,
+      "provenance": {
+        "source_name": "OpenStreetMap + Wikidata P5696 corridor review",
+        "source_url": "https://download.geofabrik.de/asia/india.html",
+        "license": "ODbL-1.0",
+        "retrieved_at": "2026-07-01T00:00:00Z",
+        "confidence": "Phase 2 dual-corridor station identities snapped to OSM track nodes"
+      }
+    },
+    {
+      "id": "station:BAHL",
+      "code": "BAHL",
+      "name": "Banihal",
+      "state": {
+        "code": "JK",
+        "name": "Jammu & Kashmir"
+      },
+      "zone": {
+        "code": "NR",
+        "name": "Northern"
+      },
+      "latitude": 33.4501874,
+      "longitude": 75.1884005,
+      "provenance": {
+        "source_name": "OpenStreetMap + Wikidata P5696 corridor review",
+        "source_url": "https://download.geofabrik.de/asia/india.html",
+        "license": "ODbL-1.0",
+        "retrieved_at": "2026-07-01T00:00:00Z",
+        "confidence": "Phase 2 dual-corridor station identities snapped to OSM track nodes"
+      }
+    },
+    {
+      "id": "station:BAKK",
+      "code": "BAKK",
+      "name": "Bakkal (Chenab Bridge)",
+      "state": {
+        "code": "JK",
+        "name": "Jammu & Kashmir"
+      },
+      "zone": {
+        "code": "NR",
+        "name": "Northern"
+      },
+      "latitude": 33.141086,
+      "longitude": 74.8954033,
+      "provenance": {
+        "source_name": "OpenStreetMap + Wikidata P5696 corridor review",
+        "source_url": "https://download.geofabrik.de/asia/india.html",
+        "license": "ODbL-1.0",
+        "retrieved_at": "2026-07-01T00:00:00Z",
+        "confidence": "Phase 2 dual-corridor station identities snapped to OSM track nodes"
+      }
+    },
+    {
+      "id": "station:CNB",
+      "code": "CNB",
+      "name": "Kanpur Central",
+      "state": {
+        "code": "UP",
+        "name": "Uttar Pradesh"
+      },
+      "zone": {
+        "code": "NCR",
+        "name": "North Central"
+      },
+      "latitude": 26.4540929,
+      "longitude": 80.3512896,
+      "provenance": {
+        "source_name": "OpenStreetMap + Wikidata P5696 corridor review",
+        "source_url": "https://download.geofabrik.de/asia/india.html",
+        "license": "ODbL-1.0",
+        "retrieved_at": "2026-07-01T00:00:00Z",
+        "confidence": "Phase 2 dual-corridor station identities snapped to OSM track nodes"
+      }
+    },
+    {
+      "id": "station:CSB",
+      "code": "CSB",
+      "name": "Shivaji Bridge",
+      "state": {
+        "code": "DL",
+        "name": "Delhi"
+      },
+      "zone": {
+        "code": "NR",
+        "name": "Northern"
+      },
+      "latitude": 28.6334189,
+      "longitude": 77.2269003,
+      "provenance": {
+        "source_name": "OpenStreetMap + Wikidata P5696 corridor review",
+        "source_url": "https://download.geofabrik.de/asia/india.html",
+        "license": "ODbL-1.0",
+        "retrieved_at": "2026-07-01T00:00:00Z",
+        "confidence": "Phase 2 dual-corridor station identities snapped to OSM track nodes"
+      }
+    },
+    {
+      "id": "station:ETW",
+      "code": "ETW",
+      "name": "Etawah Junction",
+      "state": {
+        "code": "UP",
+        "name": "Uttar Pradesh"
+      },
+      "zone": {
+        "code": "NCR",
+        "name": "North Central"
+      },
+      "latitude": 26.7871294,
+      "longitude": 79.0208639,
+      "provenance": {
+        "source_name": "OpenStreetMap + Wikidata P5696 corridor review",
+        "source_url": "https://download.geofabrik.de/asia/india.html",
+        "license": "ODbL-1.0",
+        "retrieved_at": "2026-07-01T00:00:00Z",
+        "confidence": "Phase 2 dual-corridor station identities snapped to OSM track nodes"
+      }
+    },
+    {
+      "id": "station:FTP",
+      "code": "FTP",
+      "name": "Fatehpur",
+      "state": {
+        "code": "UP",
+        "name": "Uttar Pradesh"
+      },
+      "zone": {
+        "code": "NCR",
+        "name": "North Central"
+      },
+      "latitude": 25.9167524,
+      "longitude": 80.8016651,
+      "provenance": {
+        "source_name": "OpenStreetMap + Wikidata P5696 corridor review",
+        "source_url": "https://download.geofabrik.de/asia/india.html",
+        "license": "ODbL-1.0",
+        "retrieved_at": "2026-07-01T00:00:00Z",
+        "confidence": "Phase 2 dual-corridor station identities snapped to OSM track nodes"
+      }
+    },
+    {
+      "id": "station:GZB",
+      "code": "GZB",
+      "name": "Ghaziabad Junction",
+      "state": {
+        "code": "UP",
+        "name": "Uttar Pradesh"
+      },
+      "zone": {
+        "code": "NR",
+        "name": "Northern"
+      },
+      "latitude": 28.6524212,
+      "longitude": 77.4280481,
+      "provenance": {
+        "source_name": "OpenStreetMap + Wikidata P5696 corridor review",
+        "source_url": "https://download.geofabrik.de/asia/india.html",
+        "license": "ODbL-1.0",
+        "retrieved_at": "2026-07-01T00:00:00Z",
+        "confidence": "Phase 2 dual-corridor station identities snapped to OSM track nodes"
+      }
+    },
+    {
+      "id": "station:NDLS",
+      "code": "NDLS",
+      "name": "New Delhi",
+      "state": {
+        "code": "DL",
+        "name": "Delhi"
+      },
+      "zone": {
+        "code": "NR",
+        "name": "Northern"
+      },
+      "latitude": 28.6416983,
+      "longitude": 77.2212277,
+      "provenance": {
+        "source_name": "OpenStreetMap + Wikidata P5696 corridor review",
+        "source_url": "https://download.geofabrik.de/asia/india.html",
+        "license": "ODbL-1.0",
+        "retrieved_at": "2026-07-01T00:00:00Z",
+        "confidence": "Phase 2 dual-corridor station identities snapped to OSM track nodes"
+      }
+    },
+    {
+      "id": "station:PRYJ",
+      "code": "PRYJ",
+      "name": "Prayagraj Junction",
+      "state": {
+        "code": "UP",
+        "name": "Uttar Pradesh"
+      },
+      "zone": {
+        "code": "NCR",
+        "name": "North Central"
+      },
+      "latitude": 25.4454987,
+      "longitude": 81.8261612,
+      "provenance": {
+        "source_name": "OpenStreetMap + Wikidata P5696 corridor review",
+        "source_url": "https://download.geofabrik.de/asia/india.html",
+        "license": "ODbL-1.0",
+        "retrieved_at": "2026-07-01T00:00:00Z",
+        "confidence": "Phase 2 dual-corridor station identities snapped to OSM track nodes"
+      }
+    },
+    {
+      "id": "station:QG",
+      "code": "QG",
+      "name": "Qazigund",
+      "state": {
+        "code": "JK",
+        "name": "Jammu & Kashmir"
+      },
+      "zone": {
+        "code": "NR",
+        "name": "Northern"
+      },
+      "latitude": 33.5906608,
+      "longitude": 75.1553719,
+      "provenance": {
+        "source_name": "OpenStreetMap + Wikidata P5696 corridor review",
+        "source_url": "https://download.geofabrik.de/asia/india.html",
+        "license": "ODbL-1.0",
+        "retrieved_at": "2026-07-01T00:00:00Z",
+        "confidence": "Phase 2 dual-corridor station identities snapped to OSM track nodes"
+      }
+    },
+    {
+      "id": "station:REAI",
+      "code": "REAI",
+      "name": "Reasi",
+      "state": {
+        "code": "JK",
+        "name": "Jammu & Kashmir"
+      },
+      "zone": {
+        "code": "NR",
+        "name": "Northern"
+      },
+      "latitude": 33.0912493,
+      "longitude": 74.8761316,
+      "provenance": {
+        "source_name": "OpenStreetMap + Wikidata P5696 corridor review",
+        "source_url": "https://download.geofabrik.de/asia/india.html",
+        "license": "ODbL-1.0",
+        "retrieved_at": "2026-07-01T00:00:00Z",
+        "confidence": "Phase 2 dual-corridor station identities snapped to OSM track nodes"
+      }
+    },
+    {
+      "id": "station:SINA",
+      "code": "SINA",
+      "name": "Srinagar",
+      "state": {
+        "code": "JK",
+        "name": "Jammu & Kashmir"
+      },
+      "zone": {
+        "code": "NR",
+        "name": "Northern"
+      },
+      "latitude": 34.0236781,
+      "longitude": 74.8472917,
+      "provenance": {
+        "source_name": "OpenStreetMap + Wikidata P5696 corridor review",
+        "source_url": "https://download.geofabrik.de/asia/india.html",
+        "license": "ODbL-1.0",
+        "retrieved_at": "2026-07-01T00:00:00Z",
+        "confidence": "Phase 2 dual-corridor station identities snapped to OSM track nodes"
+      }
+    },
+    {
+      "id": "station:SMBR",
+      "code": "SMBR",
+      "name": "Sumber",
+      "state": {
+        "code": "JK",
+        "name": "Jammu & Kashmir"
+      },
+      "zone": {
+        "code": "NR",
+        "name": "Northern"
+      },
+      "latitude": 33.2983934,
+      "longitude": 75.1169406,
+      "provenance": {
+        "source_name": "OpenStreetMap + Wikidata P5696 corridor review",
+        "source_url": "https://download.geofabrik.de/asia/india.html",
+        "license": "ODbL-1.0",
+        "retrieved_at": "2026-07-01T00:00:00Z",
+        "confidence": "Phase 2 dual-corridor station identities snapped to OSM track nodes"
+      }
+    },
+    {
+      "id": "station:SVDK",
+      "code": "SVDK",
+      "name": "Shri Mata Vaishno Devi Katra",
+      "state": {
+        "code": "JK",
+        "name": "Jammu & Kashmir"
+      },
+      "zone": {
+        "code": "NR",
+        "name": "Northern"
+      },
+      "latitude": 32.9826641,
+      "longitude": 74.9355589,
+      "provenance": {
+        "source_name": "OpenStreetMap + Wikidata P5696 corridor review",
+        "source_url": "https://download.geofabrik.de/asia/india.html",
+        "license": "ODbL-1.0",
+        "retrieved_at": "2026-07-01T00:00:00Z",
+        "confidence": "Phase 2 dual-corridor station identities snapped to OSM track nodes"
+      }
+    },
+    {
+      "id": "station:TDL",
+      "code": "TDL",
+      "name": "Tundla Junction",
+      "state": {
+        "code": "UP",
+        "name": "Uttar Pradesh"
+      },
+      "zone": {
+        "code": "NCR",
+        "name": "North Central"
+      },
+      "latitude": 27.2085193,
+      "longitude": 78.2327945,
+      "provenance": {
+        "source_name": "OpenStreetMap + Wikidata P5696 corridor review",
+        "source_url": "https://download.geofabrik.de/asia/india.html",
+        "license": "ODbL-1.0",
+        "retrieved_at": "2026-07-01T00:00:00Z",
+        "confidence": "Phase 2 dual-corridor station identities snapped to OSM track nodes"
+      }
+    }
+  ],
+  "sections": [
+    {
+      "id": "section:ALJN-CSB",
+      "from_code": "ALJN",
+      "to_code": "CSB",
+      "gauge": "broad",
+      "direction": "bidirectional",
+      "distance_km": 129.674,
+      "geometry": {
+        "type": "LineString",
+        "coordinates": [
+          [
+            78.0747951,
+            27.8888228
+          ],
+          [
+            78.0305296,
+            27.955097
+          ],
+          [
+            78.0243292,
+            27.9628622
+          ],
+          [
+            77.7234469,
+            28.3196775
+          ],
+          [
+            77.5579138,
+            28.5146236
+          ],
+          [
+            77.4627019,
+            28.6258771
+          ],
+          [
+            77.420543,
+            28.6591356
+          ],
+          [
+            77.4171875,
+            28.6611911
+          ],
+          [
+            77.4120942,
+            28.6632052
+          ],
+          [
+            77.3784426,
+            28.6721431
+          ],
+          [
+            77.3740148,
+            28.6730961
+          ],
+          [
+            77.3676406,
+            28.6737967
+          ],
+          [
+            77.3560212,
+            28.6737733
+          ],
+          [
+            77.3440932,
+            28.6715503
+          ],
+          [
+            77.3413096,
+            28.6704653
+          ],
+          [
+            77.2755125,
+            28.6193865
+          ],
+          [
+            77.2700282,
+            28.6167239
+          ],
+          [
+            77.254678,
+            28.6135047
+          ],
+          [
+            77.2522005,
+            28.6132512
+          ],
+          [
+            77.2501679,
+            28.6136063
+          ],
+          [
+            77.2480564,
+            28.6152524
+          ],
+          [
+            77.2459079,
+            28.6209915
+          ],
+          [
+            77.2429926,
+            28.624695
+          ],
+          [
+            77.2357439,
+            28.6291508
+          ],
+          [
+            77.2269003,
+            28.6334189
+          ]
+        ]
+      },
+      "provenance": {
+        "source_name": "OpenStreetMap India PBF (chain_walk + TurnPolicy)",
+        "source_url": "https://download.geofabrik.de/asia/india.html",
+        "license": "ODbL-1.0",
+        "retrieved_at": "2026-07-01T00:00:00Z",
+        "confidence": "Curved OSM physical railway geometry extracted via edge-based chain walk"
+      }
+    },
+    {
+      "id": "section:ALJN-ETW",
+      "from_code": "ALJN",
+      "to_code": "ETW",
+      "gauge": "broad",
+      "direction": "bidirectional",
+      "distance_km": 169.959,
+      "geometry": {
+        "type": "LineString",
+        "coordinates": [
+          [
+            78.0747951,
+            27.8888228
+          ],
+          [
+            78.0895503,
+            27.866381
+          ],
+          [
+            78.0920821,
+            27.8613342
+          ],
+          [
+            78.0939504,
+            27.855165
+          ],
+          [
+            78.1395298,
+            27.6115728
+          ],
+          [
+            78.2099393,
+            27.231288
+          ],
+          [
+            78.2124066,
+            27.224086
+          ],
+          [
+            78.2161615,
+            27.2185545
+          ],
+          [
+            78.2186988,
+            27.2159568
+          ],
+          [
+            78.2222792,
+            27.213444
+          ],
+          [
+            78.2291071,
+            27.2095649
+          ],
+          [
+            78.4101488,
+            27.1383112
+          ],
+          [
+            78.5775423,
+            27.0854636
+          ],
+          [
+            78.5850161,
+            27.0821695
+          ],
+          [
+            78.8141016,
+            26.9274775
+          ],
+          [
+            79.0092929,
+            26.7944477
+          ],
+          [
+            79.0208639,
+            26.7871294
+          ]
+        ]
+      },
+      "provenance": {
+        "source_name": "OpenStreetMap India PBF (chain_walk + TurnPolicy)",
+        "source_url": "https://download.geofabrik.de/asia/india.html",
+        "license": "ODbL-1.0",
+        "retrieved_at": "2026-07-01T00:00:00Z",
+        "confidence": "Curved OSM physical railway geometry extracted via edge-based chain walk"
+      }
+    },
+    {
+      "id": "section:ALJN-GZB",
+      "from_code": "ALJN",
+      "to_code": "GZB",
+      "gauge": "broad",
+      "direction": "bidirectional",
+      "distance_km": 106.082,
+      "geometry": {
+        "type": "LineString",
+        "coordinates": [
+          [
+            78.0747951,
+            27.8888228
+          ],
+          [
+            78.0305296,
+            27.955097
+          ],
+          [
+            78.0278977,
+            27.9584986
+          ],
+          [
+            77.7234469,
+            28.3196775
+          ],
+          [
+            77.6053823,
+            28.458845
+          ],
+          [
+            77.4645701,
+            28.6239299
+          ],
+          [
+            77.4606809,
+            28.627471
+          ],
+          [
+            77.4389133,
+            28.6446399
+          ],
+          [
+            77.4280481,
+            28.6524212
+          ]
+        ]
+      },
+      "provenance": {
+        "source_name": "OpenStreetMap India PBF (chain_walk + TurnPolicy)",
+        "source_url": "https://download.geofabrik.de/asia/india.html",
+        "license": "ODbL-1.0",
+        "retrieved_at": "2026-07-01T00:00:00Z",
+        "confidence": "Curved OSM physical railway geometry extracted via edge-based chain walk"
+      }
+    },
+    {
+      "id": "section:ALJN-NDLS",
+      "from_code": "ALJN",
+      "to_code": "NDLS",
+      "gauge": "broad",
+      "direction": "bidirectional",
+      "distance_km": 129.808,
+      "geometry": {
+        "type": "LineString",
+        "coordinates": [
+          [
+            78.0747951,
+            27.8888228
+          ],
+          [
+            78.0305296,
+            27.955097
+          ],
+          [
+            78.0243292,
+            27.9628622
+          ],
+          [
+            77.7234469,
+            28.3196775
+          ],
+          [
+            77.5579138,
+            28.5146236
+          ],
+          [
+            77.4627019,
+            28.6258771
+          ],
+          [
+            77.420543,
+            28.6591356
+          ],
+          [
+            77.417063,
+            28.6613107
+          ],
+          [
+            77.4120766,
+            28.6632622
+          ],
+          [
+            77.3784761,
+            28.6722018
+          ],
+          [
+            77.3740243,
+            28.6731318
+          ],
+          [
+            77.3670718,
+            28.6739232
+          ],
+          [
+            77.2859779,
+            28.6727911
+          ],
+          [
+            77.26183,
+            28.6686304
+          ],
+          [
+            77.2409277,
+            28.6606421
+          ],
+          [
+            77.2354136,
+            28.6608467
+          ],
+          [
+            77.2295055,
+            28.6618104
+          ],
+          [
+            77.218938,
+            28.662588
+          ],
+          [
+            77.2174381,
+            28.6617419
+          ],
+          [
+            77.2168185,
+            28.6601061
+          ],
+          [
+            77.2192295,
+            28.651267
+          ],
+          [
+            77.2212277,
+            28.6416983
+          ]
+        ]
+      },
+      "provenance": {
+        "source_name": "OpenStreetMap India PBF (chain_walk + TurnPolicy)",
+        "source_url": "https://download.geofabrik.de/asia/india.html",
+        "license": "ODbL-1.0",
+        "retrieved_at": "2026-07-01T00:00:00Z",
+        "confidence": "Curved OSM physical railway geometry extracted via edge-based chain walk"
+      }
+    },
+    {
+      "id": "section:ALJN-TDL",
+      "from_code": "ALJN",
+      "to_code": "TDL",
+      "gauge": "broad",
+      "direction": "bidirectional",
+      "distance_km": 78.098,
+      "geometry": {
+        "type": "LineString",
+        "coordinates": [
+          [
+            78.0747951,
+            27.8888228
+          ],
+          [
+            78.0895503,
+            27.866381
+          ],
+          [
+            78.0920821,
+            27.8613342
+          ],
+          [
+            78.0939504,
+            27.855165
+          ],
+          [
+            78.1395298,
+            27.6115728
+          ],
+          [
+            78.2100928,
+            27.2305609
+          ],
+          [
+            78.2127704,
+            27.2233575
+          ],
+          [
+            78.2151584,
+            27.2197972
+          ],
+          [
+            78.2178173,
+            27.2167851
+          ],
+          [
+            78.2251665,
+            27.2116735
+          ],
+          [
+            78.2286367,
+            27.209846
+          ],
+          [
+            78.2327945,
+            27.2085193
+          ]
+        ]
+      },
+      "provenance": {
+        "source_name": "OpenStreetMap India PBF (chain_walk + TurnPolicy)",
+        "source_url": "https://download.geofabrik.de/asia/india.html",
+        "license": "ODbL-1.0",
+        "retrieved_at": "2026-07-01T00:00:00Z",
+        "confidence": "Curved OSM physical railway geometry extracted via edge-based chain walk"
+      }
+    },
+    {
+      "id": "section:ANT-ATPA",
+      "from_code": "ANT",
+      "to_code": "ATPA",
+      "gauge": "broad",
+      "direction": "bidirectional",
+      "distance_km": 20.224,
+      "geometry": {
+        "type": "LineString",
+        "coordinates": [
+          [
+            75.1071311,
+            33.7385342
+          ],
+          [
+            75.0846938,
+            33.7766205
+          ],
+          [
+            75.0413468,
+            33.8363914
+          ],
+          [
+            75.0404744,
+            33.8382741
+          ],
+          [
+            75.0362766,
+            33.8543395
+          ],
+          [
+            75.0345562,
+            33.8576585
+          ],
+          [
+            75.0330114,
+            33.859046
+          ],
+          [
+            74.9907764,
+            33.888325
+          ]
+        ]
+      },
+      "provenance": {
+        "source_name": "OpenStreetMap India PBF (chain_walk + TurnPolicy)",
+        "source_url": "https://download.geofabrik.de/asia/india.html",
+        "license": "ODbL-1.0",
+        "retrieved_at": "2026-07-01T00:00:00Z",
+        "confidence": "Curved OSM physical railway geometry extracted via edge-based chain walk"
+      }
+    },
+    {
+      "id": "section:ANT-QG",
+      "from_code": "ANT",
+      "to_code": "QG",
+      "gauge": "broad",
+      "direction": "bidirectional",
+      "distance_km": 18.121,
+      "geometry": {
+        "type": "LineString",
+        "coordinates": [
+          [
+            75.1071311,
+            33.7385342
+          ],
+          [
+            75.11299,
+            33.7285418
+          ],
+          [
+            75.1162335,
+            33.7198497
+          ],
+          [
+            75.1263321,
+            33.711498
+          ],
+          [
+            75.1286445,
+            33.7086077
+          ],
+          [
+            75.1290742,
+            33.7070885
+          ],
+          [
+            75.1284726,
+            33.7033514
+          ],
+          [
+            75.1285668,
+            33.7016408
+          ],
+          [
+            75.1418184,
+            33.6551576
+          ],
+          [
+            75.1412193,
+            33.6515892
+          ],
+          [
+            75.1362244,
+            33.6428673
+          ],
+          [
+            75.1358693,
+            33.6410131
+          ],
+          [
+            75.1360351,
+            33.639037
+          ],
+          [
+            75.1384893,
+            33.6295146
+          ],
+          [
+            75.1525522,
+            33.6101361
+          ],
+          [
+            75.1528977,
+            33.6081771
+          ],
+          [
+            75.1525248,
+            33.6065218
+          ],
+          [
+            75.1487248,
+            33.6013838
+          ],
+          [
+            75.1481479,
+            33.5999735
+          ],
+          [
+            75.1480493,
+            33.5980787
+          ],
+          [
+            75.14866,
+            33.5964003
+          ],
+          [
+            75.1496497,
+            33.5951219
+          ],
+          [
+            75.1553719,
+            33.5906608
+          ]
+        ]
+      },
+      "provenance": {
+        "source_name": "OpenStreetMap India PBF (chain_walk + TurnPolicy)",
+        "source_url": "https://download.geofabrik.de/asia/india.html",
+        "license": "ODbL-1.0",
+        "retrieved_at": "2026-07-01T00:00:00Z",
+        "confidence": "Curved OSM physical railway geometry extracted via edge-based chain walk"
+      }
+    },
+    {
+      "id": "section:ANT-SINA",
+      "from_code": "ANT",
+      "to_code": "SINA",
+      "gauge": "broad",
+      "direction": "bidirectional",
+      "distance_km": 42.523,
+      "geometry": {
+        "type": "LineString",
+        "coordinates": [
+          [
+            75.1071311,
+            33.7385342
+          ],
+          [
+            75.0846938,
+            33.7766205
+          ],
+          [
+            75.0413468,
+            33.8363914
+          ],
+          [
+            75.0404744,
+            33.8382741
+          ],
+          [
+            75.0362766,
+            33.8543395
+          ],
+          [
+            75.0352366,
+            33.8567674
+          ],
+          [
+            75.0342248,
+            33.8580239
+          ],
+          [
+            74.9772528,
+            33.8981703
+          ],
+          [
+            74.9759162,
+            33.8999086
+          ],
+          [
+            74.9634894,
+            33.9230314
+          ],
+          [
+            74.9618623,
+            33.9250343
+          ],
+          [
+            74.9592849,
+            33.9266938
+          ],
+          [
+            74.9242178,
+            33.9432158
+          ],
+          [
+            74.9214506,
+            33.9448526
+          ],
+          [
+            74.9188996,
+            33.9470885
+          ],
+          [
+            74.8965065,
+            33.9712681
+          ],
+          [
+            74.8949616,
+            33.9735157
+          ],
+          [
+            74.8943714,
+            33.9758218
+          ],
+          [
+            74.8947265,
+            34.0073441
+          ],
+          [
+            74.8939545,
+            34.0102258
+          ],
+          [
+            74.8929081,
+            34.0123559
+          ],
+          [
+            74.8895031,
+            34.0163566
+          ],
+          [
+            74.8849902,
+            34.0192279
+          ],
+          [
+            74.8797572,
+            34.0208597
+          ],
+          [
+            74.8657756,
+            34.0231227
+          ],
+          [
+            74.8472917,
+            34.0236781
+          ]
+        ]
+      },
+      "provenance": {
+        "source_name": "OpenStreetMap India PBF (chain_walk + TurnPolicy)",
+        "source_url": "https://download.geofabrik.de/asia/india.html",
+        "license": "ODbL-1.0",
+        "retrieved_at": "2026-07-01T00:00:00Z",
+        "confidence": "Curved OSM physical railway geometry extracted via edge-based chain walk"
+      }
+    },
+    {
+      "id": "section:ANT-SMBR",
+      "from_code": "ANT",
+      "to_code": "SMBR",
+      "gauge": "broad",
+      "direction": "bidirectional",
+      "distance_km": 64.749,
+      "geometry": {
+        "type": "LineString",
+        "coordinates": [
+          [
+            75.1071311,
+            33.7385342
+          ],
+          [
+            75.11299,
+            33.7285418
+          ],
+          [
+            75.1162335,
+            33.7198497
+          ],
+          [
+            75.1270038,
+            33.7108815
+          ],
+          [
+            75.1280716,
+            33.7097209
+          ],
+          [
+            75.1288746,
+            33.7078634
+          ],
+          [
+            75.1285668,
+            33.7016408
+          ],
+          [
+            75.1418184,
+            33.6551576
+          ],
+          [
+            75.1414271,
+            33.6520527
+          ],
+          [
+            75.1366976,
+            33.6439311
+          ],
+          [
+            75.1359571,
+            33.6418939
+          ],
+          [
+            75.1359665,
+            33.6393967
+          ],
+          [
+            75.1378711,
+            33.6311599
+          ],
+          [
+            75.1391691,
+            33.6284188
+          ],
+          [
+            75.1520455,
+            33.6111189
+          ],
+          [
+            75.1528755,
+            33.6090132
+          ],
+          [
+            75.1522643,
+            33.605996
+          ],
+          [
+            75.1483442,
+            33.6006045
+          ],
+          [
+            75.1480493,
+            33.5980787
+          ],
+          [
+            75.14866,
+            33.5964003
+          ],
+          [
+            75.1506909,
+            33.5942104
+          ],
+          [
+            75.1707842,
+            33.5781927
+          ],
+          [
+            75.1734346,
+            33.5769726
+          ],
+          [
+            75.177396,
+            33.5762556
+          ],
+          [
+            75.1796501,
+            33.5753296
+          ],
+          [
+            75.1885549,
+            33.5681051
+          ],
+          [
+            75.1960366,
+            33.5664899
+          ],
+          [
+            75.1981022,
+            33.5646535
+          ],
+          [
+            75.1988658,
+            33.562403
+          ],
+          [
+            75.1938953,
+            33.4614944
+          ],
+          [
+            75.1934922,
+            33.4599216
+          ],
+          [
+            75.1873656,
+            33.4472745
+          ],
+          [
+            75.1866014,
+            33.4439158
+          ],
+          [
+            75.1868942,
+            33.4415435
+          ],
+          [
+            75.1877611,
+            33.4393551
+          ],
+          [
+            75.1936339,
+            33.4320279
+          ],
+          [
+            75.1946308,
+            33.4301623
+          ],
+          [
+            75.1958927,
+            33.4263527
+          ],
+          [
+            75.1955509,
+            33.4216419
+          ],
+          [
+            75.1974334,
+            33.4173334
+          ],
+          [
+            75.1977067,
+            33.4155597
+          ],
+          [
+            75.1970382,
+            33.413239
+          ],
+          [
+            75.1915944,
+            33.4056829
+          ],
+          [
+            75.1897635,
+            33.4018783
+          ],
+          [
+            75.1892752,
+            33.3987532
+          ],
+          [
+            75.1892385,
+            33.3863946
+          ],
+          [
+            75.1889435,
+            33.3845734
+          ],
+          [
+            75.187188,
+            33.3816381
+          ],
+          [
+            75.1841188,
+            33.3795405
+          ],
+          [
+            75.1805392,
+            33.3786955
+          ],
+          [
+            75.1769472,
+            33.3790449
+          ],
+          [
+            75.1742611,
+            33.3801821
+          ],
+          [
+            75.1424765,
+            33.3991561
+          ],
+          [
+            75.1408125,
+            33.399625
+          ],
+          [
+            75.1390344,
+            33.3995581
+          ],
+          [
+            75.137433,
+            33.3989689
+          ],
+          [
+            75.1362109,
+            33.3979628
+          ],
+          [
+            75.135368,
+            33.3961019
+          ],
+          [
+            75.1357189,
+            33.3940973
+          ],
+          [
+            75.1444425,
+            33.3820797
+          ],
+          [
+            75.1465434,
+            33.3773052
+          ],
+          [
+            75.1483326,
+            33.3757147
+          ],
+          [
+            75.1558615,
+            33.3717553
+          ],
+          [
+            75.1576057,
+            33.3699538
+          ],
+          [
+            75.1585654,
+            33.3680673
+          ],
+          [
+            75.1614211,
+            33.3279011
+          ],
+          [
+            75.1612518,
+            33.3252383
+          ],
+          [
+            75.1599734,
+            33.3220662
+          ],
+          [
+            75.1519908,
+            33.310288
+          ],
+          [
+            75.1484749,
+            33.3070264
+          ],
+          [
+            75.1444024,
+            33.3053141
+          ],
+          [
+            75.1395332,
+            33.3048714
+          ],
+          [
+            75.1352162,
+            33.3057746
+          ],
+          [
+            75.1295054,
+            33.3084204
+          ],
+          [
+            75.1273365,
+            33.3086687
+          ],
+          [
+            75.1253175,
+            33.3083754
+          ],
+          [
+            75.1233618,
+            33.3075212
+          ],
+          [
+            75.1219329,
+            33.3063169
+          ],
+          [
+            75.1184955,
+            33.3000517
+          ],
+          [
+            75.1169406,
+            33.2983934
+          ]
+        ]
+      },
+      "provenance": {
+        "source_name": "OpenStreetMap India PBF (chain_walk + TurnPolicy)",
+        "source_url": "https://download.geofabrik.de/asia/india.html",
+        "license": "ODbL-1.0",
+        "retrieved_at": "2026-07-01T00:00:00Z",
+        "confidence": "Curved OSM physical railway geometry extracted via edge-based chain walk"
+      }
+    },
+    {
+      "id": "section:ATPA-QG",
+      "from_code": "ATPA",
+      "to_code": "QG",
+      "gauge": "broad",
+      "direction": "bidirectional",
+      "distance_km": 38.345,
+      "geometry": {
+        "type": "LineString",
+        "coordinates": [
+          [
+            74.9907764,
+            33.888325
+          ],
+          [
+            75.0330114,
+            33.859046
+          ],
+          [
+            75.0345562,
+            33.8576585
+          ],
+          [
+            75.0362766,
+            33.8543395
+          ],
+          [
+            75.0404744,
+            33.8382741
+          ],
+          [
+            75.0413468,
+            33.8363914
+          ],
+          [
+            75.0846938,
+            33.7766205
+          ],
+          [
+            75.1122013,
+            33.7300286
+          ],
+          [
+            75.1162335,
+            33.7198497
+          ],
+          [
+            75.1263321,
+            33.711498
+          ],
+          [
+            75.1283875,
+            33.7091956
+          ],
+          [
+            75.1290742,
+            33.7070885
+          ],
+          [
+            75.1284726,
+            33.7033514
+          ],
+          [
+            75.1285668,
+            33.7016408
+          ],
+          [
+            75.1418184,
+            33.6551576
+          ],
+          [
+            75.1412193,
+            33.6515892
+          ],
+          [
+            75.1362244,
+            33.6428673
+          ],
+          [
+            75.1358693,
+            33.6410131
+          ],
+          [
+            75.1360351,
+            33.639037
+          ],
+          [
+            75.1384893,
+            33.6295146
+          ],
+          [
+            75.1525522,
+            33.6101361
+          ],
+          [
+            75.1528977,
+            33.6081771
+          ],
+          [
+            75.1525248,
+            33.6065218
+          ],
+          [
+            75.1487248,
+            33.6013838
+          ],
+          [
+            75.1481479,
+            33.5999735
+          ],
+          [
+            75.1480493,
+            33.5980787
+          ],
+          [
+            75.14866,
+            33.5964003
+          ],
+          [
+            75.1496497,
+            33.5951219
+          ],
+          [
+            75.1553719,
+            33.5906608
+          ]
+        ]
+      },
+      "provenance": {
+        "source_name": "OpenStreetMap India PBF (chain_walk + TurnPolicy)",
+        "source_url": "https://download.geofabrik.de/asia/india.html",
+        "license": "ODbL-1.0",
+        "retrieved_at": "2026-07-01T00:00:00Z",
+        "confidence": "Curved OSM physical railway geometry extracted via edge-based chain walk"
+      }
+    },
+    {
+      "id": "section:ATPA-SMBR",
+      "from_code": "ATPA",
+      "to_code": "SMBR",
+      "gauge": "broad",
+      "direction": "bidirectional",
+      "distance_km": 84.973,
+      "geometry": {
+        "type": "LineString",
+        "coordinates": [
+          [
+            74.9907764,
+            33.888325
+          ],
+          [
+            75.0330114,
+            33.859046
+          ],
+          [
+            75.0345562,
+            33.8576585
+          ],
+          [
+            75.0362766,
+            33.8543395
+          ],
+          [
+            75.0404744,
+            33.8382741
+          ],
+          [
+            75.0413468,
+            33.8363914
+          ],
+          [
+            75.0846938,
+            33.7766205
+          ],
+          [
+            75.1122013,
+            33.7300286
+          ],
+          [
+            75.1162335,
+            33.7198497
+          ],
+          [
+            75.1263321,
+            33.711498
+          ],
+          [
+            75.1283875,
+            33.7091956
+          ],
+          [
+            75.1290742,
+            33.7070885
+          ],
+          [
+            75.1284726,
+            33.7033514
+          ],
+          [
+            75.1285668,
+            33.7016408
+          ],
+          [
+            75.1418184,
+            33.6551576
+          ],
+          [
+            75.1414271,
+            33.6520527
+          ],
+          [
+            75.1366976,
+            33.6439311
+          ],
+          [
+            75.1359571,
+            33.6418939
+          ],
+          [
+            75.1359665,
+            33.6393967
+          ],
+          [
+            75.1378711,
+            33.6311599
+          ],
+          [
+            75.1391691,
+            33.6284188
+          ],
+          [
+            75.1520455,
+            33.6111189
+          ],
+          [
+            75.1528755,
+            33.6090132
+          ],
+          [
+            75.1522643,
+            33.605996
+          ],
+          [
+            75.1483442,
+            33.6006045
+          ],
+          [
+            75.1480493,
+            33.5980787
+          ],
+          [
+            75.14866,
+            33.5964003
+          ],
+          [
+            75.1506909,
+            33.5942104
+          ],
+          [
+            75.1707842,
+            33.5781927
+          ],
+          [
+            75.1734346,
+            33.5769726
+          ],
+          [
+            75.177396,
+            33.5762556
+          ],
+          [
+            75.1796501,
+            33.5753296
+          ],
+          [
+            75.1885549,
+            33.5681051
+          ],
+          [
+            75.1960366,
+            33.5664899
+          ],
+          [
+            75.1978959,
+            33.5649449
+          ],
+          [
+            75.1987966,
+            33.5629759
+          ],
+          [
+            75.1938953,
+            33.4614944
+          ],
+          [
+            75.1934922,
+            33.4599216
+          ],
+          [
+            75.1873656,
+            33.4472745
+          ],
+          [
+            75.1866014,
+            33.4439158
+          ],
+          [
+            75.1868942,
+            33.4415435
+          ],
+          [
+            75.1877611,
+            33.4393551
+          ],
+          [
+            75.1936339,
+            33.4320279
+          ],
+          [
+            75.1946308,
+            33.4301623
+          ],
+          [
+            75.1958927,
+            33.4263527
+          ],
+          [
+            75.1955509,
+            33.4216419
+          ],
+          [
+            75.1974334,
+            33.4173334
+          ],
+          [
+            75.1977067,
+            33.4155597
+          ],
+          [
+            75.1970382,
+            33.413239
+          ],
+          [
+            75.1915944,
+            33.4056829
+          ],
+          [
+            75.1897635,
+            33.4018783
+          ],
+          [
+            75.1892752,
+            33.3987532
+          ],
+          [
+            75.1892385,
+            33.3863946
+          ],
+          [
+            75.1889435,
+            33.3845734
+          ],
+          [
+            75.187188,
+            33.3816381
+          ],
+          [
+            75.1841188,
+            33.3795405
+          ],
+          [
+            75.1805392,
+            33.3786955
+          ],
+          [
+            75.1769472,
+            33.3790449
+          ],
+          [
+            75.1742611,
+            33.3801821
+          ],
+          [
+            75.1424765,
+            33.3991561
+          ],
+          [
+            75.1408125,
+            33.399625
+          ],
+          [
+            75.1390344,
+            33.3995581
+          ],
+          [
+            75.137433,
+            33.3989689
+          ],
+          [
+            75.1362109,
+            33.3979628
+          ],
+          [
+            75.135368,
+            33.3961019
+          ],
+          [
+            75.1357189,
+            33.3940973
+          ],
+          [
+            75.1444425,
+            33.3820797
+          ],
+          [
+            75.1465434,
+            33.3773052
+          ],
+          [
+            75.1483326,
+            33.3757147
+          ],
+          [
+            75.1558615,
+            33.3717553
+          ],
+          [
+            75.1576057,
+            33.3699538
+          ],
+          [
+            75.1585654,
+            33.3680673
+          ],
+          [
+            75.1614211,
+            33.3279011
+          ],
+          [
+            75.1612518,
+            33.3252383
+          ],
+          [
+            75.1599734,
+            33.3220662
+          ],
+          [
+            75.1519908,
+            33.310288
+          ],
+          [
+            75.1484749,
+            33.3070264
+          ],
+          [
+            75.1444024,
+            33.3053141
+          ],
+          [
+            75.1395332,
+            33.3048714
+          ],
+          [
+            75.1352162,
+            33.3057746
+          ],
+          [
+            75.1295054,
+            33.3084204
+          ],
+          [
+            75.1273365,
+            33.3086687
+          ],
+          [
+            75.1253175,
+            33.3083754
+          ],
+          [
+            75.1233618,
+            33.3075212
+          ],
+          [
+            75.1219329,
+            33.3063169
+          ],
+          [
+            75.1184955,
+            33.3000517
+          ],
+          [
+            75.1169406,
+            33.2983934
+          ]
+        ]
+      },
+      "provenance": {
+        "source_name": "OpenStreetMap India PBF (chain_walk + TurnPolicy)",
+        "source_url": "https://download.geofabrik.de/asia/india.html",
+        "license": "ODbL-1.0",
+        "retrieved_at": "2026-07-01T00:00:00Z",
+        "confidence": "Curved OSM physical railway geometry extracted via edge-based chain walk"
+      }
+    },
+    {
+      "id": "section:BAHL-SMBR",
+      "from_code": "BAHL",
+      "to_code": "SMBR",
+      "gauge": "broad",
+      "direction": "bidirectional",
+      "distance_km": 28.739,
+      "geometry": {
+        "type": "LineString",
+        "coordinates": [
+          [
+            75.1884005,
+            33.4501874
+          ],
+          [
+            75.1867416,
+            33.4458556
+          ],
+          [
+            75.1868942,
+            33.4415435
+          ],
+          [
+            75.188066,
+            33.438855
+          ],
+          [
+            75.1936339,
+            33.4320279
+          ],
+          [
+            75.1946308,
+            33.4301623
+          ],
+          [
+            75.1958927,
+            33.4263527
+          ],
+          [
+            75.1955509,
+            33.4216419
+          ],
+          [
+            75.1974334,
+            33.4173334
+          ],
+          [
+            75.1977067,
+            33.4155597
+          ],
+          [
+            75.1970382,
+            33.413239
+          ],
+          [
+            75.1915944,
+            33.4056829
+          ],
+          [
+            75.1897635,
+            33.4018783
+          ],
+          [
+            75.1892752,
+            33.3987532
+          ],
+          [
+            75.1891809,
+            33.3856339
+          ],
+          [
+            75.1885916,
+            33.3836679
+          ],
+          [
+            75.187188,
+            33.3816381
+          ],
+          [
+            75.185147,
+            33.3800523
+          ],
+          [
+            75.1824999,
+            33.3789984
+          ],
+          [
+            75.1798544,
+            33.3786723
+          ],
+          [
+            75.1769472,
+            33.3790449
+          ],
+          [
+            75.1742611,
+            33.3801821
+          ],
+          [
+            75.1422849,
+            33.3992408
+          ],
+          [
+            75.1401233,
+            33.3996649
+          ],
+          [
+            75.1379878,
+            33.399241
+          ],
+          [
+            75.1362872,
+            33.3980509
+          ],
+          [
+            75.135417,
+            33.396381
+          ],
+          [
+            75.1358238,
+            33.393905
+          ],
+          [
+            75.1444425,
+            33.3820797
+          ],
+          [
+            75.146691,
+            33.377118
+          ],
+          [
+            75.1484102,
+            33.3756685
+          ],
+          [
+            75.1558615,
+            33.3717553
+          ],
+          [
+            75.1576057,
+            33.3699538
+          ],
+          [
+            75.1585654,
+            33.3680673
+          ],
+          [
+            75.1614485,
+            33.3273762
+          ],
+          [
+            75.1612518,
+            33.3252383
+          ],
+          [
+            75.1604798,
+            33.3229891
+          ],
+          [
+            75.1518012,
+            33.3100283
+          ],
+          [
+            75.1481691,
+            33.3068422
+          ],
+          [
+            75.1439612,
+            33.3052095
+          ],
+          [
+            75.1395332,
+            33.3048714
+          ],
+          [
+            75.1352162,
+            33.3057746
+          ],
+          [
+            75.1295054,
+            33.3084204
+          ],
+          [
+            75.1273365,
+            33.3086687
+          ],
+          [
+            75.1253175,
+            33.3083754
+          ],
+          [
+            75.1233618,
+            33.3075212
+          ],
+          [
+            75.1219329,
+            33.3063169
+          ],
+          [
+            75.1184955,
+            33.3000517
+          ],
+          [
+            75.1169406,
+            33.2983934
+          ]
+        ]
+      },
+      "provenance": {
+        "source_name": "OpenStreetMap India PBF (chain_walk + TurnPolicy)",
+        "source_url": "https://download.geofabrik.de/asia/india.html",
+        "license": "ODbL-1.0",
+        "retrieved_at": "2026-07-01T00:00:00Z",
+        "confidence": "Curved OSM physical railway geometry extracted via edge-based chain walk"
+      }
+    },
+    {
+      "id": "section:CNB-ETW",
+      "from_code": "CNB",
+      "to_code": "ETW",
+      "gauge": "broad",
+      "direction": "bidirectional",
+      "distance_km": 139.581,
+      "geometry": {
+        "type": "LineString",
+        "coordinates": [
+          [
+            80.3512896,
+            26.4540929
+          ],
+          [
+            80.3406163,
+            26.4523383
+          ],
+          [
+            80.3374653,
+            26.4512476
+          ],
+          [
+            80.3358561,
+            26.4511796
+          ],
+          [
+            80.3293813,
+            26.4525228
+          ],
+          [
+            79.9027892,
+            26.4856846
+          ],
+          [
+            79.8926201,
+            26.4872585
+          ],
+          [
+            79.8839201,
+            26.4902643
+          ],
+          [
+            79.7507368,
+            26.5479309
+          ],
+          [
+            79.5608943,
+            26.6292254
+          ],
+          [
+            79.3493923,
+            26.7274198
+          ],
+          [
+            79.3445933,
+            26.7293249
+          ],
+          [
+            79.339513,
+            26.7308923
+          ],
+          [
+            79.3319622,
+            26.7325446
+          ],
+          [
+            79.0398125,
+            26.7783172
+          ],
+          [
+            79.035269,
+            26.7794012
+          ],
+          [
+            79.0316601,
+            26.7807815
+          ],
+          [
+            79.0208639,
+            26.7871294
+          ]
+        ]
+      },
+      "provenance": {
+        "source_name": "OpenStreetMap India PBF (chain_walk + TurnPolicy)",
+        "source_url": "https://download.geofabrik.de/asia/india.html",
+        "license": "ODbL-1.0",
+        "retrieved_at": "2026-07-01T00:00:00Z",
+        "confidence": "Curved OSM physical railway geometry extracted via edge-based chain walk"
+      }
+    },
+    {
+      "id": "section:CNB-FTP",
+      "from_code": "CNB",
+      "to_code": "FTP",
+      "gauge": "broad",
+      "direction": "bidirectional",
+      "distance_km": 77.732,
+      "geometry": {
+        "type": "LineString",
+        "coordinates": [
+          [
+            80.3512896,
+            26.4540929
+          ],
+          [
+            80.3567166,
+            26.4559009
+          ],
+          [
+            80.3589405,
+            26.4559361
+          ],
+          [
+            80.3611268,
+            26.4548318
+          ],
+          [
+            80.3628752,
+            26.4520303
+          ],
+          [
+            80.3629323,
+            26.4500329
+          ],
+          [
+            80.3622316,
+            26.448275
+          ],
+          [
+            80.3571218,
+            26.4436672
+          ],
+          [
+            80.3555714,
+            26.4410502
+          ],
+          [
+            80.3548273,
+            26.4359704
+          ],
+          [
+            80.3552565,
+            26.4336743
+          ],
+          [
+            80.3562422,
+            26.4319498
+          ],
+          [
+            80.4409358,
+            26.3473072
+          ],
+          [
+            80.4443754,
+            26.3433221
+          ],
+          [
+            80.4475391,
+            26.3385655
+          ],
+          [
+            80.4497743,
+            26.3340064
+          ],
+          [
+            80.4947798,
+            26.2149528
+          ],
+          [
+            80.4981064,
+            26.2078858
+          ],
+          [
+            80.5024131,
+            26.2017143
+          ],
+          [
+            80.5082021,
+            26.1961319
+          ],
+          [
+            80.53048,
+            26.180216
+          ],
+          [
+            80.534908,
+            26.1764354
+          ],
+          [
+            80.5721583,
+            26.1281868
+          ],
+          [
+            80.5816169,
+            26.1154132
+          ],
+          [
+            80.5901473,
+            26.1057529
+          ],
+          [
+            80.7814978,
+            25.9291378
+          ],
+          [
+            80.78831,
+            25.9240302
+          ],
+          [
+            80.8016651,
+            25.9167524
+          ]
+        ]
+      },
+      "provenance": {
+        "source_name": "OpenStreetMap India PBF (chain_walk + TurnPolicy)",
+        "source_url": "https://download.geofabrik.de/asia/india.html",
+        "license": "ODbL-1.0",
+        "retrieved_at": "2026-07-01T00:00:00Z",
+        "confidence": "Curved OSM physical railway geometry extracted via edge-based chain walk"
+      }
+    },
+    {
+      "id": "section:CNB-PRYJ",
+      "from_code": "CNB",
+      "to_code": "PRYJ",
+      "gauge": "broad",
+      "direction": "bidirectional",
+      "distance_km": 194.541,
+      "geometry": {
+        "type": "LineString",
+        "coordinates": [
+          [
+            80.3512896,
+            26.4540929
+          ],
+          [
+            80.3567166,
+            26.4559009
+          ],
+          [
+            80.3589405,
+            26.4559361
+          ],
+          [
+            80.3611268,
+            26.4548318
+          ],
+          [
+            80.3628752,
+            26.4520303
+          ],
+          [
+            80.3629323,
+            26.4500329
+          ],
+          [
+            80.3622316,
+            26.448275
+          ],
+          [
+            80.3571218,
+            26.4436672
+          ],
+          [
+            80.3555714,
+            26.4410502
+          ],
+          [
+            80.3548273,
+            26.4359704
+          ],
+          [
+            80.3552565,
+            26.4336743
+          ],
+          [
+            80.3562422,
+            26.4319498
+          ],
+          [
+            80.440976,
+            26.3473399
+          ],
+          [
+            80.4449736,
+            26.3426043
+          ],
+          [
+            80.4475797,
+            26.3385869
+          ],
+          [
+            80.4498138,
+            26.3340158
+          ],
+          [
+            80.494818,
+            26.2149666
+          ],
+          [
+            80.4981622,
+            26.2079187
+          ],
+          [
+            80.5024632,
+            26.201765
+          ],
+          [
+            80.5082446,
+            26.1961455
+          ],
+          [
+            80.5268749,
+            26.1829675
+          ],
+          [
+            80.5349517,
+            26.1764514
+          ],
+          [
+            80.5843506,
+            26.1121144
+          ],
+          [
+            80.5881377,
+            26.1077809
+          ],
+          [
+            80.7796496,
+            25.9308784
+          ],
+          [
+            80.7863441,
+            25.9253652
+          ],
+          [
+            80.7956001,
+            25.9200701
+          ],
+          [
+            81.0731256,
+            25.7770803
+          ],
+          [
+            81.2759397,
+            25.6718858
+          ],
+          [
+            81.6961313,
+            25.4520254
+          ],
+          [
+            81.7035498,
+            25.4492734
+          ],
+          [
+            81.710893,
+            25.4477218
+          ],
+          [
+            81.7931378,
+            25.4399333
+          ],
+          [
+            81.7983628,
+            25.4405795
+          ],
+          [
+            81.8099644,
+            25.4455315
+          ],
+          [
+            81.8140061,
+            25.4466333
+          ],
+          [
+            81.8175213,
+            25.4467689
+          ],
+          [
+            81.8261612,
+            25.4454987
+          ]
+        ]
+      },
+      "provenance": {
+        "source_name": "OpenStreetMap India PBF (chain_walk + TurnPolicy)",
+        "source_url": "https://download.geofabrik.de/asia/india.html",
+        "license": "ODbL-1.0",
+        "retrieved_at": "2026-07-01T00:00:00Z",
+        "confidence": "Curved OSM physical railway geometry extracted via edge-based chain walk"
+      }
+    },
+    {
+      "id": "section:ETW-TDL",
+      "from_code": "ETW",
+      "to_code": "TDL",
+      "gauge": "broad",
+      "direction": "bidirectional",
+      "distance_km": 163.563,
+      "geometry": {
+        "type": "LineString",
+        "coordinates": [
+          [
+            79.0208639,
+            26.7871294
+          ],
+          [
+            78.9998618,
+            26.8007738
+          ],
+          [
+            78.9969413,
+            26.8013214
+          ],
+          [
+            78.9943776,
+            26.8001805
+          ],
+          [
+            78.9696836,
+            26.7784781
+          ],
+          [
+            78.96846,
+            26.777212
+          ],
+          [
+            78.9667654,
+            26.7744264
+          ],
+          [
+            78.9653221,
+            26.7693845
+          ],
+          [
+            78.9615777,
+            26.7396535
+          ],
+          [
+            78.9605749,
+            26.7365775
+          ],
+          [
+            78.959017,
+            26.7349351
+          ],
+          [
+            78.9448138,
+            26.7245807
+          ],
+          [
+            78.9428012,
+            26.7239761
+          ],
+          [
+            78.9411227,
+            26.7241302
+          ],
+          [
+            78.9342271,
+            26.7283721
+          ],
+          [
+            78.8981381,
+            26.7448899
+          ],
+          [
+            78.8607593,
+            26.7626089
+          ],
+          [
+            78.8341094,
+            26.7795092
+          ],
+          [
+            78.8311307,
+            26.7806485
+          ],
+          [
+            78.8183699,
+            26.7829176
+          ],
+          [
+            78.8139139,
+            26.7846491
+          ],
+          [
+            78.7726148,
+            26.8123912
+          ],
+          [
+            78.7646404,
+            26.8170898
+          ],
+          [
+            78.7413993,
+            26.8248901
+          ],
+          [
+            78.7197913,
+            26.834337
+          ],
+          [
+            78.7148527,
+            26.8350555
+          ],
+          [
+            78.7076971,
+            26.8350446
+          ],
+          [
+            78.6904149,
+            26.8360756
+          ],
+          [
+            78.6872377,
+            26.836681
+          ],
+          [
+            78.6833039,
+            26.8386537
+          ],
+          [
+            78.6696466,
+            26.8481424
+          ],
+          [
+            78.6044647,
+            26.8708798
+          ],
+          [
+            78.6017704,
+            26.8727328
+          ],
+          [
+            78.5999384,
+            26.8749483
+          ],
+          [
+            78.5875591,
+            26.9000738
+          ],
+          [
+            78.585309,
+            26.9030127
+          ],
+          [
+            78.5826945,
+            26.9051176
+          ],
+          [
+            78.5805917,
+            26.9062322
+          ],
+          [
+            78.575455,
+            26.9073502
+          ],
+          [
+            78.5516936,
+            26.908036
+          ],
+          [
+            78.5481442,
+            26.9076061
+          ],
+          [
+            78.543589,
+            26.905879
+          ],
+          [
+            78.5120791,
+            26.890095
+          ],
+          [
+            78.5075179,
+            26.8888998
+          ],
+          [
+            78.5017812,
+            26.8896966
+          ],
+          [
+            78.469044,
+            26.8970782
+          ],
+          [
+            78.4646661,
+            26.898541
+          ],
+          [
+            78.4539459,
+            26.9053872
+          ],
+          [
+            78.4133271,
+            26.9229401
+          ],
+          [
+            78.3649333,
+            26.9515672
+          ],
+          [
+            78.3627847,
+            26.9533664
+          ],
+          [
+            78.3613477,
+            26.9558981
+          ],
+          [
+            78.3609463,
+            26.9578496
+          ],
+          [
+            78.3611367,
+            26.96585
+          ],
+          [
+            78.3598343,
+            26.9687221
+          ],
+          [
+            78.3508036,
+            26.9764499
+          ],
+          [
+            78.3183034,
+            27.0095572
+          ],
+          [
+            78.3095953,
+            27.0149394
+          ],
+          [
+            78.26955,
+            27.0315955
+          ],
+          [
+            78.2640964,
+            27.0344679
+          ],
+          [
+            78.2619832,
+            27.0348801
+          ],
+          [
+            78.2599532,
+            27.0347599
+          ],
+          [
+            78.2486831,
+            27.0312796
+          ],
+          [
+            78.2456862,
+            27.0307826
+          ],
+          [
+            78.2101949,
+            27.0317023
+          ],
+          [
+            78.1815849,
+            27.024466
+          ],
+          [
+            78.1495294,
+            27.0195997
+          ],
+          [
+            78.1441556,
+            27.0192298
+          ],
+          [
+            78.1385588,
+            27.0203389
+          ],
+          [
+            78.1045437,
+            27.0349764
+          ],
+          [
+            78.1019344,
+            27.0356737
+          ],
+          [
+            78.0563137,
+            27.0410231
+          ],
+          [
+            78.0065856,
+            27.0407114
+          ],
+          [
+            78.0024833,
+            27.042168
+          ],
+          [
+            77.9860078,
+            27.0529415
+          ],
+          [
+            77.9828813,
+            27.0538343
+          ],
+          [
+            77.9724626,
+            27.0548494
+          ],
+          [
+            77.9699311,
+            27.0556076
+          ],
+          [
+            77.9679856,
+            27.0571364
+          ],
+          [
+            77.9659981,
+            27.0607805
+          ],
+          [
+            77.9655176,
+            27.0629115
+          ],
+          [
+            77.9658123,
+            27.0661665
+          ],
+          [
+            77.9879224,
+            27.1485463
+          ],
+          [
+            77.9894744,
+            27.1551389
+          ],
+          [
+            77.9913658,
+            27.168663
+          ],
+          [
+            77.9919721,
+            27.169987
+          ],
+          [
+            77.9929925,
+            27.1709172
+          ],
+          [
+            78.0039877,
+            27.1746293
+          ],
+          [
+            78.0061073,
+            27.1759366
+          ],
+          [
+            78.0086828,
+            27.1765977
+          ],
+          [
+            78.0148663,
+            27.1797162
+          ],
+          [
+            78.0200618,
+            27.18363
+          ],
+          [
+            78.0321,
+            27.1849394
+          ],
+          [
+            78.0333914,
+            27.1859058
+          ],
+          [
+            78.0372714,
+            27.1906707
+          ],
+          [
+            78.0412544,
+            27.193278
+          ],
+          [
+            78.0796275,
+            27.2102584
+          ],
+          [
+            78.0941757,
+            27.2162162
+          ],
+          [
+            78.1006537,
+            27.2177238
+          ],
+          [
+            78.1630238,
+            27.2280989
+          ],
+          [
+            78.1730636,
+            27.2285573
+          ],
+          [
+            78.1834874,
+            27.2270004
+          ],
+          [
+            78.1880108,
+            27.2256062
+          ],
+          [
+            78.2056208,
+            27.2187877
+          ],
+          [
+            78.2148709,
+            27.2174867
+          ],
+          [
+            78.2191586,
+            27.216069
+          ],
+          [
+            78.2281038,
+            27.2102298
+          ],
+          [
+            78.2327945,
+            27.2085193
+          ]
+        ]
+      },
+      "provenance": {
+        "source_name": "OpenStreetMap India PBF (chain_walk + TurnPolicy)",
+        "source_url": "https://download.geofabrik.de/asia/india.html",
+        "license": "ODbL-1.0",
+        "retrieved_at": "2026-07-01T00:00:00Z",
+        "confidence": "Curved OSM physical railway geometry extracted via edge-based chain walk"
+      }
+    },
+    {
+      "id": "section:FTP-PRYJ",
+      "from_code": "FTP",
+      "to_code": "PRYJ",
+      "gauge": "broad",
+      "direction": "bidirectional",
+      "distance_km": 116.813,
+      "geometry": {
+        "type": "LineString",
+        "coordinates": [
+          [
+            80.8016651,
+            25.9167524
+          ],
+          [
+            80.920133,
+            25.8560759
+          ],
+          [
+            81.2601641,
+            25.6800907
+          ],
+          [
+            81.5043567,
+            25.5526428
+          ],
+          [
+            81.6961313,
+            25.4520254
+          ],
+          [
+            81.7035498,
+            25.4492734
+          ],
+          [
+            81.710893,
+            25.4477218
+          ],
+          [
+            81.7931378,
+            25.4399333
+          ],
+          [
+            81.7983628,
+            25.4405795
+          ],
+          [
+            81.8099644,
+            25.4455315
+          ],
+          [
+            81.8140061,
+            25.4466333
+          ],
+          [
+            81.8175213,
+            25.4467689
+          ],
+          [
+            81.8261612,
+            25.4454987
+          ]
+        ]
+      },
+      "provenance": {
+        "source_name": "OpenStreetMap India PBF (chain_walk + TurnPolicy)",
+        "source_url": "https://download.geofabrik.de/asia/india.html",
+        "license": "ODbL-1.0",
+        "retrieved_at": "2026-07-01T00:00:00Z",
+        "confidence": "Curved OSM physical railway geometry extracted via edge-based chain walk"
+      }
+    },
+    {
+      "id": "section:GZB-TDL",
+      "from_code": "GZB",
+      "to_code": "TDL",
+      "gauge": "broad",
+      "direction": "bidirectional",
+      "distance_km": 184.18,
+      "geometry": {
+        "type": "LineString",
+        "coordinates": [
+          [
+            77.4280481,
+            28.6524212
+          ],
+          [
+            77.4389133,
+            28.6446399
+          ],
+          [
+            77.4619943,
+            28.6264071
+          ],
+          [
+            77.4648875,
+            28.6235699
+          ],
+          [
+            77.6053823,
+            28.458845
+          ],
+          [
+            77.7234469,
+            28.3196775
+          ],
+          [
+            78.0243292,
+            27.9628622
+          ],
+          [
+            78.0305296,
+            27.955097
+          ],
+          [
+            78.0866322,
+            27.8710039
+          ],
+          [
+            78.0905813,
+            27.8645343
+          ],
+          [
+            78.0920821,
+            27.8613342
+          ],
+          [
+            78.0936952,
+            27.8563127
+          ],
+          [
+            78.0970673,
+            27.8389031
+          ],
+          [
+            78.2100928,
+            27.2305609
+          ],
+          [
+            78.2127704,
+            27.2233575
+          ],
+          [
+            78.2151584,
+            27.2197972
+          ],
+          [
+            78.2178173,
+            27.2167851
+          ],
+          [
+            78.2251665,
+            27.2116735
+          ],
+          [
+            78.2286367,
+            27.209846
+          ],
+          [
+            78.2327945,
+            27.2085193
+          ]
+        ]
+      },
+      "provenance": {
+        "source_name": "OpenStreetMap India PBF (chain_walk + TurnPolicy)",
+        "source_url": "https://download.geofabrik.de/asia/india.html",
+        "license": "ODbL-1.0",
+        "retrieved_at": "2026-07-01T00:00:00Z",
+        "confidence": "Curved OSM physical railway geometry extracted via edge-based chain walk"
+      }
+    },
+    {
+      "id": "section:NDLS-CSB",
+      "from_code": "NDLS",
+      "to_code": "CSB",
+      "gauge": "broad",
+      "direction": "bidirectional",
+      "distance_km": 1.168,
+      "geometry": {
+        "type": "LineString",
+        "coordinates": [
+          [
+            77.2212277,
+            28.6416983
+          ],
+          [
+            77.2214975,
+            28.6382168
+          ],
+          [
+            77.2224666,
+            28.6363729
+          ],
+          [
+            77.2240111,
+            28.6348286
+          ],
+          [
+            77.2269003,
+            28.6334189
+          ]
+        ]
+      },
+      "provenance": {
+        "source_name": "OpenStreetMap India PBF (chain_walk + TurnPolicy)",
+        "source_url": "https://download.geofabrik.de/asia/india.html",
+        "license": "ODbL-1.0",
+        "retrieved_at": "2026-07-01T00:00:00Z",
+        "confidence": "Curved OSM physical railway geometry extracted via edge-based chain walk"
+      }
+    },
+    {
+      "id": "section:QG-SINA",
+      "from_code": "QG",
+      "to_code": "SINA",
+      "gauge": "broad",
+      "direction": "bidirectional",
+      "distance_km": 60.644,
+      "geometry": {
+        "type": "LineString",
+        "coordinates": [
+          [
+            75.1553719,
+            33.5906608
+          ],
+          [
+            75.1496497,
+            33.5951219
+          ],
+          [
+            75.14866,
+            33.5964003
+          ],
+          [
+            75.1480493,
+            33.5980787
+          ],
+          [
+            75.1481479,
+            33.5999735
+          ],
+          [
+            75.1487248,
+            33.6013838
+          ],
+          [
+            75.1525248,
+            33.6065218
+          ],
+          [
+            75.1528977,
+            33.6081771
+          ],
+          [
+            75.1525522,
+            33.6101361
+          ],
+          [
+            75.1384893,
+            33.6295146
+          ],
+          [
+            75.1360351,
+            33.639037
+          ],
+          [
+            75.1358693,
+            33.6410131
+          ],
+          [
+            75.1362244,
+            33.6428673
+          ],
+          [
+            75.1412193,
+            33.6515892
+          ],
+          [
+            75.1418184,
+            33.6551576
+          ],
+          [
+            75.1285668,
+            33.7016408
+          ],
+          [
+            75.1284726,
+            33.7033514
+          ],
+          [
+            75.1290742,
+            33.7070885
+          ],
+          [
+            75.1283875,
+            33.7091956
+          ],
+          [
+            75.1263321,
+            33.711498
+          ],
+          [
+            75.1162335,
+            33.7198497
+          ],
+          [
+            75.1122013,
+            33.7300286
+          ],
+          [
+            75.0846938,
+            33.7766205
+          ],
+          [
+            75.0413468,
+            33.8363914
+          ],
+          [
+            75.0404744,
+            33.8382741
+          ],
+          [
+            75.0362766,
+            33.8543395
+          ],
+          [
+            75.0352366,
+            33.8567674
+          ],
+          [
+            75.0330114,
+            33.859046
+          ],
+          [
+            74.9772528,
+            33.8981703
+          ],
+          [
+            74.9759162,
+            33.8999086
+          ],
+          [
+            74.9634894,
+            33.9230314
+          ],
+          [
+            74.9618623,
+            33.9250343
+          ],
+          [
+            74.9592849,
+            33.9266938
+          ],
+          [
+            74.9242178,
+            33.9432158
+          ],
+          [
+            74.9214506,
+            33.9448526
+          ],
+          [
+            74.9188996,
+            33.9470885
+          ],
+          [
+            74.8961317,
+            33.9716782
+          ],
+          [
+            74.8948104,
+            33.9738707
+          ],
+          [
+            74.8943575,
+            33.9761544
+          ],
+          [
+            74.8947825,
+            34.0069722
+          ],
+          [
+            74.8932189,
+            34.0118155
+          ],
+          [
+            74.8913015,
+            34.0145769
+          ],
+          [
+            74.8895031,
+            34.0163566
+          ],
+          [
+            74.8849902,
+            34.0192279
+          ],
+          [
+            74.8797572,
+            34.0208597
+          ],
+          [
+            74.8657756,
+            34.0231227
+          ],
+          [
+            74.8472917,
+            34.0236781
+          ]
+        ]
+      },
+      "provenance": {
+        "source_name": "OpenStreetMap India PBF (chain_walk + TurnPolicy)",
+        "source_url": "https://download.geofabrik.de/asia/india.html",
+        "license": "ODbL-1.0",
+        "retrieved_at": "2026-07-01T00:00:00Z",
+        "confidence": "Curved OSM physical railway geometry extracted via edge-based chain walk"
+      }
+    },
+    {
+      "id": "section:REAI-SMBR",
+      "from_code": "REAI",
+      "to_code": "SMBR",
+      "gauge": "broad",
+      "direction": "bidirectional",
+      "distance_km": 64.368,
+      "geometry": {
+        "type": "LineString",
+        "coordinates": [
+          [
+            74.8761316,
+            33.0912493
+          ],
+          [
+            74.8746636,
+            33.0935113
+          ],
+          [
+            74.8740049,
+            33.0953625
+          ],
+          [
+            74.873898,
+            33.0973904
+          ],
+          [
+            74.8744365,
+            33.0994697
+          ],
+          [
+            74.8948947,
+            33.1322622
+          ],
+          [
+            74.8959259,
+            33.1346835
+          ],
+          [
+            74.8962729,
+            33.1373445
+          ],
+          [
+            74.8952431,
+            33.1415466
+          ],
+          [
+            74.8924631,
+            33.1450741
+          ],
+          [
+            74.876326,
+            33.1546417
+          ],
+          [
+            74.8747221,
+            33.1560619
+          ],
+          [
+            74.8737829,
+            33.1578456
+          ],
+          [
+            74.8736126,
+            33.1597931
+          ],
+          [
+            74.8742056,
+            33.1616257
+          ],
+          [
+            74.8755157,
+            33.1632255
+          ],
+          [
+            74.8777041,
+            33.1644904
+          ],
+          [
+            74.8862976,
+            33.1675084
+          ],
+          [
+            74.8883471,
+            33.1678464
+          ],
+          [
+            74.8916918,
+            33.1672575
+          ],
+          [
+            74.8960215,
+            33.1646124
+          ],
+          [
+            74.89793,
+            33.1639301
+          ],
+          [
+            74.9007183,
+            33.1638151
+          ],
+          [
+            74.9033168,
+            33.164625
+          ],
+          [
+            74.9054478,
+            33.1663779
+          ],
+          [
+            74.9065284,
+            33.1689539
+          ],
+          [
+            74.9063765,
+            33.170859
+          ],
+          [
+            74.9046131,
+            33.1754052
+          ],
+          [
+            74.9047528,
+            33.1774618
+          ],
+          [
+            74.9055104,
+            33.1792175
+          ],
+          [
+            74.9071371,
+            33.1810068
+          ],
+          [
+            74.9096406,
+            33.1825611
+          ],
+          [
+            74.9124622,
+            33.183586
+          ],
+          [
+            74.9157598,
+            33.1840662
+          ],
+          [
+            74.9209185,
+            33.1834374
+          ],
+          [
+            74.9618876,
+            33.1701257
+          ],
+          [
+            74.9650415,
+            33.1694931
+          ],
+          [
+            74.9682948,
+            33.1695079
+          ],
+          [
+            74.9714327,
+            33.170161
+          ],
+          [
+            74.9995035,
+            33.1809796
+          ],
+          [
+            75.0022759,
+            33.1815503
+          ],
+          [
+            75.0059285,
+            33.1807927
+          ],
+          [
+            75.0131069,
+            33.1755153
+          ],
+          [
+            75.0161881,
+            33.1741905
+          ],
+          [
+            75.0433295,
+            33.1694761
+          ],
+          [
+            75.0458407,
+            33.169558
+          ],
+          [
+            75.0482348,
+            33.1704323
+          ],
+          [
+            75.0506475,
+            33.1728788
+          ],
+          [
+            75.051186,
+            33.1758064
+          ],
+          [
+            75.0448964,
+            33.1947014
+          ],
+          [
+            75.0431921,
+            33.196851
+          ],
+          [
+            75.0293234,
+            33.206618
+          ],
+          [
+            75.0284013,
+            33.2082502
+          ],
+          [
+            75.0281356,
+            33.210107
+          ],
+          [
+            75.0285847,
+            33.211905
+          ],
+          [
+            75.0297132,
+            33.2135135
+          ],
+          [
+            75.031581,
+            33.2148226
+          ],
+          [
+            75.0339202,
+            33.2155067
+          ],
+          [
+            75.1032156,
+            33.2228723
+          ],
+          [
+            75.1074975,
+            33.2247683
+          ],
+          [
+            75.1107206,
+            33.2278461
+          ],
+          [
+            75.112407,
+            33.2316621
+          ],
+          [
+            75.1123692,
+            33.2356794
+          ],
+          [
+            75.1111963,
+            33.2385916
+          ],
+          [
+            75.1090875,
+            33.2411618
+          ],
+          [
+            75.1062776,
+            33.2431157
+          ],
+          [
+            75.102959,
+            33.2443594
+          ],
+          [
+            75.0990648,
+            33.2448134
+          ],
+          [
+            75.0784056,
+            33.2441589
+          ],
+          [
+            75.0749252,
+            33.2450621
+          ],
+          [
+            75.072763,
+            33.2469201
+          ],
+          [
+            75.0666436,
+            33.256597
+          ],
+          [
+            75.0588225,
+            33.2648386
+          ],
+          [
+            75.0558807,
+            33.2661169
+          ],
+          [
+            75.0428983,
+            33.2680854
+          ],
+          [
+            75.0409869,
+            33.2690428
+          ],
+          [
+            75.0346971,
+            33.2739425
+          ],
+          [
+            75.0258302,
+            33.2759873
+          ],
+          [
+            75.0239949,
+            33.2773676
+          ],
+          [
+            75.0228778,
+            33.2791678
+          ],
+          [
+            75.0225825,
+            33.2811858
+          ],
+          [
+            75.0231631,
+            33.283187
+          ],
+          [
+            75.0241735,
+            33.2845382
+          ],
+          [
+            75.0256393,
+            33.2856311
+          ],
+          [
+            75.0514044,
+            33.2992993
+          ],
+          [
+            75.0536457,
+            33.3000241
+          ],
+          [
+            75.0563848,
+            33.3000037
+          ],
+          [
+            75.0588271,
+            33.2991263
+          ],
+          [
+            75.0776667,
+            33.2850924
+          ],
+          [
+            75.0797813,
+            33.2841122
+          ],
+          [
+            75.0819384,
+            33.2838006
+          ],
+          [
+            75.0853457,
+            33.2845017
+          ],
+          [
+            75.1169406,
+            33.2983934
+          ]
+        ]
+      },
+      "provenance": {
+        "source_name": "OpenStreetMap India PBF (chain_walk + TurnPolicy)",
+        "source_url": "https://download.geofabrik.de/asia/india.html",
+        "license": "ODbL-1.0",
+        "retrieved_at": "2026-07-01T00:00:00Z",
+        "confidence": "Curved OSM physical railway geometry extracted via edge-based chain walk"
+      }
+    },
+    {
+      "id": "section:REAI-SVDK",
+      "from_code": "REAI",
+      "to_code": "SVDK",
+      "gauge": "broad",
+      "direction": "bidirectional",
+      "distance_km": 18.342,
+      "geometry": {
+        "type": "LineString",
+        "coordinates": [
+          [
+            74.8761316,
+            33.0912493
+          ],
+          [
+            74.8811057,
+            33.0842662
+          ],
+          [
+            74.8834669,
+            33.0826542
+          ],
+          [
+            74.8862188,
+            33.0817555
+          ],
+          [
+            74.8888316,
+            33.081576
+          ],
+          [
+            74.8915093,
+            33.0820223
+          ],
+          [
+            74.8988334,
+            33.0854162
+          ],
+          [
+            74.901158,
+            33.0861035
+          ],
+          [
+            74.9042581,
+            33.0862327
+          ],
+          [
+            74.9072061,
+            33.0855465
+          ],
+          [
+            74.9101474,
+            33.0837938
+          ],
+          [
+            74.9182146,
+            33.0765251
+          ],
+          [
+            74.9197283,
+            33.0745785
+          ],
+          [
+            74.9205814,
+            33.071911
+          ],
+          [
+            74.9203445,
+            33.0692614
+          ],
+          [
+            74.9122365,
+            33.0482805
+          ],
+          [
+            74.9123981,
+            33.0459839
+          ],
+          [
+            74.9168758,
+            33.0292389
+          ],
+          [
+            74.9165635,
+            33.0269482
+          ],
+          [
+            74.9136237,
+            33.0186963
+          ],
+          [
+            74.9134952,
+            33.0158297
+          ],
+          [
+            74.9180718,
+            33.0038355
+          ],
+          [
+            74.9203187,
+            33.0024209
+          ],
+          [
+            74.9241798,
+            33.0020838
+          ],
+          [
+            74.9257469,
+            33.0015902
+          ],
+          [
+            74.92721,
+            33.0004161
+          ],
+          [
+            74.9279277,
+            32.9988531
+          ],
+          [
+            74.9278994,
+            32.997564
+          ],
+          [
+            74.9265744,
+            32.9929189
+          ],
+          [
+            74.9195791,
+            32.9855341
+          ],
+          [
+            74.9192276,
+            32.9837171
+          ],
+          [
+            74.9198632,
+            32.9818836
+          ],
+          [
+            74.9218658,
+            32.9802207
+          ],
+          [
+            74.9246065,
+            32.9797093
+          ],
+          [
+            74.9355589,
+            32.9826641
+          ]
+        ]
+      },
+      "provenance": {
+        "source_name": "OpenStreetMap India PBF (chain_walk + TurnPolicy)",
+        "source_url": "https://download.geofabrik.de/asia/india.html",
+        "license": "ODbL-1.0",
+        "retrieved_at": "2026-07-01T00:00:00Z",
+        "confidence": "Curved OSM physical railway geometry extracted via edge-based chain walk"
+      }
+    },
+    {
+      "id": "section:SINA-SMBR",
+      "from_code": "SINA",
+      "to_code": "SMBR",
+      "gauge": "broad",
+      "direction": "bidirectional",
+      "distance_km": 107.272,
+      "geometry": {
+        "type": "LineString",
+        "coordinates": [
+          [
+            74.8472917,
+            34.0236781
+          ],
+          [
+            74.8657756,
+            34.0231227
+          ],
+          [
+            74.8797572,
+            34.0208597
+          ],
+          [
+            74.8849902,
+            34.0192279
+          ],
+          [
+            74.8895031,
+            34.0163566
+          ],
+          [
+            74.8929081,
+            34.0123559
+          ],
+          [
+            74.8939545,
+            34.0102258
+          ],
+          [
+            74.8947265,
+            34.0073441
+          ],
+          [
+            74.8943714,
+            33.9758218
+          ],
+          [
+            74.8949616,
+            33.9735157
+          ],
+          [
+            74.8965065,
+            33.9712681
+          ],
+          [
+            74.9188996,
+            33.9470885
+          ],
+          [
+            74.9214506,
+            33.9448526
+          ],
+          [
+            74.9242178,
+            33.9432158
+          ],
+          [
+            74.9592849,
+            33.9266938
+          ],
+          [
+            74.9618623,
+            33.9250343
+          ],
+          [
+            74.9634894,
+            33.9230314
+          ],
+          [
+            74.9759162,
+            33.8999086
+          ],
+          [
+            74.9772528,
+            33.8981703
+          ],
+          [
+            75.0345562,
+            33.8576585
+          ],
+          [
+            75.0362766,
+            33.8543395
+          ],
+          [
+            75.0404744,
+            33.8382741
+          ],
+          [
+            75.0413468,
+            33.8363914
+          ],
+          [
+            75.0846938,
+            33.7766205
+          ],
+          [
+            75.1122013,
+            33.7300286
+          ],
+          [
+            75.1162335,
+            33.7198497
+          ],
+          [
+            75.1263321,
+            33.711498
+          ],
+          [
+            75.1286445,
+            33.7086077
+          ],
+          [
+            75.1290742,
+            33.7070885
+          ],
+          [
+            75.1284726,
+            33.7033514
+          ],
+          [
+            75.1285668,
+            33.7016408
+          ],
+          [
+            75.1418184,
+            33.6551576
+          ],
+          [
+            75.1414271,
+            33.6520527
+          ],
+          [
+            75.1366976,
+            33.6439311
+          ],
+          [
+            75.1359571,
+            33.6418939
+          ],
+          [
+            75.1359665,
+            33.6393967
+          ],
+          [
+            75.1378711,
+            33.6311599
+          ],
+          [
+            75.1391691,
+            33.6284188
+          ],
+          [
+            75.1520455,
+            33.6111189
+          ],
+          [
+            75.1528755,
+            33.6090132
+          ],
+          [
+            75.1522643,
+            33.605996
+          ],
+          [
+            75.1483442,
+            33.6006045
+          ],
+          [
+            75.1480493,
+            33.5980787
+          ],
+          [
+            75.14866,
+            33.5964003
+          ],
+          [
+            75.1506909,
+            33.5942104
+          ],
+          [
+            75.1707842,
+            33.5781927
+          ],
+          [
+            75.1734346,
+            33.5769726
+          ],
+          [
+            75.179206,
+            33.5755735
+          ],
+          [
+            75.1878728,
+            33.5684611
+          ],
+          [
+            75.189697,
+            33.5677102
+          ],
+          [
+            75.1956327,
+            33.5666855
+          ],
+          [
+            75.1974167,
+            33.5655048
+          ],
+          [
+            75.1985503,
+            33.5638195
+          ],
+          [
+            75.1988693,
+            33.5618246
+          ],
+          [
+            75.1938953,
+            33.4614944
+          ],
+          [
+            75.1934922,
+            33.4599216
+          ],
+          [
+            75.1873656,
+            33.4472745
+          ],
+          [
+            75.1866014,
+            33.4439158
+          ],
+          [
+            75.1868942,
+            33.4415435
+          ],
+          [
+            75.1877611,
+            33.4393551
+          ],
+          [
+            75.1936339,
+            33.4320279
+          ],
+          [
+            75.1946308,
+            33.4301623
+          ],
+          [
+            75.1958927,
+            33.4263527
+          ],
+          [
+            75.1955509,
+            33.4216419
+          ],
+          [
+            75.1974334,
+            33.4173334
+          ],
+          [
+            75.1977067,
+            33.4155597
+          ],
+          [
+            75.1970382,
+            33.413239
+          ],
+          [
+            75.1915944,
+            33.4056829
+          ],
+          [
+            75.1897635,
+            33.4018783
+          ],
+          [
+            75.1892752,
+            33.3987532
+          ],
+          [
+            75.1892385,
+            33.3863946
+          ],
+          [
+            75.1889435,
+            33.3845734
+          ],
+          [
+            75.187188,
+            33.3816381
+          ],
+          [
+            75.1841188,
+            33.3795405
+          ],
+          [
+            75.1805392,
+            33.3786955
+          ],
+          [
+            75.1769472,
+            33.3790449
+          ],
+          [
+            75.1742611,
+            33.3801821
+          ],
+          [
+            75.1424765,
+            33.3991561
+          ],
+          [
+            75.1408125,
+            33.399625
+          ],
+          [
+            75.1390344,
+            33.3995581
+          ],
+          [
+            75.137433,
+            33.3989689
+          ],
+          [
+            75.1362109,
+            33.3979628
+          ],
+          [
+            75.135368,
+            33.3961019
+          ],
+          [
+            75.1357189,
+            33.3940973
+          ],
+          [
+            75.1444425,
+            33.3820797
+          ],
+          [
+            75.1465434,
+            33.3773052
+          ],
+          [
+            75.1483326,
+            33.3757147
+          ],
+          [
+            75.1558615,
+            33.3717553
+          ],
+          [
+            75.1576057,
+            33.3699538
+          ],
+          [
+            75.1585654,
+            33.3680673
+          ],
+          [
+            75.1614211,
+            33.3279011
+          ],
+          [
+            75.1612518,
+            33.3252383
+          ],
+          [
+            75.1599734,
+            33.3220662
+          ],
+          [
+            75.1519908,
+            33.310288
+          ],
+          [
+            75.1484749,
+            33.3070264
+          ],
+          [
+            75.1444024,
+            33.3053141
+          ],
+          [
+            75.1395332,
+            33.3048714
+          ],
+          [
+            75.1352162,
+            33.3057746
+          ],
+          [
+            75.1295054,
+            33.3084204
+          ],
+          [
+            75.1273365,
+            33.3086687
+          ],
+          [
+            75.1253175,
+            33.3083754
+          ],
+          [
+            75.1233618,
+            33.3075212
+          ],
+          [
+            75.1219329,
+            33.3063169
+          ],
+          [
+            75.1184955,
+            33.3000517
+          ],
+          [
+            75.1169406,
+            33.2983934
+          ]
+        ]
+      },
+      "provenance": {
+        "source_name": "OpenStreetMap India PBF (chain_walk + TurnPolicy)",
+        "source_url": "https://download.geofabrik.de/asia/india.html",
+        "license": "ODbL-1.0",
+        "retrieved_at": "2026-07-01T00:00:00Z",
+        "confidence": "Curved OSM physical railway geometry extracted via edge-based chain walk"
+      }
+    },
+    {
+      "id": "section:SMBR-SVDK",
+      "from_code": "SMBR",
+      "to_code": "SVDK",
+      "gauge": "broad",
+      "direction": "bidirectional",
+      "distance_km": 82.71,
+      "geometry": {
+        "type": "LineString",
+        "coordinates": [
+          [
+            75.1169406,
+            33.2983934
+          ],
+          [
+            75.0853457,
+            33.2845017
+          ],
+          [
+            75.0819384,
+            33.2838006
+          ],
+          [
+            75.0797813,
+            33.2841122
+          ],
+          [
+            75.0776667,
+            33.2850924
+          ],
+          [
+            75.0588271,
+            33.2991263
+          ],
+          [
+            75.0563848,
+            33.3000037
+          ],
+          [
+            75.0536457,
+            33.3000241
+          ],
+          [
+            75.0514044,
+            33.2992993
+          ],
+          [
+            75.0256393,
+            33.2856311
+          ],
+          [
+            75.0241735,
+            33.2845382
+          ],
+          [
+            75.0231631,
+            33.283187
+          ],
+          [
+            75.0225825,
+            33.2811858
+          ],
+          [
+            75.0228778,
+            33.2791678
+          ],
+          [
+            75.0239949,
+            33.2773676
+          ],
+          [
+            75.0258302,
+            33.2759873
+          ],
+          [
+            75.0346971,
+            33.2739425
+          ],
+          [
+            75.0409869,
+            33.2690428
+          ],
+          [
+            75.0428983,
+            33.2680854
+          ],
+          [
+            75.0558807,
+            33.2661169
+          ],
+          [
+            75.0588225,
+            33.2648386
+          ],
+          [
+            75.0666436,
+            33.256597
+          ],
+          [
+            75.072763,
+            33.2469201
+          ],
+          [
+            75.0749252,
+            33.2450621
+          ],
+          [
+            75.0784056,
+            33.2441589
+          ],
+          [
+            75.0990648,
+            33.2448134
+          ],
+          [
+            75.102959,
+            33.2443594
+          ],
+          [
+            75.1062776,
+            33.2431157
+          ],
+          [
+            75.1090875,
+            33.2411618
+          ],
+          [
+            75.1111963,
+            33.2385916
+          ],
+          [
+            75.1123692,
+            33.2356794
+          ],
+          [
+            75.112407,
+            33.2316621
+          ],
+          [
+            75.1107206,
+            33.2278461
+          ],
+          [
+            75.1074975,
+            33.2247683
+          ],
+          [
+            75.1032156,
+            33.2228723
+          ],
+          [
+            75.0339202,
+            33.2155067
+          ],
+          [
+            75.031581,
+            33.2148226
+          ],
+          [
+            75.0297132,
+            33.2135135
+          ],
+          [
+            75.0285847,
+            33.211905
+          ],
+          [
+            75.0281356,
+            33.210107
+          ],
+          [
+            75.0284013,
+            33.2082502
+          ],
+          [
+            75.0293234,
+            33.206618
+          ],
+          [
+            75.0431921,
+            33.196851
+          ],
+          [
+            75.0448964,
+            33.1947014
+          ],
+          [
+            75.051186,
+            33.1758064
+          ],
+          [
+            75.0506475,
+            33.1728788
+          ],
+          [
+            75.0482348,
+            33.1704323
+          ],
+          [
+            75.0458407,
+            33.169558
+          ],
+          [
+            75.0433295,
+            33.1694761
+          ],
+          [
+            75.0161881,
+            33.1741905
+          ],
+          [
+            75.0131069,
+            33.1755153
+          ],
+          [
+            75.0059285,
+            33.1807927
+          ],
+          [
+            75.0022759,
+            33.1815503
+          ],
+          [
+            74.9995035,
+            33.1809796
+          ],
+          [
+            74.9714327,
+            33.170161
+          ],
+          [
+            74.9682948,
+            33.1695079
+          ],
+          [
+            74.9650415,
+            33.1694931
+          ],
+          [
+            74.9618876,
+            33.1701257
+          ],
+          [
+            74.9209185,
+            33.1834374
+          ],
+          [
+            74.9154549,
+            33.1840509
+          ],
+          [
+            74.9124622,
+            33.183586
+          ],
+          [
+            74.9096406,
+            33.1825611
+          ],
+          [
+            74.9071371,
+            33.1810068
+          ],
+          [
+            74.9055104,
+            33.1792175
+          ],
+          [
+            74.9047528,
+            33.1774618
+          ],
+          [
+            74.9046131,
+            33.1754052
+          ],
+          [
+            74.9063765,
+            33.170859
+          ],
+          [
+            74.9065284,
+            33.1689539
+          ],
+          [
+            74.9054478,
+            33.1663779
+          ],
+          [
+            74.9033168,
+            33.164625
+          ],
+          [
+            74.9007183,
+            33.1638151
+          ],
+          [
+            74.89793,
+            33.1639301
+          ],
+          [
+            74.8960215,
+            33.1646124
+          ],
+          [
+            74.891464,
+            33.1673471
+          ],
+          [
+            74.8879949,
+            33.1678263
+          ],
+          [
+            74.8772299,
+            33.1643
+          ],
+          [
+            74.8755157,
+            33.1632255
+          ],
+          [
+            74.8742477,
+            33.161701
+          ],
+          [
+            74.8736841,
+            33.1602287
+          ],
+          [
+            74.8736141,
+            33.158658
+          ],
+          [
+            74.8749749,
+            33.1557641
+          ],
+          [
+            74.8763961,
+            33.1545984
+          ],
+          [
+            74.8924631,
+            33.1450741
+          ],
+          [
+            74.8953147,
+            33.1413996
+          ],
+          [
+            74.8962736,
+            33.1372026
+          ],
+          [
+            74.8959259,
+            33.1346835
+          ],
+          [
+            74.8948947,
+            33.1322622
+          ],
+          [
+            74.8746761,
+            33.0999735
+          ],
+          [
+            74.8738831,
+            33.0972153
+          ],
+          [
+            74.8742627,
+            33.0944352
+          ],
+          [
+            74.8751228,
+            33.0926511
+          ],
+          [
+            74.8803279,
+            33.0851005
+          ],
+          [
+            74.8819444,
+            33.0835697
+          ],
+          [
+            74.8838638,
+            33.0824718
+          ],
+          [
+            74.8869247,
+            33.0816474
+          ],
+          [
+            74.8901901,
+            33.0817196
+          ],
+          [
+            74.8925755,
+            33.0823981
+          ],
+          [
+            74.9001611,
+            33.0858771
+          ],
+          [
+            74.9029448,
+            33.0862807
+          ],
+          [
+            74.9056728,
+            33.0860091
+          ],
+          [
+            74.9079711,
+            33.0852171
+          ],
+          [
+            74.9098851,
+            33.0840143
+          ],
+          [
+            74.9182146,
+            33.0765251
+          ],
+          [
+            74.9197283,
+            33.0745785
+          ],
+          [
+            74.9205814,
+            33.071911
+          ],
+          [
+            74.9203445,
+            33.0692614
+          ],
+          [
+            74.9122365,
+            33.0482805
+          ],
+          [
+            74.9123981,
+            33.0459839
+          ],
+          [
+            74.9168758,
+            33.0292389
+          ],
+          [
+            74.9165635,
+            33.0269482
+          ],
+          [
+            74.9136237,
+            33.0186963
+          ],
+          [
+            74.9134952,
+            33.0158297
+          ],
+          [
+            74.9180718,
+            33.0038355
+          ],
+          [
+            74.9203187,
+            33.0024209
+          ],
+          [
+            74.9241798,
+            33.0020838
+          ],
+          [
+            74.9257469,
+            33.0015902
+          ],
+          [
+            74.92721,
+            33.0004161
+          ],
+          [
+            74.9279277,
+            32.9988531
+          ],
+          [
+            74.9278994,
+            32.997564
+          ],
+          [
+            74.9265744,
+            32.9929189
+          ],
+          [
+            74.9195791,
+            32.9855341
+          ],
+          [
+            74.9192276,
+            32.9837171
+          ],
+          [
+            74.9198632,
+            32.9818836
+          ],
+          [
+            74.9218658,
+            32.9802207
+          ],
+          [
+            74.9246065,
+            32.9797093
+          ],
+          [
+            74.9355589,
+            32.9826641
+          ]
+        ]
+      },
+      "provenance": {
+        "source_name": "OpenStreetMap India PBF (chain_walk + TurnPolicy)",
+        "source_url": "https://download.geofabrik.de/asia/india.html",
+        "license": "ODbL-1.0",
+        "retrieved_at": "2026-07-01T00:00:00Z",
+        "confidence": "Curved OSM physical railway geometry extracted via edge-based chain walk"
+      }
+    }
+  ]
+}

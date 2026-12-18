@@ -37,11 +37,22 @@ def test_migration_creates_canonical_network_schema(migrated_engine: Engine) -> 
 
     assert set(inspector.get_table_names()) == {
         "alembic_version",
+        "crowd_sightings",
         "datasets",
         "dataset_versions",
         "import_runs",
+        "national_build_reports",
+        "national_station_metrics",
+        "run_events",
+        "section_live_state",
         "sections",
+        "station_board_sweeps",
         "stations",
+        "sweeper_leases",
+        "train_route_legs",
+        "train_run_instances",
+        "train_template_stops",
+        "train_templates",
     }
 
 

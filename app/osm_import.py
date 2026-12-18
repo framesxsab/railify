@@ -9,6 +9,7 @@ import json
 import math
 from dataclasses import dataclass, field
 from pathlib import Path
+from typing import Literal
 
 import osmium
 from pydantic import AnyHttpUrl
@@ -43,6 +44,34 @@ class MasterStation:
     state_name: str
     zone_code: str
     zone_name: str
+
+
+@dataclass(frozen=True)
+class TurnPolicy:
+    """Edge-based turn-angle policy for dual-graph railway traversal."""
+
+    max_deflection_deg: float = 45.0
+    reversal_stations: frozenset[str] = frozenset()
+
+
+def deflection_deg(
+    a: tuple[float, float],
+    b: tuple[float, float],
+    c: tuple[float, float],
+) -> float:
+    """Return the bearing change in degrees [0, 180] from segment a->b to b->c."""
+
+    cos_lat = max(math.cos(math.radians(b[1])), 1e-6)
+    v1x = (b[0] - a[0]) * cos_lat
+    v1y = b[1] - a[1]
+    v2x = (c[0] - b[0]) * cos_lat
+    v2y = c[1] - b[1]
+    mag1 = math.hypot(v1x, v1y)
+    mag2 = math.hypot(v2x, v2y)
+    if mag1 == 0.0 or mag2 == 0.0:
+        return 0.0
+    cos_theta = max(-1.0, min(1.0, (v1x * v2x + v1y * v2y) / (mag1 * mag2)))
+    return math.degrees(math.acos(cos_theta))
 
 
 @dataclass(frozen=True)
@@ -471,6 +500,124 @@ def path_gauge(collector: RailwayCollector, path: list[int]) -> Gauge:
     return next(iter(gauges)) if len(gauges) == 1 else Gauge.UNKNOWN
 
 
+def compress_station_graph_chain_walk(
+    collector: RailwayCollector,
+    roots: dict[str, int],
+    turn_policy: TurnPolicy | None = None,
+    max_section_km: float = 200.0,
+    max_states_per_root: int | None = None,
+) -> dict[tuple[str, str], tuple[float, list[int]]]:
+    """Compress track topology via edge-based (dual-graph) DFS from each station root.
+
+    Traversal state tracks ``(prev_node, node)`` so consecutive-edge deflection
+    angles can be pruned by ``turn_policy`` at switches/junctions unless the
+    node is an explicitly permitted reversal station root. Unlike Voronoi
+    meeting-edge compression, walking each branch until the first other station
+    root preserves bypass and chord lines between stations.
+    """
+
+    policy = turn_policy or TurnPolicy()
+    root_to_code = {root: code for code, root in roots.items()}
+    best_sections: dict[tuple[str, str], tuple[float, list[int]]] = {}
+
+    for start_code, start_root in sorted(roots.items()):
+        pq: list[tuple[float, int | None, int]] = [(0.0, None, start_root)]
+        best_state_dist: dict[tuple[int | None, int], float] = {(None, start_root): 0.0}
+        parent_state: dict[tuple[int | None, int], tuple[int | None, int] | None] = {
+            (None, start_root): None
+        }
+
+        while pq:
+            dist_km, prev_node, curr_node = heapq.heappop(pq)
+            curr_state = (prev_node, curr_node)
+            if dist_km > best_state_dist.get(curr_state, float("inf")):
+                continue
+            for neighbor, edge in collector.adjacency.get(curr_node, {}).items():
+                if neighbor == prev_node:
+                    continue
+                next_dist = dist_km + edge.distance_km
+                if next_dist > max_section_km:
+                    continue
+                if prev_node is not None:
+                    curr_code = root_to_code.get(curr_node)
+                    is_reversal = (
+                        curr_code is not None and curr_code in policy.reversal_stations
+                    )
+                    if not is_reversal:
+                        angle = deflection_deg(
+                            collector.coordinates[prev_node],
+                            collector.coordinates[curr_node],
+                            collector.coordinates[neighbor],
+                        )
+                        if angle > policy.max_deflection_deg:
+                            continue
+
+                target_code = root_to_code.get(neighbor)
+                if target_code is not None:
+                    if target_code != start_code:
+                        key = (
+                            (start_code, target_code)
+                            if start_code < target_code
+                            else (target_code, start_code)
+                        )
+                        existing = best_sections.get(key)
+                        if existing is None or next_dist < existing[0]:
+                            # Reconstruct path back to start_root
+                            rev_path = [neighbor]
+                            cursor: tuple[int | None, int] | None = curr_state
+                            while cursor is not None:
+                                rev_path.append(cursor[1])
+                                cursor = parent_state.get(cursor)
+                            rev_path.reverse()
+                            directed_path = (
+                                rev_path if start_code < target_code else list(reversed(rev_path))
+                            )
+                            best_sections[key] = (next_dist, directed_path)
+                    continue
+
+                state_key = (curr_node, neighbor)
+                if next_dist < best_state_dist.get(state_key, float("inf")):
+                    if (
+                        max_states_per_root is not None
+                        and len(best_state_dist) >= max_states_per_root
+                    ):
+                        continue
+                    best_state_dist[state_key] = next_dist
+                    parent_state[state_key] = curr_state
+                    heapq.heappush(pq, (next_dist, curr_node, neighbor))
+
+    return dict(sorted(best_sections.items()))
+
+
+def collapse_parallel_corridors(
+    sections: list[Section],
+    tolerance_m: float = 30.0,
+) -> tuple[list[Section], int]:
+    """Deduplicate sections sharing the same station pair, keeping the shortest.
+
+    Full geometric centerline merging of parallel multi-track OSM ways within
+    ``tolerance_m`` is deferred to Phase 2+. Currently acts as a deterministic
+    station-pair deduplication hook and returns ``(sections, collapsed_count)``.
+    """
+
+    _ = tolerance_m
+    best_by_pair: dict[tuple[str, str], Section] = {}
+    for section in sections:
+        pair = (
+            (section.from_code, section.to_code)
+            if section.from_code < section.to_code
+            else (section.to_code, section.from_code)
+        )
+        existing = best_by_pair.get(pair)
+        if existing is None or (section.distance_km, section.id) < (
+            existing.distance_km,
+            existing.id,
+        ):
+            best_by_pair[pair] = section
+    deduped = sorted(best_by_pair.values(), key=lambda item: item.id)
+    return deduped, len(sections) - len(deduped)
+
+
 def import_osm_network(
     osm_path: Path,
     station_master_path: Path,
@@ -488,6 +635,8 @@ def import_osm_network(
     minimum_station_coverage: float = 1.0,
     max_snap_distance_km: float = 0.5,
     location_storage: str = "flex_mem",
+    compression: Literal["voronoi", "chain_walk"] = "voronoi",
+    turn_policy: TurnPolicy | None = None,
 ) -> OsmImportResult:
     if not 0 < minimum_station_coverage <= 1:
         raise GraphBuildError("minimum station coverage must be above 0 and at most 1")
@@ -547,7 +696,12 @@ def import_osm_network(
         )
         for code in sorted(roots)
     ]
-    compressed = compress_station_graph(collector, roots)
+    if compression == "chain_walk":
+        compressed = compress_station_graph_chain_walk(
+            collector, roots, turn_policy=turn_policy
+        )
+    else:
+        compressed = compress_station_graph(collector, roots)
     sections = []
     for (from_code, to_code), (distance, path) in sorted(compressed.items()):
         coordinates = [collector.coordinates[node] for node in path]
@@ -571,6 +725,7 @@ def import_osm_network(
                 provenance=section_provenance,
             )
         )
+    sections, _collapsed_count = collapse_parallel_corridors(sections)
 
     bundle = ImportBundle(
         dataset=DatasetVersion(

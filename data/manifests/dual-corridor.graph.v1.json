@@ -1,0 +1,10 @@
+{
+  "id": "dual-corridor-graph-v1",
+  "input_path": "data/phase2/dual-corridor.v1.json",
+  "expected_input_checksum": "3e550ccc4ae10dbded3e88d00753deaa0d9ddec93520a903c61ba93feaafc50e",
+  "output_path": "data/builds/dual-corridor.graph.v1.json",
+  "coverage_label": "Phase 2 dual corridor (NDLS-CNB-PRYJ & SVDK-SINA)",
+  "coverage_note": "ODbL OpenStreetMap railway geometry covering the Delhi-Kanpur-Prayagraj trunk and Katra-Srinagar (USBRL / Chenab Bridge) corridor.",
+  "use_scope": "pilot",
+  "approval_reference": null
+}

@@ -29,14 +29,23 @@ services:
         target: /app/data/local
         read_only: true
     environment:
-      RAILIFY_DEPLOYMENT_MODE: ${RAILIFY_DEPLOYMENT_MODE:-local}
-      RAILIFY_ALLOWED_HOSTS: ${RAILIFY_ALLOWED_HOSTS:-localhost,127.0.0.1}
-      RAILIFY_GRAPH_MANIFEST: ${RAILIFY_GRAPH_MANIFEST:-data/manifests/north-central-demo.graph.v1.json}
-      RAILIFY_HISTORY_PATH: ${RAILIFY_HISTORY_PATH:-data/demo/north-central-history.v1.json}
-      RAILIFY_FORECAST_EVALUATION_PATH: ${RAILIFY_FORECAST_EVALUATION_PATH:-data/demo/north-central-forecast-evaluation.v2.json}
-      RAILIFY_DATABASE_URL: ${RAILIFY_DATABASE_URL:-postgresql+psycopg://railify:railify-local-only@database:5432/railify}
-      RAILIFY_CONTROLLED_CONNECTOR: ${RAILIFY_CONTROLLED_CONNECTOR:-none}
-      RAILIFY_CONTROLLED_RETENTION_MINUTES: ${RAILIFY_CONTROLLED_RETENTION_MINUTES:-60}
+      - RAILIFY_DEPLOYMENT_MODE=${RAILIFY_DEPLOYMENT_MODE:-local}
+      - RAILIFY_ALLOWED_HOSTS=${RAILIFY_ALLOWED_HOSTS:-localhost,127.0.0.1}
+      - RAILIFY_RUNTIME_BACKEND=${RAILIFY_RUNTIME_BACKEND:-dual_corridor}
+      - RAILIFY_GRAPH_MANIFEST=${RAILIFY_GRAPH_MANIFEST:-data/manifests/dual-corridor.graph.v1.json}
+      - RAILIFY_RADAR_SCHEDULES_PATH=${RAILIFY_RADAR_SCHEDULES_PATH:-data/phase2/dual-corridor-schedules.v1.json}
+      - RAILIFY_NATIONAL_DB_PATH=${RAILIFY_NATIONAL_DB_PATH:-data/local/railify-national.db}
+      - RAILIFY_PMTILES_PATH=${RAILIFY_PMTILES_PATH:-data/local/india-rail.pmtiles}
+      - RAILIFY_TERRAIN_PACK_PATH=${RAILIFY_TERRAIN_PACK_PATH:-data/phase5/usbrl-terrain.sqlite}
+      - RAILIFY_DATABASE_URL=${RAILIFY_DATABASE_URL:-postgresql+psycopg://railify:railify-local-only@database:5432/railify}
+      - RAILIFY_SWEEPER_ENABLED=${RAILIFY_SWEEPER_ENABLED:-false}
+      - RAILIFY_LIVE_JUNCTION_HTTP_ENABLED=${RAILIFY_LIVE_JUNCTION_HTTP_ENABLED:-false}
+      - RAILIFY_CONTROLLED_CONNECTOR=${RAILIFY_CONTROLLED_CONNECTOR:-none}
+      - RAILIFY_CONTROLLED_RETENTION_MINUTES=${RAILIFY_CONTROLLED_RETENTION_MINUTES:-60}
+      - RAILIFY_HISTORY_PATH
+      - RAILIFY_FORECAST_EVALUATION_PATH
+      - RAILIFY_TERRAIN_TILE_URL
+      - RAILIFY_TRUSTED_PROXIES
     restart: unless-stopped
     read_only: true
     tmpfs:

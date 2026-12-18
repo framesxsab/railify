@@ -32,7 +32,7 @@ def test_snapshot_is_reproducible_and_materializes_bidirectional_edges() -> None
     assert first.edges[0].provenance.license == "ODbL-1.0"
 
 
-def test_snapshot_rejects_bad_geometry_and_disconnected_topology() -> None:
+def test_snapshot_rejects_bad_geometry_and_allows_disconnected_topology() -> None:
     bundle = load_bundle(DEMO_PATH)
     bad_geometry = Geometry(coordinates=[(0.0, 0.0), *bundle.sections[0].geometry.coordinates[1:]])
     bad_section = bundle.sections[0].model_copy(update={"geometry": bad_geometry})
@@ -54,8 +54,12 @@ def test_snapshot_rejects_bad_geometry_and_disconnected_topology() -> None:
         update={"stations": [*bundle.stations, disconnected_station]}
     )
 
-    with pytest.raises(GraphBuildError, match="disconnected graph components"):
-        build_graph_snapshot(disconnected_bundle)
+    snapshot = build_graph_snapshot(disconnected_bundle)
+    assert snapshot.manifest.statistics.weak_component_count == 2
+    assert snapshot.manifest.statistics.component_sizes == [2, 1]
+    assert snapshot.manifest.statistics.largest_component_size == 2
+    assert snapshot.manifest.statistics.isolated_station_count == 1
+    assert snapshot.manifest.statistics.component_policy == "multi_component_allowed"
 
 
 def test_snapshot_file_checksum_detects_artifact_changes(tmp_path: Path) -> None:

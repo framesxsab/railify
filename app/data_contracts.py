@@ -4,6 +4,7 @@ from __future__ import annotations
 
 import hashlib
 import json
+from collections import Counter
 from dataclasses import dataclass, field
 from datetime import UTC, datetime
 from enum import StrEnum
@@ -317,10 +318,10 @@ class ValidationReport(BaseModel):
 
 def validate_bundle(bundle: ImportBundle) -> ValidationReport:
     issues: list[ValidationIssue] = []
-    station_codes = [station.code for station in bundle.stations]
-    known_codes = set(station_codes)
+    station_counts = Counter(station.code for station in bundle.stations)
+    known_codes = set(station_counts)
 
-    for code in sorted({code for code in station_codes if station_codes.count(code) > 1}):
+    for code in sorted(code for code, count in station_counts.items() if count > 1):
         issues.append(
             ValidationIssue(
                 severity=Severity.ERROR,
@@ -330,8 +331,10 @@ def validate_bundle(bundle: ImportBundle) -> ValidationReport:
             )
         )
 
-    section_ids = [section.id for section in bundle.sections]
-    for section_id in sorted({item for item in section_ids if section_ids.count(item) > 1}):
+    section_counts = Counter(section.id for section in bundle.sections)
+    for section_id in sorted(
+        item for item, count in section_counts.items() if count > 1
+    ):
         issues.append(
             ValidationIssue(
                 severity=Severity.ERROR,

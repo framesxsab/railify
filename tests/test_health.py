@@ -36,10 +36,10 @@ def test_readiness_reports_verified_graph_state() -> None:
 
     assert response.status_code == 200
     assert response.json()["status"] == "ready"
-    assert response.json()["dataset_id"] == "railify-new-delhi-demo"
-    assert response.json()["coverage_label"] == "bounded demo corridor"
+    assert response.json()["dataset_id"] == "railify-dual-corridor-v1"
+    assert response.json()["coverage_label"] == "Phase 2 dual corridor (NDLS-CNB-PRYJ & SVDK-SINA)"
     assert response.json()["deployment_mode"] == "local"
-    assert response.json()["data_use_scope"] == "demo"
+    assert response.json()["data_use_scope"] == "pilot"
     assert response.json()["synthetic_inputs"] is True
     assert response.json()["snapshot_source"] in {"materialized_snapshot", "in_memory_rebuild"}
 
@@ -255,14 +255,14 @@ def test_demo_network_exposes_provenance_and_licence() -> None:
     assert body["validation"] == {"is_valid": True, "issues": []}
     assert body["dataset"]["classification"] == "open"
     assert body["stations"][0]["provenance"]["license"] == "ODbL-1.0"
-    assert body["stations"][0]["provenance"]["source_url"].endswith("6131069513")
-    assert "straight-line" in body["sections"][0]["provenance"]["confidence"]
+    assert body["stations"][0]["provenance"]["source_url"].endswith("india.html")
+    assert "Curved OSM" in body["sections"][0]["provenance"]["confidence"]
 
 
 def test_demo_network_exposes_validation_issues(monkeypatch: pytest.MonkeyPatch) -> None:
     original = main_module.DEMO_BUNDLE
     invalid_section = original.sections[0].model_copy(
-        update={"id": "section:NDLS-ZZ", "to_code": "ZZ"}
+        update={"from_code": "NDLS", "id": "section:NDLS-ZZ", "to_code": "ZZ"}
     )
     monkeypatch.setattr(
         main_module,
