@@ -1,0 +1,41 @@
+{$RAILIFY_SITE_ADDRESS::80} {
+	# Block external access to Prometheus metrics; allow loopback & internal proxy/monitoring subnets only.
+	@external_metrics {
+		path /api/metrics /api/metrics/*
+		not remote_ip 127.0.0.1/32 ::1/128 172.29.0.0/24 10.0.0.0/8 172.16.0.0/12 192.168.0.0/16
+	}
+	respond @external_metrics "Forbidden" 403
+
+	header {
+		Strict-Transport-Security "max-age=31536000; includeSubDomains"
+		X-Content-Type-Options "nosniff"
+		X-Frame-Options "DENY"
+		Referrer-Policy "no-referrer"
+		Permissions-Policy "camera=(), geolocation=(self), microphone=()"
+		?Content-Security-Policy "default-src 'self'; base-uri 'self'; form-action 'self'; frame-ancestors 'none'; object-src 'none'; script-src 'self'; style-src 'self' 'unsafe-inline' https://tiles.openfreemap.org; img-src 'self' data: blob: https://tiles.openfreemap.org; connect-src 'self' https://tiles.openfreemap.org; font-src 'self' data:; worker-src blob:"
+		-Server
+	}
+
+	# Preserve byte-range 206 Partial Content without proxy gzip on PMTiles & terrain PNG tiles.
+	handle /api/tiles/india-rail.pmtiles {
+		reverse_proxy {$RAILIFY_UPSTREAM:railify-lite:8000} {
+			header_up Host {host}
+			header_up X-Forwarded-Proto {scheme}
+		}
+	}
+
+	handle /api/terrain/* {
+		reverse_proxy {$RAILIFY_UPSTREAM:railify-lite:8000} {
+			header_up Host {host}
+			header_up X-Forwarded-Proto {scheme}
+		}
+	}
+
+	handle {
+		encode zstd gzip
+		reverse_proxy {$RAILIFY_UPSTREAM:railify-lite:8000} {
+			header_up Host {host}
+			header_up X-Forwarded-Proto {scheme}
+		}
+	}
+}

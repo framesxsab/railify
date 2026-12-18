@@ -5,6 +5,7 @@ from __future__ import annotations
 import gc
 import json
 import sqlite3
+import struct
 import sys
 import threading
 from collections import OrderedDict, defaultdict
@@ -156,11 +157,32 @@ def load_declared_graph(
 
 
 def _parse_linestring_wkt(wkt: str) -> list[tuple[float, float]]:
-    body = wkt.split("LINESTRING(", 1)[1].rstrip(")")
-    coords: list[tuple[float, float]] = []
-    for token in body.split(", "):
-        lon_s, lat_s = token.split(" ")
-        coords.append((float(lon_s), float(lat_s)))
+    if "LINESTRING(" in wkt:
+        body = wkt.split("LINESTRING(", 1)[1].rstrip(")")
+        coords: list[tuple[float, float]] = []
+        for token in body.split(", "):
+            lon_s, lat_s = token.split(" ")
+            coords.append((float(lon_s), float(lat_s)))
+        return coords
+
+    # PostGIS returns EWKB hex for geometry columns queried without ST_AsText
+    raw = bytes.fromhex(wkt.strip())
+    if len(raw) < 9:
+        raise ValueError("Invalid LineString geometry encoding")
+    endian = "<" if raw[0] == 1 else ">"
+    wkb_type = struct.unpack_from(f"{endian}I", raw, 1)[0]
+    offset = 5
+    if wkb_type & 0x20000000:
+        offset += 4
+    if (wkb_type & 0xFF) != 2:
+        raise ValueError(f"Expected WKB LineString (type 2), got {wkb_type & 0xFF}")
+    num_points = struct.unpack_from(f"{endian}I", raw, offset)[0]
+    offset += 4
+    coords = []
+    for _ in range(num_points):
+        lon_f, lat_f = struct.unpack_from(f"{endian}dd", raw, offset)
+        coords.append((lon_f, lat_f))
+        offset += 16
     return coords
 
 

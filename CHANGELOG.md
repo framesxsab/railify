@@ -1,5 +1,38 @@
 # Changelog
 
+## [1.0.0-rc.2] — 2026-12-18 (Track A) / Track B pending final review
+
+- Track B (Production Container/Proxy Deployment, Live Junction-Board Adapter
+  Wiring & Operational Readiness):
+  - Split `compose.yaml` into hardened `sqlite-lite` (single-node lean VPS,
+    `national_sqlite`, read-only DB/PMTiles/terrain mounts, `512m` memory cap)
+    and `postgres` (multi-worker `postgis/postgis:17-3.5` + Alembic migration +
+    `SweeperLeaseManager`) profiles behind `deploy/Caddyfile`, plus
+    `compose.prod.yaml` enforcing HSTS/CSP, trusted-proxy `X-Forwarded-For`,
+    un-gzipped byte-range `206` PMTiles/terrain responses, and internal-only
+    `/api/metrics` access (also enforced in FastAPI).
+  - Added idempotent `scripts/load_national_to_postgres.py` (bulk-loading
+    national datasets, stations, sections, metrics, reports, templates, stops,
+    route legs, run instances, and run events into PostGIS) and PostGIS EWKB
+    hex `LineString` parsing in `app/runtime.py`.
+  - Upgraded `HttpJunctionBoardProvider` (`httpx`, strict
+    `railify_standard_v1` Pydantic adapter, auth-header injection with secret
+    redaction, `RetryPolicy` backoff, `CircuitBreaker` isolation) and
+    `BackgroundSweeperService` (12-hub rotation, rolling 48-hour in-memory
+    `run_events` eviction cap).
+  - Exposed non-sensitive sweeper telemetry (`sweeper_state`,
+    `last_sweep_age_sec`, `live_anchored_count`) on `/readyz` and
+    `/api/radar/pulse` with a subtle live-feed status indicator in the National
+    Pulse HUD.
+  - Upgraded `scripts/verify_deployment.py` with `verify_operational_smoke()`
+    probing `/healthz`, `/readyz` (`data_provenance`), `/api/radar/active`,
+    `/api/trains/nearby`, PMTiles `Range` `206`, `/api/terrain/config`,
+    security headers, and optional external `/api/metrics` block verification.
+  - Added `tests/test_track_b_ops.py` covering mock-HTTP ingestion/redaction/
+    circuit-breaker failover, multi-worker lease contention + hub rotation,
+    48-hour `run_events` eviction, proxy security headers + PMTiles `206`, and
+    idempotent national-to-PostGIS loading + EWKB parsing.
+
 ## [1.0.0-rc.1] — Unreleased
 
 - Phase 5 3D DEM terrain, USBRL Chenab Bridge Ride, smooth camera-follow &

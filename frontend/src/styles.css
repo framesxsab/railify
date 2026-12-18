@@ -269,6 +269,27 @@ footer { display: flex; justify-content: space-between; padding: 20px 0 34px; co
   color: #f4b84b;
   border-color: rgba(244, 184, 75, 0.4);
 }
+.pulse-live-feed {
+  padding: 2px 7px;
+  border-radius: 3px;
+  font-size: 0.68rem;
+  font-weight: 600;
+  letter-spacing: 0.03em;
+  white-space: nowrap;
+  background: rgba(185, 202, 213, 0.08);
+  color: #9cb2c0;
+  border: 1px solid rgba(185, 202, 213, 0.25);
+}
+.pulse-live-feed[data-sweeper-state="healthy"] {
+  background: rgba(54, 241, 205, 0.12);
+  color: #36f1cd;
+  border-color: rgba(54, 241, 205, 0.35);
+}
+.pulse-live-feed[data-sweeper-state="degraded_circuit_open"] {
+  background: rgba(244, 184, 75, 0.14);
+  color: #f4b84b;
+  border-color: rgba(244, 184, 75, 0.4);
+}
 .pulse-chips { display: flex; flex-wrap: wrap; align-items: center; gap: 6px; }
 .corridor-chip, .bottleneck-chip {
   display: inline-flex;

@@ -1,28 +1,34 @@
-services:
-  database:
-    image: postgis/postgis:17-3.5
-    ports:
-      - "127.0.0.1:${RAILIFY_POSTGRES_PORT:-5432}:5432"
-    environment:
-      POSTGRES_DB: railify
-      POSTGRES_USER: railify
-      POSTGRES_PASSWORD: ${RAILIFY_POSTGRES_PASSWORD:-railify-local-only}
-    volumes:
-      - railify-postgres:/var/lib/postgresql/data
-    restart: unless-stopped
-    healthcheck:
-      test: ["CMD-SHELL", "pg_isready -U railify -d railify"]
-      interval: 10s
-      timeout: 5s
-      retries: 5
+x-railify-common: &railify-common
+  build: .
+  restart: unless-stopped
+  read_only: true
+  tmpfs:
+    - /tmp
+  cap_drop:
+    - ALL
+  security_opt:
+    - no-new-privileges:true
+  networks:
+    - railify-net
+  healthcheck:
+    test:
+      [
+        "CMD",
+        "python",
+        "-c",
+        "import os; from urllib.request import Request, urlopen; host = os.getenv('RAILIFY_ALLOWED_HOSTS', '127.0.0.1').split(',')[0].strip() or '127.0.0.1'; urlopen(Request('http://127.0.0.1:8000/healthz', headers={'Host': host}), timeout=2).read()",
+      ]
+    interval: 30s
+    timeout: 3s
+    start_period: 15s
+    retries: 3
 
+services:
+  # Default local/demo pilot service (dual_corridor)
   railify:
-    build: .
-    depends_on:
-      database:
-        condition: service_healthy
+    <<: *railify-common
     ports:
-      - "8000:8000"
+      - "127.0.0.1:${RAILIFY_PORT:-8000}:8000"
     volumes:
       - type: bind
         source: ${RAILIFY_DATA_DIR:-./data/demo}
@@ -37,16 +43,113 @@ services:
       - RAILIFY_NATIONAL_DB_PATH=${RAILIFY_NATIONAL_DB_PATH:-data/local/railify-national.db}
       - RAILIFY_PMTILES_PATH=${RAILIFY_PMTILES_PATH:-data/local/india-rail.pmtiles}
       - RAILIFY_TERRAIN_PACK_PATH=${RAILIFY_TERRAIN_PACK_PATH:-data/phase5/usbrl-terrain.sqlite}
-      - RAILIFY_DATABASE_URL=${RAILIFY_DATABASE_URL:-postgresql+psycopg://railify:railify-local-only@database:5432/railify}
       - RAILIFY_SWEEPER_ENABLED=${RAILIFY_SWEEPER_ENABLED:-false}
       - RAILIFY_LIVE_JUNCTION_HTTP_ENABLED=${RAILIFY_LIVE_JUNCTION_HTTP_ENABLED:-false}
+      - RAILIFY_LIVE_JUNCTION_ADAPTER=${RAILIFY_LIVE_JUNCTION_ADAPTER:-railify_standard_v1}
       - RAILIFY_CONTROLLED_CONNECTOR=${RAILIFY_CONTROLLED_CONNECTOR:-none}
       - RAILIFY_CONTROLLED_RETENTION_MINUTES=${RAILIFY_CONTROLLED_RETENTION_MINUTES:-60}
       - RAILIFY_HISTORY_PATH
       - RAILIFY_FORECAST_EVALUATION_PATH
       - RAILIFY_TERRAIN_TILE_URL
       - RAILIFY_TRUSTED_PROXIES
+
+  # Profile 1: sqlite-lite (Single-node lean VPS mode)
+  railify-lite:
+    <<: *railify-common
+    profiles: ["sqlite-lite"]
+    mem_limit: 512m
+    expose:
+      - "8000"
+    volumes:
+      - type: bind
+        source: ./data/local/railify-national.db
+        target: /app/data/local/railify-national.db
+        read_only: true
+      - type: bind
+        source: ./data/local/india-rail.pmtiles
+        target: /app/data/local/india-rail.pmtiles
+        read_only: true
+      - type: bind
+        source: ./data/phase5/usbrl-terrain.sqlite
+        target: /app/data/phase5/usbrl-terrain.sqlite
+        read_only: true
+    environment:
+      - RAILIFY_DEPLOYMENT_MODE=${RAILIFY_DEPLOYMENT_MODE:-local}
+      - RAILIFY_ALLOWED_HOSTS=${RAILIFY_ALLOWED_HOSTS:-localhost,127.0.0.1}
+      - RAILIFY_TRUSTED_PROXIES=${RAILIFY_TRUSTED_PROXIES:-172.29.0.0/24}
+      - RAILIFY_RUNTIME_BACKEND=national_sqlite
+      - RAILIFY_NATIONAL_DB_PATH=data/local/railify-national.db
+      - RAILIFY_PMTILES_PATH=data/local/india-rail.pmtiles
+      - RAILIFY_TERRAIN_PACK_PATH=data/phase5/usbrl-terrain.sqlite
+      - RAILIFY_SWEEPER_ENABLED=${RAILIFY_SWEEPER_ENABLED:-false}
+      - RAILIFY_SWEEPER_DB_URL=${RAILIFY_SWEEPER_DB_URL:-sqlite:////tmp/railify-sweeper.db}
+      - RAILIFY_LIVE_JUNCTION_HTTP_ENABLED=${RAILIFY_LIVE_JUNCTION_HTTP_ENABLED:-false}
+      - RAILIFY_LIVE_JUNCTION_ADAPTER=${RAILIFY_LIVE_JUNCTION_ADAPTER:-railify_standard_v1}
+      - RAILIFY_LIVE_JUNCTION_BASE_URL
+      - RAILIFY_LIVE_JUNCTION_API_KEY
+      - RAILIFY_LIVE_JUNCTION_AUTH_HEADER
+      - RAILIFY_CONTROLLED_CONNECTOR=${RAILIFY_CONTROLLED_CONNECTOR:-none}
+      - RAILIFY_CONTROLLED_RETENTION_MINUTES=${RAILIFY_CONTROLLED_RETENTION_MINUTES:-60}
+      - RAILIFY_TERRAIN_TILE_URL
+    command: ["uvicorn", "app.main:app", "--host", "0.0.0.0", "--port", "8000", "--workers", "1"]
+
+  proxy-lite:
+    image: caddy:2.9-alpine
+    profiles: ["sqlite-lite"]
+    depends_on:
+      railify-lite:
+        condition: service_healthy
+    ports:
+      - "${RAILIFY_HTTP_PORT:-80}:80"
+      - "${RAILIFY_HTTPS_PORT:-443}:443"
+    environment:
+      - RAILIFY_UPSTREAM=railify-lite:8000
+      - RAILIFY_SITE_ADDRESS=${RAILIFY_SITE_ADDRESS:-:80}
+    volumes:
+      - ./deploy/Caddyfile:/etc/caddy/Caddyfile:ro
+      - caddy-data:/data
+      - caddy-config:/config
     restart: unless-stopped
+    cap_drop:
+      - ALL
+    cap_add:
+      - NET_BIND_SERVICE
+    security_opt:
+      - no-new-privileges:true
+    networks:
+      - railify-net
+
+  # Profile 2: postgres (Multi-worker PostGIS + Alembic + SweeperLeaseManager)
+  database:
+    image: postgis/postgis:17-3.5
+    profiles: ["postgres"]
+    ports:
+      - "127.0.0.1:${RAILIFY_POSTGRES_PORT:-5432}:5432"
+    environment:
+      POSTGRES_DB: railify
+      POSTGRES_USER: railify
+      POSTGRES_PASSWORD: ${RAILIFY_POSTGRES_PASSWORD:-railify-local-only}
+    volumes:
+      - railify-postgres:/var/lib/postgresql/data
+    restart: unless-stopped
+    networks:
+      - railify-net
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U railify -d railify"]
+      interval: 10s
+      timeout: 5s
+      retries: 5
+
+  migrate:
+    build: .
+    profiles: ["postgres"]
+    depends_on:
+      database:
+        condition: service_healthy
+    environment:
+      - RAILIFY_DATABASE_URL=${RAILIFY_DATABASE_URL:-postgresql+psycopg://railify:railify-local-only@database:5432/railify}
+    command: ["alembic", "upgrade", "head"]
+    restart: "no"
     read_only: true
     tmpfs:
       - /tmp
@@ -54,13 +157,96 @@ services:
       - ALL
     security_opt:
       - no-new-privileges:true
-    healthcheck:
-      test:
-        ["CMD", "python", "-c", "from urllib.request import urlopen; urlopen('http://127.0.0.1:8000/api/health', timeout=2).read()"]
-      interval: 30s
-      timeout: 3s
-      start_period: 10s
-      retries: 3
+    networks:
+      - railify-net
+
+  railify-postgres:
+    <<: *railify-common
+    profiles: ["postgres"]
+    depends_on:
+      database:
+        condition: service_healthy
+      migrate:
+        condition: service_completed_successfully
+    expose:
+      - "8000"
+    volumes:
+      - type: bind
+        source: ./data/local/india-rail.pmtiles
+        target: /app/data/local/india-rail.pmtiles
+        read_only: true
+      - type: bind
+        source: ./data/phase5/usbrl-terrain.sqlite
+        target: /app/data/phase5/usbrl-terrain.sqlite
+        read_only: true
+    environment:
+      - RAILIFY_DEPLOYMENT_MODE=${RAILIFY_DEPLOYMENT_MODE:-local}
+      - RAILIFY_ALLOWED_HOSTS=${RAILIFY_ALLOWED_HOSTS:-localhost,127.0.0.1}
+      - RAILIFY_TRUSTED_PROXIES=${RAILIFY_TRUSTED_PROXIES:-172.29.0.0/24}
+      - RAILIFY_RUNTIME_BACKEND=postgres
+      - RAILIFY_PMTILES_PATH=data/local/india-rail.pmtiles
+      - RAILIFY_TERRAIN_PACK_PATH=data/phase5/usbrl-terrain.sqlite
+      - RAILIFY_DATABASE_URL=${RAILIFY_DATABASE_URL:-postgresql+psycopg://railify:railify-local-only@database:5432/railify}
+      - RAILIFY_DB_POOL_SIZE=${RAILIFY_DB_POOL_SIZE:-10}
+      - RAILIFY_DB_MAX_OVERFLOW=${RAILIFY_DB_MAX_OVERFLOW:-20}
+      - RAILIFY_SWEEPER_ENABLED=${RAILIFY_SWEEPER_ENABLED:-true}
+      - RAILIFY_SWEEPER_LEASE_TTL_SECONDS=${RAILIFY_SWEEPER_LEASE_TTL_SECONDS:-120}
+      - RAILIFY_SWEEPER_INTERVAL_SECONDS=${RAILIFY_SWEEPER_INTERVAL_SECONDS:-300}
+      - RAILIFY_SWEEPER_BATCH_SIZE=${RAILIFY_SWEEPER_BATCH_SIZE:-4}
+      - RAILIFY_LIVE_JUNCTION_HTTP_ENABLED=${RAILIFY_LIVE_JUNCTION_HTTP_ENABLED:-false}
+      - RAILIFY_LIVE_JUNCTION_ADAPTER=${RAILIFY_LIVE_JUNCTION_ADAPTER:-railify_standard_v1}
+      - RAILIFY_LIVE_JUNCTION_BASE_URL
+      - RAILIFY_LIVE_JUNCTION_API_KEY
+      - RAILIFY_LIVE_JUNCTION_AUTH_HEADER
+      - RAILIFY_CONTROLLED_CONNECTOR=${RAILIFY_CONTROLLED_CONNECTOR:-none}
+      - RAILIFY_CONTROLLED_RETENTION_MINUTES=${RAILIFY_CONTROLLED_RETENTION_MINUTES:-60}
+      - RAILIFY_TERRAIN_TILE_URL
+    command:
+      [
+        "uvicorn",
+        "app.main:app",
+        "--host",
+        "0.0.0.0",
+        "--port",
+        "8000",
+        "--workers",
+        "${RAILIFY_WORKERS:-2}",
+      ]
+
+  proxy-postgres:
+    image: caddy:2.9-alpine
+    profiles: ["postgres"]
+    depends_on:
+      railify-postgres:
+        condition: service_healthy
+    ports:
+      - "${RAILIFY_HTTP_PORT:-80}:80"
+      - "${RAILIFY_HTTPS_PORT:-443}:443"
+    environment:
+      - RAILIFY_UPSTREAM=railify-postgres:8000
+      - RAILIFY_SITE_ADDRESS=${RAILIFY_SITE_ADDRESS:-:80}
+    volumes:
+      - ./deploy/Caddyfile:/etc/caddy/Caddyfile:ro
+      - caddy-data:/data
+      - caddy-config:/config
+    restart: unless-stopped
+    cap_drop:
+      - ALL
+    cap_add:
+      - NET_BIND_SERVICE
+    security_opt:
+      - no-new-privileges:true
+    networks:
+      - railify-net
+
+networks:
+  railify-net:
+    driver: bridge
+    ipam:
+      config:
+        - subnet: ${RAILIFY_INTERNAL_SUBNET:-172.29.0.0/24}
 
 volumes:
   railify-postgres:
+  caddy-data:
+  caddy-config:

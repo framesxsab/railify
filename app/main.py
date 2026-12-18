@@ -28,7 +28,13 @@ from app.build_pipeline import (
     load_graph_build_declaration,
     project_path,
 )
-from app.connectors import ConnectorState, ReplayJunctionBoardProvider, default_connector_status
+from app.connectors import (
+    ConnectorState,
+    HttpJunctionBoardProvider,
+    JunctionBoardProvider,
+    ReplayJunctionBoardProvider,
+    default_connector_status,
+)
 from app.data_contracts import (
     DatasetVersion,
     ForecastEvaluationDataset,
@@ -48,12 +54,17 @@ from app.geometry import bboxes_intersect, douglas_peucker, line_bbox
 from app.graph_intelligence import MetricsStatus, RouteNotFoundError, RouteResult
 from app.graph_snapshots import GraphNode, GraphStatistics
 from app.operational_analytics import OperationalAnalytics
-from app.persistence import create_database_engine
+from app.persistence import (
+    StationBoardSweepRow,
+    SweeperLeaseRow,
+    create_database_engine,
+)
 from app.radar_contracts import (
     CompactActiveTrainDescriptor,
     DataProvenance,
     NationalPulseResponse,
     SectionLiveState,
+    SweeperState,
     TrainPositionDetail,
     TrainRunInstance,
     load_radar_schedule_bundle,
@@ -74,7 +85,12 @@ from app.sightings import (
     SightingRateLimitError,
     SightingRunNotFoundError,
 )
-from app.sweeper import BackgroundSweeperService, JunctionSweeper, SweeperLeaseManager
+from app.sweeper import (
+    DEFAULT_JUNCTION_HUBS,
+    BackgroundSweeperService,
+    JunctionSweeper,
+    SweeperLeaseManager,
+)
 from app.terrain import (
     TERRAIN_MAX_ZOOM,
     TERRAIN_MIN_ZOOM,
@@ -301,6 +317,9 @@ def validate_deployment_configuration(
     network: ImportBundle,
     history: OperationalHistory | None,
     forecast: ForecastEvaluationDataset | None,
+    *,
+    runtime_backend: str = "dual_corridor",
+    radar_data_provenance: str | None = None,
 ) -> None:
     if mode != "production":
         return
@@ -309,6 +328,21 @@ def validate_deployment_configuration(
         raise RuntimeError(
             "production RAILIFY_ALLOWED_HOSTS must contain only deployed hostnames"
         )
+    if runtime_backend in {"national_sqlite", "postgres"}:
+        if network.dataset.synthetic:
+            raise RuntimeError(
+                f"production refuses synthetic datasets: {network.dataset.dataset.id}"
+            )
+        if radar_data_provenance is not None and radar_data_provenance != "real_timetable":
+            raise RuntimeError(
+                f"production refuses non-real_timetable schedules: {radar_data_provenance}"
+            )
+        for dataset in (history, forecast):
+            if dataset is not None and dataset.dataset.synthetic:
+                raise RuntimeError(
+                    f"production refuses synthetic datasets: {dataset.dataset.dataset.id}"
+                )
+        return
     if declaration.use_scope != "operational":
         raise RuntimeError(
             "production requires an operational graph declaration with approval_reference"
@@ -333,6 +367,8 @@ validate_deployment_configuration(
     DEMO_BUNDLE,
     OPERATIONAL_HISTORY,
     FORECAST_DATASET,
+    runtime_backend=RUNTIME_BACKEND,
+    radar_data_provenance=(RADAR_ENGINE.data_provenance if RADAR_ENGINE is not None else None),
 )
 OPERATIONAL_ANALYTICS = (
     OperationalAnalytics(OPERATIONAL_HISTORY) if OPERATIONAL_HISTORY is not None else None
@@ -440,6 +476,9 @@ class ReadyzResponse(BaseModel):
     data_provenance: DataProvenance
     analytics_enabled: bool = False
     forecasts_enabled: bool = False
+    sweeper_state: SweeperState = "disabled"
+    last_sweep_age_sec: float | None = None
+    live_anchored_count: int = 0
 
 
 class TerrainConfigResponse(BaseModel):
@@ -875,24 +914,67 @@ def _start_sweeper_if_enabled() -> BackgroundSweeperService | None:
     db_url = (
         os.getenv("RAILIFY_SWEEPER_DB_URL")
         or os.getenv("RAILIFY_DATABASE_URL")
-        or "sqlite:///railify.db"
+        or "sqlite:////tmp/railify-sweeper.db"
     )
     db_engine = create_database_engine(db_url)
+    if db_url.strip().lower().startswith("sqlite"):
+        SweeperLeaseRow.metadata.create_all(
+            db_engine,
+            tables=[
+                SweeperLeaseRow.__table__,  # type: ignore[list-item]
+                StationBoardSweepRow.__table__,  # type: ignore[list-item]
+            ],
+        )
     lease_ttl = int(os.getenv("RAILIFY_SWEEPER_LEASE_TTL_SECONDS", "120"))
     interval = float(os.getenv("RAILIFY_SWEEPER_INTERVAL_SECONDS", "300"))
     stations = [
         s.strip().upper()
-        for s in os.getenv("RAILIFY_SWEEPER_STATIONS", "NDLS,CNB,PRYJ,SVDK,REAI").split(",")
+        for s in os.getenv(
+            "RAILIFY_SWEEPER_STATIONS", ",".join(DEFAULT_JUNCTION_HUBS)
+        ).split(",")
         if s.strip()
     ]
-    provider = ReplayJunctionBoardProvider(source="replay_sweeper")
+    raw_batch_size = os.getenv("RAILIFY_SWEEPER_BATCH_SIZE", "4").strip()
+    batch_size = int(raw_batch_size) if raw_batch_size and int(raw_batch_size) > 0 else None
+
+    live_http_enabled = (
+        os.getenv("RAILIFY_LIVE_JUNCTION_HTTP_ENABLED", "false").strip().lower()
+        in {"1", "true", "yes", "on"}
+    )
+    provider: JunctionBoardProvider
+    if live_http_enabled:
+        provider = HttpJunctionBoardProvider(enabled=True)
+    else:
+        provider = ReplayJunctionBoardProvider(source="replay_sweeper")
+
     sweeper = JunctionSweeper(RADAR_ENGINE, provider, db_engine=db_engine)
     lease_mgr = SweeperLeaseManager(db_engine, lease_ttl_seconds=lease_ttl)
     svc = BackgroundSweeperService(
-        sweeper, lease_mgr, stations, interval_seconds=interval
+        sweeper,
+        lease_mgr,
+        stations,
+        interval_seconds=interval,
+        stations_per_tick=batch_size,
+        as_of_fn=(lambda: datetime.now(IST)) if live_http_enabled else None,
     )
     svc.start()
     return svc
+
+
+def sweeper_telemetry() -> tuple[SweeperState, float | None, int]:
+    if _SWEEPER_SERVICE is None:
+        sweeper_state: SweeperState = "disabled"
+        last_sweep_age_sec: float | None = None
+        live_as_of: datetime | None = None
+    else:
+        sweeper_state, last_sweep_age_sec = _SWEEPER_SERVICE.telemetry()
+        live_as_of = _SWEEPER_SERVICE.sweeper.last_sweep_at
+    live_anchored = (
+        RADAR_ENGINE.live_anchored_count(as_of=live_as_of)
+        if RADAR_ENGINE is not None
+        else 0
+    )
+    return sweeper_state, last_sweep_age_sec, live_anchored
 
 
 @asynccontextmanager
@@ -1140,6 +1222,7 @@ def readyz() -> Response:
     active_count = 0
     if RADAR_ENGINE is not None:
         active_count = len(RADAR_ENGINE.runs)
+    sweeper_state, last_sweep_age_sec, live_anchored = sweeper_telemetry()
     payload = ReadyzResponse(
         status="ready",
         backend_mode=RUNTIME_BACKEND,
@@ -1153,6 +1236,9 @@ def readyz() -> Response:
         ),
         analytics_enabled=OPERATIONAL_ANALYTICS is not None,
         forecasts_enabled=FORECAST_EVALUATION is not None,
+        sweeper_state=sweeper_state,
+        last_sweep_age_sec=last_sweep_age_sec,
+        live_anchored_count=live_anchored,
     )
     return JSONResponse(status_code=200, content=payload.model_dump(mode="json"))
 
@@ -1188,8 +1274,34 @@ def readiness() -> ReadinessResponse:
     )
 
 
+_INTERNAL_METRICS_NETWORKS = (
+    ipaddress.ip_network("127.0.0.0/8"),
+    ipaddress.ip_network("::1/128"),
+    ipaddress.ip_network("10.0.0.0/8"),
+    ipaddress.ip_network("172.16.0.0/12"),
+    ipaddress.ip_network("192.168.0.0/16"),
+    ipaddress.ip_network("fc00::/7"),
+)
+
+
+def _is_internal_metrics_request(request: Request) -> bool:
+    effective_ip = client_ip(request)
+    if effective_ip == "testclient":
+        return DEPLOYMENT_MODE != "production"
+    try:
+        addr = ipaddress.ip_address(effective_ip)
+    except ValueError:
+        return False
+    return any(addr in net for net in (*_INTERNAL_METRICS_NETWORKS, *TRUSTED_PROXIES))
+
+
 @app.get("/api/metrics", tags=["operations"], response_class=PlainTextResponse)
-def metrics() -> PlainTextResponse:
+def metrics(request: Request) -> Response:
+    if not _is_internal_metrics_request(request):
+        raise HTTPException(
+            status_code=403,
+            detail="metrics endpoint is restricted to internal network ingress",
+        )
     return PlainTextResponse(
         render_metrics(),
         media_type="text/plain; version=0.0.4",
@@ -1568,10 +1680,17 @@ def radar_national_pulse(
     if RADAR_ENGINE is None:
         raise HTTPException(status_code=503, detail="radar schedule engine is not configured")
     query_dt = _parse_query_time_ist(at, RADAR_ENGINE)
-    return RADAR_ENGINE.national_pulse(
+    pulse = RADAR_ENGINE.national_pulse(
         query_dt,
         section_bboxes=SECTION_BBOX_MAP,
         data_provenance=data_provenance,
+    )
+    sweeper_state, last_sweep_age_sec, _ = sweeper_telemetry()
+    return pulse.model_copy(
+        update={
+            "sweeper_state": sweeper_state,
+            "last_sweep_age_sec": last_sweep_age_sec,
+        }
     )
 
 

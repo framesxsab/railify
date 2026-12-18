@@ -1,0 +1,49 @@
+# Production override for compose.yaml.
+# Usage:
+#   docker compose -f compose.yaml -f compose.prod.yaml --profile sqlite-lite up -d
+#   docker compose -f compose.yaml -f compose.prod.yaml --profile postgres up -d
+
+services:
+  railify-lite:
+    environment:
+      - RAILIFY_DEPLOYMENT_MODE=production
+      - RAILIFY_ALLOWED_HOSTS=${RAILIFY_ALLOWED_HOSTS:?RAILIFY_ALLOWED_HOSTS must be set in production}
+      - RAILIFY_TRUSTED_PROXIES=${RAILIFY_TRUSTED_PROXIES:-172.29.0.0/24}
+      - RAILIFY_SWEEPER_ENABLED=${RAILIFY_SWEEPER_ENABLED:-false}
+      - RAILIFY_LIVE_JUNCTION_HTTP_ENABLED=${RAILIFY_LIVE_JUNCTION_HTTP_ENABLED:-false}
+      - RAILIFY_LIVE_JUNCTION_ADAPTER=${RAILIFY_LIVE_JUNCTION_ADAPTER:-railify_standard_v1}
+      - RAILIFY_LIVE_JUNCTION_BASE_URL
+      - RAILIFY_LIVE_JUNCTION_API_KEY
+      - RAILIFY_LIVE_JUNCTION_AUTH_HEADER
+
+  proxy-lite:
+    environment:
+      - RAILIFY_UPSTREAM=railify-lite:8000
+      - RAILIFY_SITE_ADDRESS=${RAILIFY_SITE_ADDRESS:?RAILIFY_SITE_ADDRESS must be set in production (e.g. railify.example)}
+
+  database:
+    ports: []
+    environment:
+      POSTGRES_PASSWORD: ${RAILIFY_POSTGRES_PASSWORD:?RAILIFY_POSTGRES_PASSWORD must be set in production}
+
+  migrate:
+    environment:
+      - RAILIFY_DATABASE_URL=${RAILIFY_DATABASE_URL:?RAILIFY_DATABASE_URL must be set in production}
+
+  railify-postgres:
+    environment:
+      - RAILIFY_DEPLOYMENT_MODE=production
+      - RAILIFY_ALLOWED_HOSTS=${RAILIFY_ALLOWED_HOSTS:?RAILIFY_ALLOWED_HOSTS must be set in production}
+      - RAILIFY_TRUSTED_PROXIES=${RAILIFY_TRUSTED_PROXIES:-172.29.0.0/24}
+      - RAILIFY_DATABASE_URL=${RAILIFY_DATABASE_URL:?RAILIFY_DATABASE_URL must be set in production}
+      - RAILIFY_SWEEPER_ENABLED=${RAILIFY_SWEEPER_ENABLED:-true}
+      - RAILIFY_LIVE_JUNCTION_HTTP_ENABLED=${RAILIFY_LIVE_JUNCTION_HTTP_ENABLED:-false}
+      - RAILIFY_LIVE_JUNCTION_ADAPTER=${RAILIFY_LIVE_JUNCTION_ADAPTER:-railify_standard_v1}
+      - RAILIFY_LIVE_JUNCTION_BASE_URL
+      - RAILIFY_LIVE_JUNCTION_API_KEY
+      - RAILIFY_LIVE_JUNCTION_AUTH_HEADER
+
+  proxy-postgres:
+    environment:
+      - RAILIFY_UPSTREAM=railify-postgres:8000
+      - RAILIFY_SITE_ADDRESS=${RAILIFY_SITE_ADDRESS:?RAILIFY_SITE_ADDRESS must be set in production (e.g. railify.example)}

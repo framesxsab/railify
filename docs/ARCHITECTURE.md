@@ -26,11 +26,23 @@ inverted `section -> runs` mappings behind bounded LRU caches (`_leg_cache`,
 
 Operational endpoints separate liveness (`GET /healthz`) from readiness
 (`GET /readyz`, returning `503` until indices are warm and `200` with
-`backend_mode`, `data_provenance`, and optional feature availability flags once
-ready). Scheduled junction-board sweeping (`BackgroundSweeperService`) is
-disabled by default (`RAILIFY_SWEEPER_ENABLED=false`) and coordinated across
-workers via the `sweeper_leases` lease table (Alembic migration
-`0005_phase5_terrain_and_ops.py`).
+`backend_mode`, `data_provenance`, `sweeper_state`, `last_sweep_age_sec`,
+`live_anchored_count`, and optional feature availability flags once ready).
+Scheduled junction-board sweeping (`BackgroundSweeperService`) is disabled by
+default (`RAILIFY_SWEEPER_ENABLED=false`), rotates across major Indian Railways
+hubs, enforces a rolling 48-hour in-memory `run_events` eviction cap, and is
+coordinated across multi-worker PostGIS deployments via the `sweeper_leases`
+table (Alembic migration `0005_phase5_terrain_and_ops.py`).
+
+`HttpJunctionBoardProvider` supports pluggable strict-schema adapters
+(`RAILIFY_LIVE_JUNCTION_ADAPTER=railify_standard_v1`), redacted auth-header
+injection (`RAILIFY_LIVE_JUNCTION_API_KEY` +
+`RAILIFY_LIVE_JUNCTION_AUTH_HEADER`), `RetryPolicy` backoff, and per-source
+`CircuitBreaker` failover. Production deployments run behind `deploy/Caddyfile`
+with `compose.yaml` (`sqlite-lite` and `postgres` profiles) + `compose.prod.yaml`,
+enforcing HSTS/CSP, un-gzipped byte-range `206` PMTiles/terrain delivery,
+trusted-proxy `X-Forwarded-For` extraction (`RAILIFY_TRUSTED_PROXIES`), and
+internal-only access to `/api/metrics`.
 
 The default history and forecast evaluation are synthetic, and the controlled
 connector is disabled. Setting either `RAILIFY_HISTORY_PATH` or

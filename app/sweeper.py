@@ -9,7 +9,8 @@ import os
 import socket
 import threading
 import time
-from collections.abc import Sequence
+from collections import deque
+from collections.abc import Callable, Sequence
 from datetime import UTC, datetime, timedelta
 from typing import Any, Literal, cast
 from uuid import uuid4
@@ -23,17 +24,33 @@ from sqlalchemy.orm import Session
 from app.connectors import (
     CircuitBreaker,
     CircuitOpenError,
+    CircuitState,
     ConnectorDisabledError,
     JunctionBoardEntry,
     JunctionBoardProvider,
 )
 from app.persistence import RunEventRow, StationBoardSweepRow, SweeperLeaseRow
-from app.radar_contracts import RunEvent, TrainRunInstance
+from app.radar_contracts import RunEvent, SweeperState, TrainRunInstance
 from app.radar_engine import IST, RadarEngine, RunRecord, StopRecord
 
 SWEEPER_LOGGER = logging.getLogger("railify.sweeper")
 
 SweepStatus = Literal["ok", "degraded", "circuit_open", "disabled", "error"]
+DEFAULT_JUNCTION_HUBS: tuple[str, ...] = (
+    "NDLS",
+    "CNB",
+    "PRYJ",
+    "HWH",
+    "CSMT",
+    "SBC",
+    "MAS",
+    "SVDK",
+    "BZA",
+    "BRC",
+    "PUNE",
+    "LKO",
+)
+AUDIT_LOG_MAX = 500
 
 
 class StationBoardSweepRecord(BaseModel):
@@ -143,6 +160,7 @@ class JunctionSweeper:
         circuit_breaker: CircuitBreaker | None = None,
         db_engine: Engine | None = None,
         bucket_minutes: int = 5,
+        event_retention_hours: float = 48.0,
     ) -> None:
         self.engine = engine
         self.provider = provider
@@ -158,9 +176,24 @@ class JunctionSweeper:
         )
         self.db_engine = db_engine
         self.bucket_minutes = bucket_minutes
-        self.audit_log: list[StationBoardSweepRecord] = []
+        self.event_retention_hours = max(1.0, event_retention_hours)
+        self.audit_log: deque[StationBoardSweepRecord] = deque(maxlen=AUDIT_LOG_MAX)
+        self.last_sweep_monotonic: float | None = None
+        self.last_sweep_at: datetime | None = None
+        self.last_status: SweepStatus | None = None
+
+    def sweeper_state(self) -> SweeperState:
+        state = self.circuit_breaker.current_state()
+        if state is CircuitState.OPEN or (
+            state is not CircuitState.CLOSED and self.last_status == "circuit_open"
+        ):
+            return "degraded_circuit_open"
+        return "healthy"
 
     def _record_audit(self, record: StationBoardSweepRecord) -> None:
+        self.last_sweep_monotonic = time.monotonic()
+        self.last_sweep_at = datetime.fromisoformat(record.swept_at)
+        self.last_status = record.status
         self.audit_log.append(record)
         if self.db_engine is None:
             return
@@ -341,6 +374,11 @@ class JunctionSweeper:
                 if self._persist_event_if_configured(event, bucket):
                     trains_updated += 1
 
+        if trains_updated > 0:
+            self.engine.evict_stale_events(
+                as_of=sweep_ts, max_age_hours=self.event_retention_hours
+            )
+
         record = StationBoardSweepRecord(
             id=f"sweep-{uuid4().hex[:16]}",
             station_code=code,
@@ -362,7 +400,17 @@ class JunctionSweeper:
         station_codes: Sequence[str],
         as_of: datetime | None = None,
     ) -> list[StationBoardSweepRecord]:
-        return [self.sweep_station(code, as_of=as_of) for code in station_codes]
+        records: list[StationBoardSweepRecord] = []
+        for code in station_codes:
+            rec = self.sweep_station(code, as_of=as_of)
+            records.append(rec)
+            if rec.status in {"circuit_open", "disabled"}:
+                break
+        sweep_ref = (as_of or self.engine.reference_time_ist).astimezone(IST)
+        self.engine.evict_stale_events(
+            as_of=sweep_ref, max_age_hours=self.event_retention_hours
+        )
+        return records
 
 
 class SweeperLeaseManager:
@@ -448,13 +496,44 @@ class BackgroundSweeperService:
         station_codes: Sequence[str],
         *,
         interval_seconds: float = 300.0,
+        stations_per_tick: int | None = None,
+        as_of_fn: Callable[[], datetime] | None = None,
     ) -> None:
         self.sweeper = sweeper
         self.lease_manager = lease_manager
         self.station_codes = tuple(code.strip().upper() for code in station_codes if code.strip())
         self.interval_seconds = max(1.0, interval_seconds)
+        self.stations_per_tick = (
+            max(1, min(stations_per_tick, len(self.station_codes)))
+            if stations_per_tick is not None and self.station_codes
+            else None
+        )
+        self._as_of_fn = as_of_fn
+        self._rotation_index = 0
         self._stop_event = threading.Event()
         self._thread: threading.Thread | None = None
+
+    def _next_batch(self) -> tuple[str, ...]:
+        if not self.station_codes:
+            return ()
+        n = len(self.station_codes)
+        count = self.stations_per_tick if self.stations_per_tick is not None else n
+        batch = tuple(
+            self.station_codes[(self._rotation_index + offset) % n]
+            for offset in range(count)
+        )
+        self._rotation_index = (self._rotation_index + (self.stations_per_tick or 1)) % n
+        return batch
+
+    def telemetry(self) -> tuple[SweeperState, float | None]:
+        state = self.sweeper.sweeper_state()
+        last_mono = self.sweeper.last_sweep_monotonic
+        age_sec = (
+            round(max(0.0, time.monotonic() - last_mono), 1)
+            if last_mono is not None
+            else None
+        )
+        return state, age_sec
 
     def run_once(self, *, now: datetime | None = None) -> list[StationBoardSweepRecord] | None:
         if not self.lease_manager.try_acquire(now=now):
@@ -463,7 +542,9 @@ class BackgroundSweeperService:
                 self.lease_manager.lease_key,
             )
             return None
-        return self.sweeper.sweep_all(self.station_codes)
+        batch = self._next_batch()
+        sweep_as_of = self._as_of_fn() if self._as_of_fn is not None else None
+        return self.sweeper.sweep_all(batch, as_of=sweep_as_of)
 
     def _loop(self) -> None:
         while not self._stop_event.is_set():

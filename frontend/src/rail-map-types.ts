@@ -91,6 +91,9 @@ export type NationalPulsePayload = {
   mean_delay_min: number;
   data_provenance: "real_timetable" | "synthetic_scale_fixture" | "mixed";
   top_bottlenecks: NationalBottleneck[];
+  sweeper_state?: "disabled" | "healthy" | "degraded_circuit_open";
+  last_sweep_age_sec?: number | null;
+  live_anchored_count?: number;
 };
 
 export type TerrainConfigPayload = {

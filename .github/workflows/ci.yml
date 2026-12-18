@@ -74,3 +74,74 @@ jobs:
       - run: uv run pip-audit
       - run: docker compose config --quiet
       - run: docker build -t railify:ci .
+
+  container-smoke:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@fbc6f3992d24b796d5a048ff273f7fcc4a7b6c09 # v5
+      - uses: astral-sh/setup-uv@94527f2e458b27549849d47d273a16bec83a01e9 # v7
+        with:
+          version: "0.11.21"
+      - run: uv sync --frozen --no-dev
+      - name: Validate Compose profiles and production override
+        run: |
+          docker compose config --quiet
+          docker compose --profile sqlite-lite config --quiet
+          docker compose --profile postgres config --quiet
+          RAILIFY_ALLOWED_HOSTS=railify.example \
+            RAILIFY_SITE_ADDRESS=railify.example \
+            RAILIFY_POSTGRES_PASSWORD=ci-placeholder \
+            RAILIFY_DATABASE_URL=postgresql+psycopg://railify:ci-placeholder@database:5432/railify \
+            docker compose -f compose.yaml -f compose.prod.yaml --profile sqlite-lite config --quiet
+          RAILIFY_ALLOWED_HOSTS=railify.example \
+            RAILIFY_SITE_ADDRESS=railify.example \
+            RAILIFY_POSTGRES_PASSWORD=ci-placeholder \
+            RAILIFY_DATABASE_URL=postgresql+psycopg://railify:ci-placeholder@database:5432/railify \
+            docker compose -f compose.yaml -f compose.prod.yaml --profile postgres config --quiet
+      - name: Build hardened image and boot dual_corridor + Caddy smoke stack
+        run: |
+          docker build -t railify:smoke .
+          docker network create --subnet=172.29.0.0/24 railify-smoke-net
+          docker run -d \
+            --name railify-smoke-app \
+            --network railify-smoke-net \
+            --read-only \
+            --tmpfs /tmp \
+            --cap-drop ALL \
+            --security-opt no-new-privileges:true \
+            -e RAILIFY_DEPLOYMENT_MODE=local \
+            -e RAILIFY_RUNTIME_BACKEND=dual_corridor \
+            -e RAILIFY_ALLOWED_HOSTS=localhost,127.0.0.1 \
+            -e RAILIFY_TRUSTED_PROXIES=172.29.0.0/24 \
+            railify:smoke
+          docker run -d \
+            --name railify-smoke-proxy \
+            --network railify-smoke-net \
+            -p 127.0.0.1:80:80 \
+            --cap-drop ALL \
+            --cap-add NET_BIND_SERVICE \
+            --security-opt no-new-privileges:true \
+            -e RAILIFY_UPSTREAM=railify-smoke-app:8000 \
+            -e RAILIFY_SITE_ADDRESS=:80 \
+            -v "$PWD/deploy/Caddyfile:/etc/caddy/Caddyfile:ro" \
+            caddy:2.9-alpine
+          for i in $(seq 1 30); do
+            if curl -fsS http://127.0.0.1/healthz > /dev/null; then
+              break
+            fi
+            sleep 1
+          done
+      - name: Run operational smoke probe through Caddy
+        run: |
+          uv run python scripts/verify_deployment.py \
+            --base-url http://127.0.0.1 \
+            --allow-local \
+            --verify-metrics-blocked \
+            --metrics-xff 203.0.113.42
+      - name: Tear down smoke stack
+        if: always()
+        run: |
+          docker logs railify-smoke-app || true
+          docker logs railify-smoke-proxy || true
+          docker rm -f railify-smoke-proxy railify-smoke-app || true
+          docker network rm railify-smoke-net || true

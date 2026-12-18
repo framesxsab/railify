@@ -4,6 +4,7 @@ from __future__ import annotations
 
 import json
 import os
+import re
 import time
 import urllib.error
 import urllib.request
@@ -15,7 +16,8 @@ from pathlib import Path
 from typing import Literal, Protocol
 from urllib.parse import urlencode
 
-from pydantic import BaseModel, Field, ValidationError, field_validator
+import httpx
+from pydantic import BaseModel, ConfigDict, Field, ValidationError, field_validator
 
 
 class ConnectorState(StrEnum):
@@ -142,6 +144,30 @@ class CircuitOpenError(RuntimeError):
 
 class ConnectorPayloadError(RuntimeError):
     """Raised when an upstream board payload fails schema validation."""
+
+
+class ConnectorUpstreamError(RuntimeError):
+    """Raised when an upstream HTTP junction board fails transport or returns HTTP >= 400."""
+
+
+_AUTH_SECRET_RE = re.compile(
+    r"(?i)\b(bearer|token|api[_-]?key)\s*[:= ]\s*[^\s,;\"'&]+"
+)
+_QUERY_SECRET_RE = re.compile(
+    r"(?i)([?&](?:api_key|apikey|token|access_token|secret)=)[^&#\s]+"
+)
+
+
+def redact_secrets(text: str, secrets: Sequence[str] = ()) -> str:
+    """Scrub API keys, bearer tokens, and secret query parameters from logs/errors."""
+
+    cleaned = text
+    for secret in secrets:
+        if secret:
+            cleaned = cleaned.replace(secret, "[REDACTED]")
+    cleaned = _AUTH_SECRET_RE.sub(lambda m: f"{m.group(1)} [REDACTED]", cleaned)
+    cleaned = _QUERY_SECRET_RE.sub(lambda m: f"{m.group(1)}[REDACTED]", cleaned)
+    return cleaned
 
 
 class CircuitState(StrEnum):
@@ -317,6 +343,68 @@ class ReplayJunctionBoardProvider:
         )
 
 
+class RailifyStandardV1Entry(BaseModel):
+    """Strict v1 entry schema forbidding undocumented payload fields."""
+
+    model_config = ConfigDict(extra="forbid")
+
+    train_number: str = Field(pattern=r"^\d{5}$")
+    station_code: str = Field(pattern=r"^[A-Z0-9]{2,8}$")
+    event_type: Literal["arr", "dep", "pass"]
+    observed_at: str
+    delay_min: int = Field(ge=-120, le=2_880)
+    source: str = Field(default="junction_board_sweep", min_length=1, max_length=64)
+    confidence: str = Field(default="confirmed", min_length=1, max_length=64)
+
+    @field_validator("observed_at")
+    @classmethod
+    def validate_observed_at(cls, value: str) -> str:
+        parsed = datetime.fromisoformat(value)
+        if parsed.tzinfo is None:
+            raise ValueError("observed_at must include timezone offset")
+        return value
+
+
+class RailifyStandardV1Payload(BaseModel):
+    """Strict railify_standard_v1 upstream junction-board payload contract."""
+
+    model_config = ConfigDict(extra="forbid")
+
+    station_code: str = Field(pattern=r"^[A-Z0-9]{2,8}$")
+    swept_at: str
+    provider: str = Field(min_length=1, max_length=64)
+    entries: list[RailifyStandardV1Entry]
+
+    @field_validator("swept_at")
+    @classmethod
+    def validate_swept_at(cls, value: str) -> str:
+        parsed = datetime.fromisoformat(value)
+        if parsed.tzinfo is None:
+            raise ValueError("swept_at must include timezone offset")
+        return value
+
+
+def parse_railify_standard_v1(raw_bytes: bytes) -> JunctionBoardPayload:
+    """Validate strict railify_standard_v1 JSON bytes into canonical JunctionBoardPayload."""
+
+    strict_payload = RailifyStandardV1Payload.model_validate_json(raw_bytes)
+    return JunctionBoardPayload(
+        station_code=strict_payload.station_code,
+        swept_at=strict_payload.swept_at,
+        provider=strict_payload.provider,
+        entries=[
+            JunctionBoardEntry.model_validate(entry.model_dump())
+            for entry in strict_payload.entries
+        ],
+    )
+
+
+JunctionBoardAdapter = Callable[[bytes], JunctionBoardPayload]
+JUNCTION_ADAPTERS: dict[str, JunctionBoardAdapter] = {
+    "railify_standard_v1": parse_railify_standard_v1,
+}
+
+
 def _default_http_transport(url: str, timeout_seconds: float) -> bytes:
     request = urllib.request.Request(
         url,
@@ -328,7 +416,7 @@ def _default_http_transport(url: str, timeout_seconds: float) -> bytes:
 
 
 class HttpJunctionBoardProvider:
-    """Env-gated HTTP board provider with timeout, schema validation, and circuit breaker."""
+    """Env-gated HTTP board provider with adapter parsing, auth redaction, and circuit breaker."""
 
     name = "http_junction_board"
 
@@ -339,9 +427,13 @@ class HttpJunctionBoardProvider:
         base_url: str | None = None,
         timeout_seconds: float | None = None,
         source: str = "junction_board_http",
+        adapter: str | None = None,
+        api_key: str | None = None,
+        auth_header: str | None = None,
         retry_policy: RetryPolicy | None = None,
         circuit_breaker: CircuitBreaker | None = None,
         transport: Callable[[str, float], bytes] | None = None,
+        http_transport: httpx.BaseTransport | None = None,
         sleep_fn: Callable[[float], None] = time.sleep,
     ) -> None:
         if enabled is None:
@@ -351,17 +443,65 @@ class HttpJunctionBoardProvider:
             base_url = os.getenv("RAILIFY_LIVE_JUNCTION_BASE_URL", "").strip()
         if timeout_seconds is None:
             timeout_seconds = float(os.getenv("RAILIFY_LIVE_JUNCTION_TIMEOUT_SECONDS", "5.0"))
+        if adapter is None:
+            adapter = os.getenv("RAILIFY_LIVE_JUNCTION_ADAPTER", "railify_standard_v1").strip()
+        if api_key is None:
+            env_key = os.getenv("RAILIFY_LIVE_JUNCTION_API_KEY", "").strip()
+            api_key = env_key or None
+        if auth_header is None:
+            auth_header = (
+                os.getenv("RAILIFY_LIVE_JUNCTION_AUTH_HEADER", "Authorization").strip()
+                or "Authorization"
+            )
+
+        resolved_adapter = adapter or "railify_standard_v1"
+        if resolved_adapter not in JUNCTION_ADAPTERS:
+            raise ValueError(f"Unsupported junction board adapter: {resolved_adapter}")
 
         self.enabled = enabled
         self.base_url = base_url.rstrip("/")
         self.timeout_seconds = max(0.5, min(30.0, timeout_seconds))
         self.source = source
+        self.adapter_name = resolved_adapter
+        self._adapter_fn = JUNCTION_ADAPTERS[resolved_adapter]
+        self._api_key = api_key
+        self.auth_header = auth_header
         self.retry_policy = retry_policy or RetryPolicy(
             max_attempts=3, initial_delay_seconds=1, max_delay_seconds=8
         )
         self.circuit_breaker = circuit_breaker or CircuitBreaker(source)
-        self._transport = transport or _default_http_transport
+        self._transport = transport
+        self._http_transport = http_transport
         self._sleep_fn = sleep_fn
+
+    def __repr__(self) -> str:
+        has_key = bool(self._api_key)
+        return (
+            f"HttpJunctionBoardProvider(enabled={self.enabled!r}, "
+            f"adapter={self.adapter_name!r}, source={self.source!r}, has_api_key={has_key!r})"
+        )
+
+    def _secrets(self) -> tuple[str, ...]:
+        return (self._api_key,) if self._api_key else ()
+
+    def _fetch_bytes(self, url: str) -> bytes:
+        if self._transport is not None:
+            return self._transport(url, self.timeout_seconds)
+
+        headers = {
+            "Accept": "application/json",
+            "User-Agent": "Railify-Sweeper/1.0",
+        }
+        if self._api_key:
+            headers[self.auth_header] = self._api_key
+
+        with httpx.Client(
+            transport=self._http_transport,
+            timeout=self.timeout_seconds,
+        ) as client:
+            response = client.get(url, headers=headers)
+            response.raise_for_status()
+            return response.content
 
     def fetch_board(self, station_code: str, as_of: datetime) -> JunctionBoardPayload:
         if not self.enabled or not self.base_url:
@@ -375,22 +515,40 @@ class HttpJunctionBoardProvider:
         code = station_code.upper()
         query = urlencode({"station_code": code, "as_of": as_of.isoformat()})
         url = f"{self.base_url}/boards/{code}?{query}"
+        secrets = self._secrets()
 
         last_error: Exception | None = None
         for attempt in range(1, self.retry_policy.max_attempts + 1):
             try:
-                raw_bytes = self._transport(url, self.timeout_seconds)
-                payload = JunctionBoardPayload.model_validate_json(raw_bytes)
+                raw_bytes = self._fetch_bytes(url)
+                payload = self._adapter_fn(raw_bytes)
                 if payload.station_code != code:
                     raise ConnectorPayloadError(
                         f"station_code mismatch: expected {code}, got {payload.station_code}"
                     )
                 self.circuit_breaker.record_success()
                 return payload
+            except ConnectorPayloadError as exc:
+                last_error = ConnectorPayloadError(redact_secrets(str(exc), secrets))
             except (ValidationError, json.JSONDecodeError, ValueError) as exc:
-                last_error = ConnectorPayloadError(f"invalid junction board payload: {exc}")
-            except (urllib.error.URLError, TimeoutError, OSError, RuntimeError) as exc:
-                last_error = exc
+                safe_msg = redact_secrets(str(exc), secrets)
+                last_error = ConnectorPayloadError(f"invalid junction board payload: {safe_msg}")
+            except httpx.HTTPStatusError as exc:
+                safe_body = redact_secrets(exc.response.text[:256], secrets)
+                last_error = ConnectorUpstreamError(
+                    f"upstream junction board HTTP {exc.response.status_code}: {safe_body}"
+                )
+            except (
+                httpx.HTTPError,
+                urllib.error.URLError,
+                TimeoutError,
+                OSError,
+                RuntimeError,
+            ) as exc:
+                safe_msg = redact_secrets(str(exc), secrets)
+                last_error = ConnectorUpstreamError(
+                    f"upstream junction board request failed ({type(exc).__name__}): {safe_msg}"
+                )
 
             if attempt < self.retry_policy.max_attempts:
                 self._sleep_fn(float(self.retry_policy.delay_seconds(attempt)))

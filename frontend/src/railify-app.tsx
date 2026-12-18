@@ -1269,6 +1269,26 @@ export function App() {
                     ? nationalPulse.data_provenance.replace(/_/g, " ")
                     : "loading"}
                 </span>
+                <span
+                  className="pulse-live-feed"
+                  data-testid="pulse-live-feed-status"
+                  data-sweeper-state={nationalPulse?.sweeper_state ?? "disabled"}
+                  title={
+                    nationalPulse?.last_sweep_age_sec != null
+                      ? `Last junction sweep ${Math.round(nationalPulse.last_sweep_age_sec)}s ago`
+                      : "Junction board sweeper telemetry"
+                  }
+                >
+                  {nationalPulse?.sweeper_state === "healthy"
+                    ? `Live Feed${
+                        (nationalPulse.live_anchored_count ?? 0) > 0
+                          ? ` (${nationalPulse.live_anchored_count} anchored)`
+                          : ""
+                      }`
+                    : nationalPulse?.sweeper_state === "degraded_circuit_open"
+                      ? "Live Feed: Fallback"
+                      : "Feed: Schedule"}
+                </span>
                 <button
                   type="button"
                   className={

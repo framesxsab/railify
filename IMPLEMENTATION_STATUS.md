@@ -221,6 +221,26 @@ approved timetable/operational feed and station master before public deployment.
     `capture:screenshots` (`10/10` desktop/mobile layout checks with zero
     overlaps or horizontal overflow).
 
+- Track B production container/proxy deployment, live junction-board adapter
+  wiring & operational readiness:
+  - Added `sqlite-lite` and `postgres` profiles in `compose.yaml`,
+    `compose.prod.yaml`, and `deploy/Caddyfile` (`read_only: true`, non-root,
+    `cap_drop: [ALL]`, `no-new-privileges:true`, HSTS/CSP, un-gzipped `206`
+    PMTiles/terrain, internal-only `/api/metrics`, trusted-proxy
+    `X-Forwarded-For`). All five `docker compose ... config --quiet` checks
+    passed.
+  - Added idempotent `scripts/load_national_to_postgres.py` and PostGIS EWKB
+    hex `LineString` decoding in `app/runtime.py`.
+  - Upgraded `HttpJunctionBoardProvider` (`railify_standard_v1` strict adapter,
+    secret redaction, `httpx`, `RetryPolicy`, `CircuitBreaker`) and
+    `BackgroundSweeperService` (12-hub rotation, rolling 48h `run_events`
+    eviction), wired into FastAPI `lifespan` with `/readyz` and
+    `/api/radar/pulse` telemetry + National Pulse HUD status badge.
+  - Expanded `scripts/verify_deployment.py` (`verify_operational_smoke`) and
+    added `tests/test_track_b_ops.py` (`5 passed`).
+  - Updated `docs/OPERATIONS.md`, `docs/ARCHITECTURE.md`, `README.md`, and
+    `CHANGELOG.md`.
+
 ## Open verification and release gates
 
 - No public Alpha deployment exists; no approved backend host is configured.

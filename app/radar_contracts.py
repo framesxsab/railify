@@ -44,6 +44,7 @@ PriorTier = Literal[
 RunStatus = Literal["scheduled", "running", "completed", "cancelled", "diverted"]
 EventType = Literal["arr", "dep", "pass"]
 DataProvenance = Literal["real_timetable", "synthetic_scale_fixture", "mixed"]
+SweeperState = Literal["disabled", "healthy", "degraded_circuit_open"]
 
 
 class TrainTemplate(BaseModel):
@@ -233,6 +234,9 @@ class NationalPulseResponse(BaseModel):
     mean_delay_min: float
     data_provenance: DataProvenance
     top_bottlenecks: list[NationalBottleneck]
+    sweeper_state: SweeperState = "disabled"
+    last_sweep_age_sec: float | None = None
+    live_anchored_count: int = Field(default=0, ge=0)
 
 
 class UpcomingStopETA(BaseModel):

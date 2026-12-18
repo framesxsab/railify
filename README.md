@@ -52,25 +52,27 @@ Select the backend via `RAILIFY_RUNTIME_BACKEND`:
    via `RAILIFY_DATABASE_URL` (`pool_pre_ping`, `RAILIFY_DB_POOL_SIZE`,
    `RAILIFY_DB_MAX_OVERFLOW`).
 
-## One-command Docker Compose startup
+## Docker Compose deployment profiles
 
-`compose.yaml` launches both `database` (PostGIS 17 / 3.5) and `railify`:
+`compose.yaml` (plus `compose.prod.yaml` and `deploy/Caddyfile`) supports two
+hardened profiles (`read_only: true`, non-root user, `cap_drop: [ALL]`,
+`no-new-privileges:true`):
 
 ```powershell
-# Default dual_corridor mode
-docker compose up --build
+# Lean single-node VPS mode (national_sqlite + read-only DB/PMTiles/terrain + Caddy)
+docker compose --profile sqlite-lite up -d --build
 
-# National SQLite mode (mounts ./data/local read-only at /app/data/local)
-$env:RAILIFY_RUNTIME_BACKEND = "national_sqlite"
-$env:RAILIFY_DATA_DIR = "./data/local"
-docker compose up --build
+# Multi-worker PostGIS mode (PostGIS 17/3.5 + Alembic + SweeperLeaseManager + Caddy)
+docker compose --profile postgres up -d --build
+uv run python scripts/load_national_to_postgres.py --run-migrations
 ```
 
-Set `RAILIFY_DEPLOYMENT_MODE=production` and `RAILIFY_ALLOWED_HOSTS` to only
-public hostname(s) before operational deployment. Production startup fails closed
-on local/wildcard hosts, demo/pilot manifests, and synthetic graph, history, or
-forecast inputs. `RAILIFY_SWEEPER_ENABLED` and
-`RAILIFY_LIVE_JUNCTION_HTTP_ENABLED` default to `false`.
+Caddy enforces HSTS/CSP, preserves un-gzipped `206 Partial Content` byte-range
+streaming on `/api/tiles/india-rail.pmtiles` and `/api/terrain/*`, and blocks
+`/api/metrics` from external ingress. Both `RAILIFY_SWEEPER_ENABLED` and
+`RAILIFY_LIVE_JUNCTION_HTTP_ENABLED` default to `false`; see
+[docs/OPERATIONS.md](docs/OPERATIONS.md) for `compose.prod.yaml`,
+`railify_standard_v1` live-adapter wiring, and backup/restore steps.
 
 ## Reproducible artifacts & checksums
 

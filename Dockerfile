@@ -39,7 +39,8 @@ COPY alembic.ini ./
 COPY migrations ./migrations
 COPY --from=frontend /frontend/dist ./app/static
 
-RUN groupadd --system railify \
+RUN mkdir -p /app/data/local /app/data/phase5 \
+    && groupadd --system railify \
     && useradd --system --gid railify --home-dir /app --shell /usr/sbin/nologin railify \
     && chown -R railify:railify /app
 
@@ -47,5 +48,5 @@ USER railify
 
 EXPOSE 8000
 HEALTHCHECK --interval=30s --timeout=3s --start-period=10s --retries=3 \
-  CMD python -c "from urllib.request import urlopen; urlopen('http://127.0.0.1:8000/api/health', timeout=2).read()"
+  CMD python -c "import os; from urllib.request import Request, urlopen; host = os.getenv('RAILIFY_ALLOWED_HOSTS', '127.0.0.1').split(',')[0].strip() or '127.0.0.1'; urlopen(Request('http://127.0.0.1:8000/healthz', headers={'Host': host}), timeout=2).read()"
 CMD ["uvicorn", "app.main:app", "--host", "0.0.0.0", "--port", "8000"]

@@ -695,6 +695,7 @@ class RadarEngine:
             OrderedDict()
         )
         self._event_idempotency_keys: set[tuple[str, str, str, str, str]] = set()
+        self._event_idempotency_ts: dict[tuple[str, str, str, str, str], datetime] = {}
         self.sightings: dict[tuple[str, str], list[CrowdSighting]] = defaultdict(list)
         self._frame_cache: OrderedDict[str, _RadarFrame] = OrderedDict()
 
@@ -911,8 +912,69 @@ class RadarEngine:
         with self._lock:
             self.events = {k: list(v) for k, v in self._base_events.items()}
             self._event_idempotency_keys.clear()
+            self._event_idempotency_ts.clear()
             self.sightings.clear()
             self._frame_cache.clear()
+
+    def evict_stale_events(
+        self,
+        as_of: datetime | None = None,
+        *,
+        max_age_hours: float = 48.0,
+    ) -> int:
+        """Evict in-memory run_events and idempotency keys older than max_age_hours."""
+
+        ref = (as_of or self.reference_time_ist).astimezone(IST)
+        cutoff = ref - timedelta(hours=max(1.0, max_age_hours))
+        evicted = 0
+        with self._lock:
+            new_events: dict[tuple[str, str], list[EventRecord]] = {}
+            for run_key, ev_list in self.events.items():
+                kept: list[EventRecord] = []
+                for ev in ev_list:
+                    if ev.observed_dt().astimezone(IST) >= cutoff:
+                        kept.append(ev)
+                    else:
+                        evicted += 1
+                if kept:
+                    new_events[run_key] = kept
+            self.events = new_events
+
+            expired_keys = [
+                k for k, ts in self._event_idempotency_ts.items() if ts < cutoff
+            ]
+            for k in expired_keys:
+                self._event_idempotency_ts.pop(k, None)
+                self._event_idempotency_keys.discard(k)
+
+            if evicted > 0:
+                self._frame_cache.clear()
+        return evicted
+
+    def live_anchored_count(self, as_of: datetime | None = None) -> int:
+        """Return non-sensitive count of runs with fresh (<=15m) live junction events."""
+
+        with self._lock:
+            if as_of is None and self._frame_cache:
+                latest_frame = next(reversed(self._frame_cache.values()))
+                return sum(
+                    1
+                    for t in latest_frame.compact_trains
+                    if t.confidence_tier == "live_anchored"
+                )
+            ref = (as_of or self.reference_time_ist).astimezone(IST)
+            count = 0
+            for ev_list in self.events.values():
+                latest_dt: datetime | None = None
+                for ev in ev_list:
+                    ev_dt = ev.observed_dt().astimezone(IST)
+                    if ev_dt <= ref and (latest_dt is None or ev_dt > latest_dt):
+                        latest_dt = ev_dt
+                if latest_dt is not None:
+                    age_min = (ref - latest_dt).total_seconds() / 60.0
+                    if 0.0 <= age_min <= 15.0:
+                        count += 1
+            return count
 
     def ingest_run_event(
         self,
@@ -932,6 +994,7 @@ class RadarEngine:
             existing.append(event)
             if idempotency_key is not None:
                 self._event_idempotency_keys.add(idempotency_key)
+                self._event_idempotency_ts[idempotency_key] = event.observed_dt().astimezone(IST)
             self._frame_cache.clear()
             return True
 
@@ -1314,6 +1377,7 @@ class RadarEngine:
             )
 
         candidates.sort(key=lambda item: item[0], reverse=True)
+        anchored = sum(1 for t in trains_slice if t.confidence_tier == "live_anchored")
         return NationalPulseResponse(
             query_time_ist=frame.query_ts_ist.isoformat(),
             active_trains=total,
@@ -1321,6 +1385,7 @@ class RadarEngine:
             mean_delay_min=mean_delay,
             data_provenance=effective_provenance,
             top_bottlenecks=[item[1] for item in candidates[:top_n]],
+            live_anchored_count=anchored,
         )
 
     def train_runs(self, train_number: str) -> list[TrainRunInstance]:
