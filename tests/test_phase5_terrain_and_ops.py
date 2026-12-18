@@ -406,11 +406,133 @@ def test_lazy_sqlite_runtime_parity_and_national_startup(tmp_path: Path) -> None
         (t.run_id, t.lat, t.lon, t.delay_min) for t in eager_trains
     ]
 
-    # If full national DB is present locally, verify < 4s boot target
+    # If full national DB is present locally, verify < 4s boot and real_timetable provenance
     nat_db = Path("data/local/railify-national.db")
     if nat_db.is_file():
         t0 = time.perf_counter()
         full_rt = load_national_sqlite_runtime(nat_db)
         boot_s = time.perf_counter() - t0
         assert boot_s < 4.0
-        assert len(full_rt.radar_engine.templates) == 12_400
+        assert len(full_rt.radar_engine.templates) >= 5_000
+        assert full_rt.radar_engine.data_provenance == "real_timetable"
+        assert all(
+            t.data_provenance == "real_timetable"
+            for t in full_rt.radar_engine.templates.values()
+        )
+
+
+def test_real_timetable_classifier_and_multihop_snapping(tmp_path: Path) -> None:
+    from scripts.build_national_schedules import (
+        classify_livery_and_category,
+        import_real_timetable_dump,
+    )
+
+    assert classify_livery_and_category("26401", "Katra - Srinagar Vande Bharat", "SF") == (
+        "vande_bharat",
+        "EMU-8",
+        "saffron_white",
+    )
+    assert classify_livery_and_category("13434", "Malda Town - Bengaluru Amrit Bharat", "Exp") == (
+        "amrit_bharat",
+        "LHB-22",
+        "amrit_orange_grey",
+    )
+    assert classify_livery_and_category("12951", "Mumbai Tejas Rajdhani", "Raj") == (
+        "rajdhani",
+        "LHB-22",
+        "crimson_rajdhani",
+    )
+    assert classify_livery_and_category("12004", "Lucknow Swarna Shatabdi", "Shtb") == (
+        "shatabdi",
+        "LHB-18",
+        "shatabdi_blue_silver",
+    )
+    assert classify_livery_and_category("12259", "Sealdah Duronto Express", "Drnt") == (
+        "duronto",
+        "LHB-22",
+        "duronto_vinyl",
+    )
+    assert classify_livery_and_category("12203", "Saharsa Garib Rath", "GR") == (
+        "garib_rath",
+        "LHB-18",
+        "garib_rath_green",
+    )
+    assert classify_livery_and_category("52541", "Darjeeling Himalayan Toy", "Toy") == (
+        "heritage",
+        "NG-7",
+        "heritage_hill",
+    )
+
+    # Verify multi-hop A* snapping, +1 day rollover, and audit report on a non-stop leg AAA -> CCC
+    stations = {
+        "AAA": (77.0, 28.0),
+        "BBB": (77.15, 28.05),
+        "CCC": (77.30, 28.10),
+    }
+    adj = {
+        "AAA": [("BBB", "section:AAA-BBB", 16.0, [(77.0, 28.0), (77.15, 28.05)])],
+        "BBB": [
+            ("AAA", "section:AAA-BBB", 16.0, [(77.15, 28.05), (77.0, 28.0)]),
+            ("CCC", "section:BBB-CCC", 16.0, [(77.15, 28.05), (77.30, 28.10)]),
+        ],
+        "CCC": [("BBB", "section:BBB-CCC", 16.0, [(77.30, 28.10), (77.15, 28.05)])],
+    }
+    dump_path = tmp_path / "sample_trains.json"
+    dump_path.write_text(
+        json.dumps(
+            [
+                {
+                    "trainNumber": "20999",
+                    "trainName": "Test Vande Bharat Express",
+                    "type": "VB",
+                    "overallDistanceKm": 32,
+                    "runningDays": {
+                        "MON": True,
+                        "TUE": True,
+                        "WED": True,
+                        "THU": True,
+                        "FRI": True,
+                        "SAT": True,
+                        "SUN": True,
+                    },
+                    "completeOrderedRoute": [
+                        {
+                            "sequence": 1,
+                            "stationCode": "AAA",
+                            "arrivalTime": None,
+                            "departureTime": "23:30:00",
+                            "journeyDay": 1,
+                            "distance": 0,
+                        },
+                        {
+                            "sequence": 2,
+                            "stationCode": "CCC",
+                            "arrivalTime": "00:15+1",
+                            "departureTime": None,
+                            "journeyDay": 2,
+                            "distance": 32,
+                        },
+                    ],
+                }
+            ]
+        ),
+        encoding="utf-8",
+    )
+    audit: dict[str, object] = {}
+    tpls, stops, legs, runs, _evs = import_real_timetable_dump(
+        dump_path,
+        stations,
+        adj,
+        "a" * 64,
+        section_gauges={"section:AAA-BBB": "broad", "section:BBB-CCC": "broad"},
+        audit_report=audit,
+    )
+    assert len(tpls) == 1
+    assert tpls[0].data_provenance == "real_timetable"
+    assert tpls[0].livery == "saffron_white"
+    assert stops[-1].arr_offset_min == 1455
+    assert legs[0].section_ids == ["section:AAA-BBB", "section:BBB-CCC"]
+    assert len(legs[0].coordinates) == len(legs[0].vertex_cum_km) == 3
+    assert audit["snapped_legs_osm"] == 1
+    assert audit["fallback_direct_legs"] == 0
+    assert len(runs) >= 1

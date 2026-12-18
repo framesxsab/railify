@@ -98,16 +98,21 @@ trains; **4,180 concurrently active trains** at `2026-07-02T14:30:00+05:30`) and
 ## Phase 5 lazy national runtime, USBRL 3D terrain & release preflight
 
 Measured via `uv run python scripts/release_preflight.py` on Windows 11 / Python 3.14.3 with
-`RAILIFY_RUNTIME_BACKEND=national_sqlite` against `data/local/railify-national.db` (8,391 stations,
-33,358 sections, 12,400 trains / 101,799 route legs), `data/local/india-rail.pmtiles`, and
-`data/phase5/usbrl-terrain.sqlite` (`230` Terrarium RGB PNG tiles across `z8–z12`, `9,949,184` bytes):
+`RAILIFY_RUNTIME_BACKEND=national_sqlite` against `data/local/railify-national.db` (**9,880**
+snapped OSM+Wikidata stations, **13,577** chain-walk compressed sections, **93.55%** largest
+broad-gauge backbone coverage; **5,306** templates / **384,334** stops / **379,028** route legs /
+**6,218** run instances with `100%` `data_provenance="real_timetable"` and `0` synthetic trains,
+`96.89%` corridor-snapped via A* + `32,355` passing hints), `data/local/india-rail.pmtiles`
+(`4,702,149` bytes), and `data/phase5/usbrl-terrain.sqlite` (`230` Terrarium RGB PNG tiles across
+`z8–z12`, `9,949,184` bytes):
 
 | Gate / Metric | Scope / Target | Measured Result |
 |---|---|---|
-| National SQLite lazy boot (`boot_seconds`) | Target `< 4.0 s` | `2.098 s` (`114,199` `__slots__` stops + lazy leg/coords/runs) |
-| Process RSS after radar + Trackside warm probes | Target `< 300.0 MB` | `284.9 MB` |
-| `GET /api/radar/active?bbox=68,6,97,36&zoom=5` (`p95`) | 25x in-process `TestClient` | `15.16 ms` |
-| `GET /api/trains/nearby?lat=26.4539&lon=80.3512&radius_km=5` (`p95`) | 25x Kanpur pin `TestClient` | `30.03 ms` |
-| Backend quality gates | `ruff` + `mypy app` (27 files) + `alembic check` + `pytest` | All pass (`116 passed`) |
-| Frontend lint & production build | ESLint (`0` errors/warnings) + Vite/TSC | `6.60 s` lint, `9.50 s` build |
-| Headless Chromium E2E (`npm run test:e2e`) | `radar.spec.ts` (Chenab 3D ride + `z14` overzoom) & `national.spec.ts` | `2 passed` (`58.62 s`, zero console/page/404 errors) |
+| National SQLite lazy boot (`boot_seconds`) | Target `< 4.0 s` | `2.206 s` (`384,334` `__slots__` stops + `sys.intern` + lazy `SlotsLegSpan`) |
+| Process RSS after radar + Trackside warm probes | Target `< 300.0 MB` | `291.5 MB` |
+| `GET /api/radar/active?bbox=68,6,97,36&zoom=5` (`p95`) | 25x in-process `TestClient` | `6.71 ms` |
+| `GET /api/trains/nearby?lat=26.4539&lon=80.3512&radius_km=5` (`p95`) | 25x Kanpur pin `TestClient` | `6.23 ms` |
+| Backend quality gates | `ruff` + `mypy app` (27 files) + `alembic check` + `pytest` | All pass (`117 passed`) |
+| Frontend lint & production build | ESLint (`0` errors/warnings) + Vite/TSC | `4.22 s` lint, `6.97 s` build |
+| Headless Chromium E2E (`npm run test:e2e`) | `radar.spec.ts` (Chenab 3D ride + `z14` overzoom) & `national.spec.ts` | `2 passed` (`51.31 s`, zero console/page/404 errors) |
+| Mobile Lighthouse (4G/CPU throttled, `national_sqlite`) | `Accessibility = 100`, `CLS < 0.10` | `Accessibility 100`, `CLS 0.0978`, `Performance 63` (`FCP 2.24 s`, `LCP 3.03 s`) |

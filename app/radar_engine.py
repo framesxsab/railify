@@ -57,6 +57,7 @@ CROWD_CORROBORATED_BASE_KM = 0.2
 PRIOR_SPREAD_KM_PER_MIN = 0.5
 LEG_CACHE_MAX = 512
 TRAIN_LEGS_CACHE_MAX = 128
+TRAIN_LEG_SPANS_CACHE_MAX = 1024
 
 
 @dataclass(slots=True, frozen=True)
@@ -131,6 +132,18 @@ class SlotsRunEvent:
         return datetime.fromisoformat(self.observed_at)
 
 
+@dataclass(slots=True, frozen=True)
+class SlotsLegSpan:
+    """Lightweight __slots__ leg span without geometry coordinates for Trackside Radar."""
+
+    from_seq: int
+    to_seq: int
+    from_code: str
+    section_ids: tuple[str, ...] | list[str]
+    start_cum_km: float
+    end_cum_km: float
+
+
 TemplateRecord = TrainTemplate | SlotsTemplate
 StopRecord = TrainTemplateStop | SlotsStop
 RunRecord = TrainRunInstance | SlotsRunInstance
@@ -140,6 +153,7 @@ LegBatchLoader = Callable[
     dict[tuple[str, int, int], TrainRouteLeg],
 ]
 TrainLegsLoader = Callable[[str], dict[tuple[int, int], TrainRouteLeg]]
+TrainLegSpansLoader = Callable[[str], dict[tuple[int, int], SlotsLegSpan]]
 
 
 def _bearing_deg(a: tuple[float, float], b: tuple[float, float]) -> float:
@@ -613,7 +627,9 @@ RADAR_FRAME_TTL_SECONDS = 10.0
 RADAR_FRAME_CACHE_MAX = 3
 ZOOM_TIER_LOW_MAX = 7.0
 ZOOM_TIER_LOW_CAP = 250
-FLAGSHIP_CATEGORIES = frozenset({"vande_bharat", "rajdhani", "shatabdi", "duronto"})
+FLAGSHIP_CATEGORIES = frozenset(
+    {"vande_bharat", "amrit_bharat", "rajdhani", "shatabdi", "duronto"}
+)
 RIPPLE_ORDER: dict[str, int] = {"none": 0, "low": 1, "moderate": 2, "high": 3}
 
 
@@ -669,9 +685,13 @@ class RadarEngine:
         self.frame_build_observer = frame_build_observer
         self._batch_leg_loader: LegBatchLoader | None = None
         self._train_legs_loader: TrainLegsLoader | None = None
+        self._train_leg_spans_loader: TrainLegSpansLoader | None = None
         self._section_runs_loader: Callable[[], dict[str, list[RunRecord]]] | None = None
         self._leg_cache: OrderedDict[tuple[str, int, int], TrainRouteLeg] = OrderedDict()
         self._train_legs_cache: OrderedDict[str, dict[tuple[int, int], TrainRouteLeg]] = (
+            OrderedDict()
+        )
+        self._train_leg_spans_cache: OrderedDict[str, dict[tuple[int, int], SlotsLegSpan]] = (
             OrderedDict()
         )
         self._event_idempotency_keys: set[tuple[str, str, str, str, str]] = set()
@@ -790,6 +810,7 @@ class RadarEngine:
         section_to_runs: dict[str, list[RunRecord]],
         batch_leg_loader: LegBatchLoader,
         train_legs_loader: TrainLegsLoader,
+        train_leg_spans_loader: TrainLegSpansLoader | None = None,
         section_runs_loader: Callable[[], dict[str, list[RunRecord]]] | None = None,
         delay_priors: DelayPriorEngine | None = None,
         frame_build_observer: Callable[[float], None] | None = None,
@@ -806,6 +827,7 @@ class RadarEngine:
         engine._section_runs_loader = section_runs_loader
         engine._batch_leg_loader = batch_leg_loader
         engine._train_legs_loader = train_legs_loader
+        engine._train_leg_spans_loader = train_leg_spans_loader
         engine._base_events = {k: list(v) for k, v in events.items()}
         engine.events = {k: list(v) for k, v in events.items()}
         return engine
@@ -859,6 +881,25 @@ class RadarEngine:
             while len(self._train_legs_cache) > TRAIN_LEGS_CACHE_MAX:
                 self._train_legs_cache.popitem(last=False)
             return fetched
+
+    def get_train_leg_spans(
+        self, train_number: str
+    ) -> Mapping[tuple[int, int], TrainRouteLeg | SlotsLegSpan]:
+        with self._lock:
+            if self._train_leg_spans_loader is not None:
+                cached = self._train_leg_spans_cache.get(train_number)
+                if cached is not None:
+                    self._train_leg_spans_cache.move_to_end(train_number)
+                    return cached
+                fetched = self._train_leg_spans_loader(train_number)
+                self._train_leg_spans_cache[train_number] = fetched
+                self._train_leg_spans_cache.move_to_end(train_number)
+                while len(self._train_leg_spans_cache) > TRAIN_LEG_SPANS_CACHE_MAX:
+                    self._train_leg_spans_cache.popitem(last=False)
+                return fetched
+            if self._train_legs_loader is not None:
+                return self.get_train_legs(train_number)
+            return self.legs.get(train_number, {})
 
     def invalidate_frame_cache(self) -> None:
         with self._lock:

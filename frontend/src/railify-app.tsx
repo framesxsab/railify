@@ -240,10 +240,16 @@ type SectionRippleReport = {
 
 const LIVERY_LABELS: Record<string, string> = {
   saffron_white: "Vande Bharat",
+  amrit_orange_grey: "Amrit Bharat",
   crimson_rajdhani: "Rajdhani LHB",
-  utkrisht_blue: "Utkrisht / Shatabdi",
-  memu_silver_blue: "MEMU EMU",
+  shatabdi_blue_silver: "Shatabdi / Jan Shatabdi",
+  duronto_vinyl: "Duronto Vinyl",
+  garib_rath_green: "Garib Rath",
+  utkrisht_blue: "Superfast LHB",
+  express_icf: "Express ICF",
+  memu_silver_blue: "MEMU / Passenger",
   vistadome_green: "Vistadome",
+  heritage_hill: "Heritage Hill",
 };
 
 function formatDeltaMin(deltaMin: number): string {
@@ -1255,11 +1261,14 @@ export function App() {
                 <span className="pulse-pill">
                   <strong>{nationalPulse ? `+${nationalPulse.mean_delay_min}m` : "—"}</strong> mean delay
                 </span>
-                {nationalPulse && (
-                  <span className="pulse-provenance" data-provenance={nationalPulse.data_provenance}>
-                    {nationalPulse.data_provenance.replace(/_/g, " ")}
-                  </span>
-                )}
+                <span
+                  className="pulse-provenance"
+                  data-provenance={nationalPulse?.data_provenance ?? "loading"}
+                >
+                  {nationalPulse
+                    ? nationalPulse.data_provenance.replace(/_/g, " ")
+                    : "loading"}
+                </span>
                 <button
                   type="button"
                   className={
@@ -1320,27 +1329,38 @@ export function App() {
                 >
                   Launch Chenab Bridge 3D Ride
                 </button>
-                {nationalPulse?.top_bottlenecks.slice(0, 3).map((bn: NationalBottleneck) => (
-                  <button
-                    key={bn.section_id}
-                    type="button"
-                    className={`bottleneck-chip risk-${bn.ripple_risk}`}
-                    data-testid={`bottleneck-${bn.section_id}`}
-                    onClick={() => {
-                      setShowHeatmap(true);
-                      setFlyToTarget({
-                        latitude: bn.center_lat,
-                        longitude: bn.center_lon,
-                        zoom: 9.8,
-                        nonce: Date.now(),
-                      });
-                      void inspectRippleSection(bn.section_id);
-                    }}
-                  >
-                    <strong>{bn.label}</strong>
-                    <span>+{bn.mean_delay_min}m</span>
-                  </button>
-                ))}
+                {nationalPulse
+                  ? nationalPulse.top_bottlenecks.slice(0, 3).map((bn: NationalBottleneck) => (
+                      <button
+                        key={bn.section_id}
+                        type="button"
+                        className={`bottleneck-chip risk-${bn.ripple_risk}`}
+                        data-testid={`bottleneck-${bn.section_id}`}
+                        onClick={() => {
+                          setShowHeatmap(true);
+                          setFlyToTarget({
+                            latitude: bn.center_lat,
+                            longitude: bn.center_lon,
+                            zoom: 9.8,
+                            nonce: Date.now(),
+                          });
+                          void inspectRippleSection(bn.section_id);
+                        }}
+                      >
+                        <strong>{bn.label}</strong>
+                        <span>+{bn.mean_delay_min}m</span>
+                      </button>
+                    ))
+                  : [0, 1, 2].map((idx) => (
+                      <span
+                        key={idx}
+                        className="bottleneck-chip bottleneck-placeholder"
+                        aria-hidden="true"
+                      >
+                        <strong>XXXX-XXXX</strong>
+                        <span>+0.0m</span>
+                      </span>
+                    ))}
               </div>
             </div>
             <div className="map-canvas-wrap">

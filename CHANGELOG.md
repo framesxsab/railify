@@ -27,8 +27,20 @@
     input (`pointerdown`/`dragstart`/`wheel`/`touchstart`) with "Re-lock Follow"
     chip, and Live Elevation & Grade SVG telemetry strip.
   - Implemented lazy `__slots__` national runtime (`RAILIFY_RUNTIME_BACKEND=national_sqlite`
-    | `postgres` | `dual_corridor`) in `app/runtime.py` booting 8,391 stations /
-    33,358 sections / 12,400 trains in `2.098 s` and `284.9 MB` RSS.
+    | `postgres` | `dual_corridor`) in `app/runtime.py` with `sys.intern`, post-boot
+    `gc.collect()`, bounded LRU frame/leg caches, and lightweight `SlotsLegSpan`
+    queries (`get_train_leg_spans`) for Trackside Radar, booting 9,880 stations /
+    13,577 sections / 5,306 real trains (`100%` `real_timetable`, `0` synthetic)
+    in `2.206 s` and `291.5 MB` RSS (`6.71 ms` p95 radar, `6.23 ms` p95 Kanpur
+    trackside).
+  - Upgraded `scripts/build_national_schedules.py` to import 100% open Indian
+    Railways timetables (`5,306` trains, `384,334` stops, `379,028` legs, `96.89%`
+    corridor-snapped via A* + `32,355` passing hints, monotonic multi-day clock
+    rollover up to `111.3 h`, 10-livery deterministic classifier), rebuilt
+    `data/local/india-rail.pmtiles` (`4.70 MB`), offset the 3D Chenab bridge
+    label above the viaduct layer, stabilized mobile layout (`CLS 0.0978`,
+    `Accessibility 100`), and passed `scripts/release_preflight.py` (`117` pytest,
+    `2` Playwright E2E, `10/10` desktop/mobile screenshot geometry checks).
   - Added `/healthz`, `/readyz`, Alembic `0005_phase5_terrain_and_ops.py`
     (`sweeper_leases` lock table + `RAILIFY_SWEEPER_ENABLED=false` default),
     PostgreSQL pool configuration (`pool_pre_ping`, `pool_size`,

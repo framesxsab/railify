@@ -94,28 +94,32 @@ test.describe("Phase 5 National SQLite Runtime E2E", () => {
       });
     });
 
-    // Verify /readyz returns 200 with national_sqlite metadata
+    // Verify /readyz returns 200 with national_sqlite real_timetable metadata
     const readyResp = await page.request.get(`${NATIONAL_URL}/readyz`);
     expect(readyResp.status()).toBe(200);
     const readyBody = (await readyResp.json()) as {
       status: string;
       backend_mode: string;
       station_count: number;
+      data_provenance: string;
     };
     expect(readyBody.status).toBe("ready");
     expect(readyBody.backend_mode).toBe("national_sqlite");
     expect(readyBody.station_count).toBeGreaterThan(8000);
+    expect(readyBody.data_provenance).toBe("real_timetable");
 
     await page.goto(NATIONAL_URL);
     const mapRegion = page.locator(".rail-map");
     await expect(mapRegion).toHaveAttribute("data-map-ready", "true", { timeout: 20_000 });
 
-    // z4 National Pulse + mixed provenance badge
+    // z4 National Pulse + real_timetable provenance badge
     const pulseStrip = page.getByTestId("national-pulse-strip");
-    await expect(pulseStrip).toContainText("4180", { timeout: 15_000 });
-    await expect(pulseStrip.locator(".pulse-provenance")).toContainText("mixed");
+    await expect(pulseStrip.locator(".pulse-provenance")).toContainText("real timetable", {
+      timeout: 15_000,
+    });
+    await expect(pulseStrip).toContainText(/\d{4}\s*active/, { timeout: 15_000 });
 
-    // Toggle data_provenance -> Real Schedules Only
+    // Toggle data_provenance -> Real Schedules Only and verify real_timetable remains clean
     const provBtn = page.getByTestId("provenance-filter-toggle");
     const realPulsePromise = page.waitForResponse(
       (resp) =>
@@ -137,7 +141,7 @@ test.describe("Phase 5 National SQLite Runtime E2E", () => {
     );
     await provBtn.click();
     await allPulsePromise;
-    await expect(pulseStrip).toContainText("4180", { timeout: 10_000 });
+    await expect(pulseStrip).toContainText(/\d{4}\s*active/, { timeout: 10_000 });
 
     const bottleneckChip = pulseStrip.locator(".bottleneck-chip").first();
     await expect(bottleneckChip).toBeVisible();

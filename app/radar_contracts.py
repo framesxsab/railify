@@ -13,14 +13,17 @@ from app.data_contracts import Provenance
 
 TrainCategory = Literal[
     "vande_bharat",
+    "amrit_bharat",
     "rajdhani",
     "shatabdi",
     "duronto",
+    "garib_rath",
     "superfast",
     "express",
     "mail",
     "memu",
     "passenger",
+    "heritage",
     "freight_other",
 ]
 

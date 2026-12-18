@@ -5,6 +5,7 @@ from __future__ import annotations
 import gc
 import json
 import sqlite3
+import sys
 import threading
 from collections import OrderedDict, defaultdict
 from collections.abc import Callable, Sequence
@@ -72,6 +73,7 @@ from app.radar_engine import (
     EventRecord,
     RadarEngine,
     RunRecord,
+    SlotsLegSpan,
     SlotsRunEvent,
     SlotsRunInstance,
     SlotsStop,
@@ -225,16 +227,16 @@ def load_national_sqlite_runtime(
         state_cache: dict[tuple[str, str], State] = {}
         zone_cache: dict[tuple[str, str], Zone] = {}
         for code, st_id, name, sc, sn, zc, zn, lat, lon in station_rows:
-            code_s = str(code)
+            code_s = sys.intern(str(code))
             lat_f = float(lat)
             lon_f = float(lon)
             station_coords[code_s] = (lon_f, lat_f)
-            st_key = (str(sc), str(sn))
+            st_key = (sys.intern(str(sc)), sys.intern(str(sn)))
             state_obj = state_cache.get(st_key)
             if state_obj is None:
                 state_obj = State.model_construct(code=st_key[0], name=st_key[1])
                 state_cache[st_key] = state_obj
-            zn_key = (str(zc), str(zn))
+            zn_key = (sys.intern(str(zc)), sys.intern(str(zn)))
             zone_obj = zone_cache.get(zn_key)
             if zone_obj is None:
                 zone_obj = Zone.model_construct(code=zn_key[0], name=zn_key[1])
@@ -278,9 +280,9 @@ def load_national_sqlite_runtime(
             gauge_val = gauge_map[str(gauge_s)]
             dir_val = dir_map[str(dir_s)]
             dist_f = float(dist_km)
-            sid_s = str(sid)
-            fc_s = str(fc)
-            tc_s = str(tc)
+            sid_s = sys.intern(str(sid))
+            fc_s = sys.intern(str(fc))
+            tc_s = sys.intern(str(tc))
             x1, y1 = station_coords[fc_s]
             x2, y2 = station_coords[tc_s]
             # Coarse endpoint bbox padded up to 0.35 deg for O(1) boot
@@ -358,20 +360,20 @@ def load_national_sqlite_runtime(
             "origin_code, destination_code, corridor_3d_ready, valid_from, valid_to, "
             "data_provenance FROM train_templates"
         ):
-            t_num = str(num)
+            t_num = sys.intern(str(num))
             templates[t_num] = SlotsTemplate(
                 train_number=t_num,
                 name=str(name),
-                category=cast(TrainCategory, str(cat)),
-                rake_type=str(rake),
-                livery=str(livery),
+                category=cast(TrainCategory, sys.intern(str(cat))),
+                rake_type=sys.intern(str(rake)),
+                livery=sys.intern(str(livery)),
                 run_days_bitmask=int(mask),
-                origin_code=str(orig),
-                destination_code=str(dest),
+                origin_code=sys.intern(str(orig)),
+                destination_code=sys.intern(str(dest)),
                 corridor_3d_ready=bool(c3d),
-                valid_from=str(v_from),
-                valid_to=str(v_to) if v_to is not None else None,
-                data_provenance=cast(DataProvenance, str(d_prov)),
+                valid_from=sys.intern(str(v_from)),
+                valid_to=sys.intern(str(v_to)) if v_to is not None else None,
+                data_provenance=cast(DataProvenance, sys.intern(str(d_prov))),
             )
 
         stops_by_train: dict[str, list[StopRecord]] = defaultdict(list)
@@ -379,12 +381,12 @@ def load_national_sqlite_runtime(
             "SELECT train_number, seq, station_code, is_halt, arr_offset_min, dep_offset_min, "
             "min_halt_min, dist_km FROM train_template_stops ORDER BY train_number, seq"
         ):
-            t_num = str(num)
+            t_num = sys.intern(str(num))
             stops_by_train[t_num].append(
                 SlotsStop(
                     train_number=t_num,
                     seq=int(seq),
-                    station_code=str(scode),
+                    station_code=sys.intern(str(scode)),
                     is_halt=bool(is_halt),
                     arr_offset_min=int(arr_m) if arr_m is not None else None,
                     dep_offset_min=int(dep_m) if dep_m is not None else None,
@@ -412,16 +414,16 @@ def load_national_sqlite_runtime(
             "FROM train_run_instances"
         ):
             rec = SlotsRunInstance(
-                train_number=str(num),
-                start_date_ist=str(sdate),
-                status=cast(RunStatus, str(status)),
-                last_station_code=str(last_st) if last_st is not None else None,
+                train_number=sys.intern(str(num)),
+                start_date_ist=sys.intern(str(sdate)),
+                status=cast(RunStatus, sys.intern(str(status))),
+                last_station_code=sys.intern(str(last_st)) if last_st is not None else None,
                 last_event_at=str(last_ev) if last_ev is not None else None,
                 delay_min=int(delay_m),
-                confidence_tier=cast(ConfidenceTier, str(conf)),
+                confidence_tier=cast(ConfidenceTier, sys.intern(str(conf))),
                 uncertainty_km=float(unc_km),
-                source=str(src),
-                updated_at=str(upd),
+                source=sys.intern(str(src)),
+                updated_at=sys.intern(str(upd)),
             )
             runs_by_train[rec.train_number].append(rec)
             run_instances.append(rec)
@@ -433,20 +435,21 @@ def load_national_sqlite_runtime(
         ):
             ev = SlotsRunEvent(
                 id=str(ev_id),
-                train_number=str(num),
-                start_date_ist=str(sdate),
-                station_code=str(scode),
-                event_type=cast(EventType, str(ev_type)),
+                train_number=sys.intern(str(num)),
+                start_date_ist=sys.intern(str(sdate)),
+                station_code=sys.intern(str(scode)),
+                event_type=cast(EventType, sys.intern(str(ev_type))),
                 observed_at=str(obs_at),
                 delay_min=int(delay_m),
-                source=str(src),
-                confidence=str(conf),
+                source=sys.intern(str(src)),
+                confidence=sys.intern(str(conf)),
             )
             events_by_run[(ev.train_number, ev.start_date_ist)].append(ev)
     finally:
         con.close()
         if gc_was_enabled:
             gc.enable()
+        gc.collect()
 
     db_lock = threading.Lock()
     ro_uri = f"file:{db_path}?mode=ro"
@@ -459,9 +462,9 @@ def load_national_sqlite_runtime(
                 for num, sids_json in lazy_con.execute(
                     "SELECT train_number, section_ids_json FROM train_route_legs"
                 ):
-                    t_num = str(num)
+                    t_num = sys.intern(str(num))
                     for sid in json.loads(str(sids_json)):
-                        section_to_trains[str(sid)].add(t_num)
+                        section_to_trains[sys.intern(str(sid))].add(t_num)
             finally:
                 lazy_con.close()
         sec_runs: dict[str, list[RunRecord]] = defaultdict(list)
@@ -535,6 +538,32 @@ def load_national_sqlite_runtime(
                 lazy_con.close()
         return out
 
+    def _train_leg_spans_loader(train_number: str) -> dict[tuple[int, int], SlotsLegSpan]:
+        out: dict[tuple[int, int], SlotsLegSpan] = {}
+        with db_lock:
+            lazy_con = sqlite3.connect(ro_uri, uri=True)
+            try:
+                rows = lazy_con.execute(
+                    "SELECT from_seq, to_seq, from_code, section_ids_json, "
+                    "start_cum_km, end_cum_km FROM train_route_legs WHERE train_number = ?",
+                    (train_number,),
+                ).fetchall()
+                for fseq, tseq, fcode, sids_json, s_km, e_km in rows:
+                    f_i = int(fseq)
+                    t_i = int(tseq)
+                    out[(f_i, t_i)] = SlotsLegSpan(
+                        from_seq=f_i,
+                        to_seq=t_i,
+                        from_code=sys.intern(str(fcode)),
+                        section_ids=tuple(
+                            sys.intern(str(s)) for s in json.loads(str(sids_json))
+                        ),
+                        start_cum_km=float(s_km),
+                        end_cum_km=float(e_km),
+                    )
+            finally:
+                lazy_con.close()
+        return out
     sec_coords_cache: OrderedDict[str, list[tuple[float, float]]] = OrderedDict()
     sec_coords_cache_max = 8192
 
@@ -597,10 +626,27 @@ def load_national_sqlite_runtime(
         nodes=nodes,
         edges=cast(list[GraphEdge], edges),
     )
+    overall_prov = _overall_provenance(templates)
+    if overall_prov == "real_timetable":
+        coverage_note = (
+            "National railway geometry from OpenStreetMap (ODbL) "
+            "with real Indian Railways schedules."
+        )
+    elif overall_prov == "synthetic_scale_fixture":
+        coverage_note = (
+            "National railway geometry from OpenStreetMap (ODbL) "
+            "with synthetic scale benchmark fixture."
+        )
+    else:
+        coverage_note = (
+            "National railway geometry from OpenStreetMap (ODbL) "
+            "with mixed real/synthetic fixture."
+        )
+
     intelligence = GraphIntelligence(
         snapshot,
         "National India OSM + Wikidata rail graph (lazy SQLite runtime)",
-        "National railway geometry from OpenStreetMap (ODbL) with mixed real/synthetic fixture.",
+        coverage_note,
         verify_checksum=False,
     )
     if betweenness_map and set(betweenness_map) == set(intelligence.nodes):
@@ -618,7 +664,6 @@ def load_national_sqlite_runtime(
         sections=cast(list[Section], sections),
     )
 
-    overall_prov = _overall_provenance(templates)
     radar_engine = RadarEngine.from_lazy_store(
         reference_time_ist=ref_ist,
         data_provenance=overall_prov,
@@ -631,6 +676,7 @@ def load_national_sqlite_runtime(
         section_runs_loader=_load_section_to_runs,
         batch_leg_loader=_batch_leg_loader,
         train_legs_loader=_train_legs_loader,
+        train_leg_spans_loader=_train_leg_spans_loader,
     )
 
     return LoadedNationalRuntime(
@@ -904,6 +950,30 @@ def load_postgres_runtime(
             ).all()
         return {(r.from_seq, r.to_seq): _pg_row_to_leg(r) for r in rows}
 
+    def _pg_train_leg_spans_loader(train_number: str) -> dict[tuple[int, int], SlotsLegSpan]:
+        with Session(db_engine) as session:
+            rows = session.execute(
+                select(
+                    TrainRouteLegRow.from_seq,
+                    TrainRouteLegRow.to_seq,
+                    TrainRouteLegRow.from_code,
+                    TrainRouteLegRow.section_ids_json,
+                    TrainRouteLegRow.start_cum_km,
+                    TrainRouteLegRow.end_cum_km,
+                ).where(TrainRouteLegRow.train_number == train_number)
+            ).all()
+        return {
+            (r.from_seq, r.to_seq): SlotsLegSpan(
+                from_seq=r.from_seq,
+                to_seq=r.to_seq,
+                from_code=sys.intern(r.from_code),
+                section_ids=tuple(sys.intern(str(s)) for s in json.loads(r.section_ids_json)),
+                start_cum_km=r.start_cum_km,
+                end_cum_km=r.end_cum_km,
+            )
+            for r in rows
+        }
+
     pg_sec_coords_cache: OrderedDict[str, list[tuple[float, float]]] = OrderedDict()
     pg_sec_lock = threading.Lock()
 
@@ -1001,6 +1071,7 @@ def load_postgres_runtime(
         section_to_runs=dict(section_to_runs),
         batch_leg_loader=_pg_batch_leg_loader,
         train_legs_loader=_pg_train_legs_loader,
+        train_leg_spans_loader=_pg_train_leg_spans_loader,
     )
     return LoadedNationalRuntime(
         declared_graph=LoadedDeclaredGraph(

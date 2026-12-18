@@ -6,7 +6,7 @@ import math
 from collections import OrderedDict, defaultdict
 from collections.abc import Callable, Mapping, Sequence
 from dataclasses import dataclass
-from datetime import datetime
+from datetime import datetime, timedelta
 
 from pydantic import BaseModel, Field
 from sqlalchemy import text
@@ -35,6 +35,7 @@ from app.radar_engine import (
     UNCERTAINTY_CONSTANTS,
     RadarEngine,
     RunRecord,
+    SlotsLegSpan,
     StopRecord,
     TemplateRecord,
     _inverse_scurve_progress,
@@ -181,17 +182,7 @@ def _resolve_causal_run_basis(
     query_ist: datetime,
     section_hint: str,
 ) -> tuple[str, int, ConfidenceTier, float]:
-    """Return (last_station, delay_min, confidence_tier, uncertainty_km) at query_ist."""
-
-    detail = engine.train_position(template.train_number, run.start_date_ist, query_ist)
-    if detail is not None:
-        pos = detail.position
-        return (
-            pos.position_basis.last_station,
-            pos.delay_min,
-            pos.confidence_tier,
-            pos.uncertainty_km,
-        )
+    """Return (last_station, delay_min, confidence_tier, uncertainty_km) without loading WKT."""
 
     events = [
         ev
@@ -227,8 +218,12 @@ def _resolve_causal_run_basis(
         base_km = CROWD_CORROBORATED_BASE_KM if len(distinct) >= 2 else CROWD_SINGLE_BASE_KM
         age_min = max(0.0, (query_ist - latest_dt).total_seconds() / 60.0)
         _, k_min, _ = UNCERTAINTY_CONSTANTS["crowd_spotted"]
+        anchor_stop = stops[0]
+        for st in stops:
+            if st.dist_km <= latest_s.along_track_km + 0.5:
+                anchor_stop = st
         return (
-            stops[0].station_code,
+            anchor_stop.station_code,
             latest_s.implied_delay_min,
             "crowd_spotted",
             round(base_km + age_min * k_min, 3),
@@ -237,14 +232,27 @@ def _resolve_causal_run_basis(
     if last_ev is not None:
         ev_dt = last_ev.observed_dt().astimezone(IST)
         age_min = max(0.0, (query_ist - ev_dt).total_seconds() / 60.0)
+        delay_val = last_ev.delay_min
+        spread_unc = 0.0
         if age_min <= 15.0:
             tier: ConfidenceTier = "live_anchored"
         elif age_min <= 90.0:
             tier = "delay_adjusted"
         else:
             tier = "historical_estimated"
+            if engine.delay_priors is not None:
+                prior = engine.delay_priors.lookup(
+                    template.train_number,
+                    template.category,
+                    section_hint,
+                    hour_bucket_ist(query_ist),
+                )
+                if prior is not None:
+                    delay_val = round(prior.p50_delay_min)
+                    spread_unc = max(0.0, prior.p90_delay_min - prior.p50_delay_min)
         base_km, k_min, _ = UNCERTAINTY_CONSTANTS[tier]
-        return last_ev.station_code, last_ev.delay_min, tier, round(base_km + age_min * k_min, 3)
+        raw_unc = base_km + age_min * k_min + spread_unc * PRIOR_SPREAD_KM_PER_MIN
+        return last_ev.station_code, delay_val, tier, round(raw_unc, 3)
 
     if engine.delay_priors is not None:
         prior = engine.delay_priors.lookup(
@@ -293,6 +301,10 @@ class TracksideRadarEngine:
         self._section_grid: dict[tuple[int, int], list[str]] = defaultdict(list)
         self._section_coords_loader = section_coords_loader
         self._coords_cache: OrderedDict[str, list[tuple[float, float]]] = OrderedDict()
+        self._nearby_cache: OrderedDict[
+            tuple[float, float, float], list[tuple[SectionRecord, PolylineProjection]]
+        ] = OrderedDict()
+        self._train_sec_indices: OrderedDict[str, dict[str, tuple[int, ...]]] = OrderedDict()
 
         for sec in sections:
             bbox = (
@@ -340,6 +352,12 @@ class TracksideRadarEngine:
         lon: float,
         radius_km: float,
     ) -> list[tuple[SectionRecord, PolylineProjection]]:
+        cache_key = (round(lat, 5), round(lon, 5), round(radius_km, 2))
+        cached = self._nearby_cache.get(cache_key)
+        if cached is not None:
+            self._nearby_cache.move_to_end(cache_key)
+            return cached
+
         deg_lat = radius_km / 111.0 + 0.02
         cos_lat = max(0.2, math.cos(math.radians(lat)))
         deg_lon = radius_km / (111.0 * cos_lat) + 0.02
@@ -370,11 +388,39 @@ class TracksideRadarEngine:
             if proj.distance_m <= radius_m:
                 matches.append((self._sections[sec_id], proj))
         matches.sort(key=lambda item: item[1].distance_m)
+        self._nearby_cache[cache_key] = matches
+        self._nearby_cache.move_to_end(cache_key)
+        while len(self._nearby_cache) > 256:
+            self._nearby_cache.popitem(last=False)
         return matches
+
+    def _sec_leg_indices(
+        self,
+        train_number: str,
+        stops: Sequence[StopRecord],
+        legs: Mapping[tuple[int, int], TrainRouteLeg | SlotsLegSpan],
+    ) -> dict[str, tuple[int, ...]]:
+        cached = self._train_sec_indices.get(train_number)
+        if cached is not None:
+            self._train_sec_indices.move_to_end(train_number)
+            return cached
+        by_sec: dict[str, list[int]] = defaultdict(list)
+        for idx in range(len(stops) - 1):
+            leg = legs.get((stops[idx].seq, stops[idx + 1].seq))
+            if leg is None:
+                continue
+            for sid in leg.section_ids:
+                by_sec[sid].append(idx)
+        built = {sid: tuple(idxs) for sid, idxs in by_sec.items()}
+        self._train_sec_indices[train_number] = built
+        self._train_sec_indices.move_to_end(train_number)
+        while len(self._train_sec_indices) > 2048:
+            self._train_sec_indices.popitem(last=False)
+        return built
 
     def _section_span_and_orientation(
         self,
-        leg: TrainRouteLeg,
+        leg: TrainRouteLeg | SlotsLegSpan,
         target_section_id: str,
     ) -> tuple[float, float, bool] | None:
         """Return (start_rel_km, end_rel_km, is_reversed) for target_section_id in leg."""
@@ -442,43 +488,90 @@ class TracksideRadarEngine:
 
         best_by_run: dict[str, NearbyTrainItem] = {}
 
-        # Use inverted section -> runs index so national scale checks only local runs
+        # Use inverted section -> runs index + active run window pre-filter
         section_to_runs = self.radar_engine.ensure_section_to_runs()
+        run_windows = self.radar_engine._run_windows
+        window_lo = ts + timedelta(minutes=from_min - 240.0)
+        window_hi = ts + timedelta(minutes=to_min + 60.0)
         candidate_runs: list[RunRecord] = []
         seen_run_keys: set[tuple[str, str]] = set()
         for sec_id in nearby_map:
             for r in section_to_runs.get(sec_id, ()):
                 rk = (r.train_number, r.start_date_ist)
-                if rk not in seen_run_keys:
-                    seen_run_keys.add(rk)
-                    candidate_runs.append(r)
+                if rk in seen_run_keys:
+                    continue
+                seen_run_keys.add(rk)
+                win = run_windows.get(rk)
+                if win is not None and (win[1] < window_lo or win[0] > window_hi):
+                    continue
+                candidate_runs.append(r)
 
         for run in candidate_runs:
             if run.status == "cancelled":
                 continue
             template = self.radar_engine.templates.get(run.train_number)
             stops = self.radar_engine.stops.get(run.train_number)
-            legs = self.radar_engine.get_train_legs(run.train_number)
+            legs = self.radar_engine.get_train_leg_spans(run.train_number)
             if not template or not stops or not legs:
+                continue
+
+            sec_indices = self._sec_leg_indices(run.train_number, stops, legs)
+            idx_set: set[int] = set()
+            for sid in nearby_map:
+                idxs = sec_indices.get(sid)
+                if idxs:
+                    idx_set.update(idxs)
+            if not idx_set:
                 continue
 
             start_day_ist = datetime.fromisoformat(f"{run.start_date_ist}T00:00:00+05:30")
             query_offset_min = (ts - start_day_ist).total_seconds() / 60.0
 
-            last_station, delay_min, confidence_tier, uncertainty_km = _resolve_causal_run_basis(
-                self.radar_engine, template, stops, run, ts, nearest_sec.id
+            rk = (run.train_number, run.start_date_ist)
+            has_dynamic = bool(self.radar_engine.events.get(rk)) or bool(
+                self.radar_engine.sightings.get(rk)
             )
-            projected = _project_stop_times(stops, last_station, delay_min)
+            if not has_dynamic and self.radar_engine.delay_priors is None:
+                last_station = template.origin_code
+                delay_min = 0
+                confidence_tier: ConfidenceTier = "schedule_estimated"
+                base_uncertainty_km = UNCERTAINTY_CONSTANTS["schedule_estimated"][0]
+                projected = None
+            else:
+                last_station, delay_min, confidence_tier, base_uncertainty_km = (
+                    _resolve_causal_run_basis(
+                        self.radar_engine, template, stops, run, ts, nearest_sec.id
+                    )
+                )
+                projected = _project_stop_times(stops, last_station, delay_min)
 
-            for idx in range(len(stops) - 1):
+            anchor_dist_km = 0.0
+            for st in stops:
+                if st.station_code == last_station:
+                    anchor_dist_km = st.dist_km
+                    break
+            d_km_unc = UNCERTAINTY_CONSTANTS[confidence_tier][2]
+
+            for idx in sorted(idx_set):
                 from_stop = stops[idx]
                 to_stop = stops[idx + 1]
                 leg = legs.get((from_stop.seq, to_stop.seq))
                 if leg is None:
                     continue
-                _, leg_dep_min, _ = projected[idx]
-                leg_arr_min, _, _ = projected[idx + 1]
+                if projected is None:
+                    leg_dep_raw = from_stop.dep_offset_min
+                    leg_arr_raw = to_stop.arr_offset_min
+                    leg_dep_min = float(leg_dep_raw) if leg_dep_raw is not None else None
+                    leg_arr_min = float(leg_arr_raw) if leg_arr_raw is not None else None
+                else:
+                    _, leg_dep_min, _ = projected[idx]
+                    leg_arr_min, _, _ = projected[idx + 1]
                 if leg_dep_min is None or leg_arr_min is None:
+                    continue
+                if (
+                    leg_arr_min - query_offset_min < from_min - 1.0
+                    or leg_dep_min - query_offset_min > to_min + 1.0
+                ):
                     continue
 
                 leg_dur_min = max(1e-3, leg_arr_min - leg_dep_min)
@@ -511,6 +604,16 @@ class TracksideRadarEngine:
                     if not (from_min <= delta_min <= to_min):
                         continue
 
+                    dist_since_anchor = max(
+                        0.0, (leg.start_cum_km + point_along_rel) - anchor_dist_km
+                    )
+                    uncertainty_km = round(
+                        min(
+                            leg_len_km,
+                            max(0.05, base_uncertainty_km + dist_since_anchor * d_km_unc),
+                        ),
+                        3,
+                    )
                     sigma_min = max(1.0, (uncertainty_km / leg_speed_kmh) * 60.0)
                     prob = crossing_probability(delta_min, sigma_min, from_min, to_min)
                     run_id = f"{template.train_number}:{run.start_date_ist}"

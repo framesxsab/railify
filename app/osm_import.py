@@ -506,6 +506,7 @@ def compress_station_graph_chain_walk(
     turn_policy: TurnPolicy | None = None,
     max_section_km: float = 200.0,
     max_states_per_root: int | None = None,
+    extra_station_nodes: dict[int, str] | None = None,
 ) -> dict[tuple[str, str], tuple[float, list[int]]]:
     """Compress track topology via edge-based (dual-graph) DFS from each station root.
 
@@ -518,13 +519,27 @@ def compress_station_graph_chain_walk(
 
     policy = turn_policy or TurnPolicy()
     root_to_code = {root: code for code, root in roots.items()}
+    if extra_station_nodes:
+        for node_id, code in extra_station_nodes.items():
+            root_to_code.setdefault(node_id, code)
+
+    seeds_by_code: dict[str, list[int]] = {}
+    for code, root in sorted(roots.items()):
+        seeds_by_code[code] = [root]
+    if extra_station_nodes:
+        for node_id, code in sorted(extra_station_nodes.items()):
+            seeds_by_code.setdefault(code, []).append(node_id)
+
     best_sections: dict[tuple[str, str], tuple[float, list[int]]] = {}
 
-    for start_code, start_root in sorted(roots.items()):
-        pq: list[tuple[float, int | None, int]] = [(0.0, None, start_root)]
-        best_state_dist: dict[tuple[int | None, int], float] = {(None, start_root): 0.0}
+    for start_code, seed_nodes in sorted(seeds_by_code.items()):
+        pq: list[tuple[float, int | None, int]] = [(0.0, None, n) for n in seed_nodes]
+        heapq.heapify(pq)
+        best_state_dist: dict[tuple[int | None, int], float] = {
+            (None, n): 0.0 for n in seed_nodes
+        }
         parent_state: dict[tuple[int | None, int], tuple[int | None, int] | None] = {
-            (None, start_root): None
+            (None, n): None for n in seed_nodes
         }
 
         while pq:

@@ -904,6 +904,13 @@ function ensureTerrainAndViaductLayers(
       data: BRIDGE_LANDMARK_POINTS,
     });
   }
+
+  if (viaductController && !map.getLayer(layerIds.usbrlBridgeViaduct3d)) {
+    map.addLayer(viaductController.layer);
+  } else if (map.getLayer(layerIds.usbrlBridgeViaduct3d)) {
+    map.setLayoutProperty(layerIds.usbrlBridgeViaduct3d, "visibility", "visible");
+  }
+
   if (!map.getLayer(layerIds.usbrlBridgeLabels)) {
     map.addLayer({
       id: layerIds.usbrlBridgeLabels,
@@ -913,22 +920,20 @@ function ensureTerrainAndViaductLayers(
       layout: {
         "text-field": ["get", "label"],
         "text-size": 11,
-        "text-offset": [0, -1.3],
+        "text-anchor": "right",
+        "text-offset": [-2.4, -0.5],
+        "text-max-width": 14,
+        "text-allow-overlap": true,
       },
       paint: {
         "text-color": "#f4b84b",
         "text-halo-color": "#07131f",
-        "text-halo-width": 1.6,
+        "text-halo-width": 1.8,
       },
     });
   } else {
     map.setLayoutProperty(layerIds.usbrlBridgeLabels, "visibility", "visible");
-  }
-
-  if (viaductController && !map.getLayer(layerIds.usbrlBridgeViaduct3d)) {
-    map.addLayer(viaductController.layer);
-  } else if (map.getLayer(layerIds.usbrlBridgeViaduct3d)) {
-    map.setLayoutProperty(layerIds.usbrlBridgeViaduct3d, "visibility", "visible");
+    map.moveLayer(layerIds.usbrlBridgeLabels);
   }
 
   try {
@@ -1131,14 +1136,26 @@ function ensureRadarLayers(
           ["get", "livery"],
           "saffron_white",
           "#ff9933",
+          "amrit_orange_grey",
+          "#fb923c",
           "crimson_rajdhani",
           "#e63946",
+          "shatabdi_blue_silver",
+          "#60a5fa",
+          "duronto_vinyl",
+          "#a855f7",
+          "garib_rath_green",
+          "#22c55e",
           "utkrisht_blue",
           "#38bdf8",
+          "express_icf",
+          "#93c5fd",
           "memu_silver_blue",
           "#cbd5e1",
           "vistadome_green",
           "#2dd4bf",
+          "heritage_hill",
+          "#f472b6",
           "#f4b84b",
         ],
         "circle-stroke-color": "#ffffff",

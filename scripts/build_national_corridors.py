@@ -157,13 +157,13 @@ def load_reconciled_stations(
     wikidata_csv: Path,
     osm_csv: Path | None = None,
 ) -> dict[str, ReconciledStation]:
-    """Load the ~8,427 unique OSM + Wikidata station identities with coordinates."""
+    """Load unique OSM+Wikidata stations, supplemented by Wikidata P5696 & tight OSM clusters."""
 
-    wd_coords: dict[str, tuple[float, float, str]] = {}
+    wd_entries: dict[str, tuple[float, float, str, str]] = {}
     with wikidata_csv.open(encoding="utf-8", newline="") as handle:
         for row in csv.DictReader(handle):
             code = (row.get("station_code") or "").strip().upper()
-            if not CODE_RE.match(code) or code in wd_coords:
+            if not CODE_RE.match(code) or code in wd_entries:
                 continue
             try:
                 lon = float(row["longitude"])
@@ -172,9 +172,15 @@ def load_reconciled_stations(
                 continue
             if not (-180 <= lon <= 180 and -90 <= lat <= 90):
                 continue
-            wd_coords[code] = (lon, lat, (row.get("name") or "").strip())
+            wd_entries[code] = (
+                lon,
+                lat,
+                (row.get("name") or "").strip(),
+                (row.get("wikidata_id") or "").strip(),
+            )
 
     osm_coords: dict[tuple[str, int], tuple[float, float]] = {}
+    osm_station_clusters: dict[str, list[tuple[str, int, float, float, str]]] = defaultdict(list)
     if osm_csv is not None and osm_csv.is_file():
         with osm_csv.open(encoding="utf-8", newline="") as handle:
             for row in csv.DictReader(handle):
@@ -186,6 +192,15 @@ def load_reconciled_stations(
                 except (KeyError, ValueError):
                     continue
                 osm_coords[(osm_type, osm_id)] = (lon, lat)
+                code = (row.get("code") or "").strip().upper()
+                if (
+                    2 <= len(code) <= 5
+                    and code.isalpha()
+                    and (row.get("railway") or "").strip() == "station"
+                ):
+                    osm_station_clusters[code].append(
+                        (osm_type, osm_id, lon, lat, (row.get("name") or "").strip())
+                    )
 
     stations: dict[str, ReconciledStation] = {}
     with shared_csv.open(encoding="utf-8", newline="") as handle:
@@ -195,7 +210,7 @@ def load_reconciled_stations(
                 continue
             osm_type = (row.get("osm_type") or "node").strip()
             osm_id = int(row["osm_id"])
-            wd_entry = wd_coords.get(code)
+            wd_entry = wd_entries.get(code)
             osm_entry = osm_coords.get((osm_type, osm_id))
             if osm_entry is not None:
                 lon, lat = osm_entry
@@ -218,7 +233,44 @@ def load_reconciled_stations(
                 longitude=round(lon, 7),
                 latitude=round(lat, 7),
             )
+
+    # Tier 2: Supplement Wikidata P5696 IR stations omitted from strict 1:1 OSM review
+    # (e.g., major terminals NDLS, MAS, MMCT, TATA, RNC that carry duplicate OSM ref tags).
+    for code, (lon, lat, name, wd_id) in sorted(wd_entries.items()):
+        if code in stations:
+            continue
+        stations[code] = ReconciledStation(
+            code=code,
+            name=name or code,
+            osm_type="wikidata",
+            osm_id=0,
+            wikidata_id=wd_id,
+            longitude=round(lon, 7),
+            latitude=round(lat, 7),
+        )
+
+    # Tier 3: Tight-clustered (<= 3 km) OSM railway=station nodes missing from Wikidata
+    for code, pts in sorted(osm_station_clusters.items()):
+        if code in stations or not pts:
+            continue
+        osm_type, osm_id, lon0, lat0, nm0 = pts[0]
+        if all(haversine_km(lat0, lon0, pt[3], pt[2]) <= 3.0 for pt in pts[1:]):
+            stations[code] = ReconciledStation(
+                code=code,
+                name=nm0 or code,
+                osm_type=osm_type,
+                osm_id=osm_id,
+                wikidata_id="",
+                longitude=round(lon0, 7),
+                latitude=round(lat0, 7),
+            )
     return stations
+
+
+EXCLUDED_RAILWAY_SERVICES = frozenset(
+    {"siding", "yard", "spur", "safety_siding", "safety_sding", "sand_drag", "traverser", "zar"}
+)
+EXCLUDED_RAILWAY_USAGES = frozenset({"industrial", "military", "test", "siding"})
 
 
 def extract_national_railway_two_pass(
@@ -253,6 +305,10 @@ def extract_national_railway_two_pass(
                 way_station_nodes[obj.id] = refs
                 needed_node_ids.update(refs)
         if railway not in RAILWAY_VALUES:
+            continue
+        service = (obj.tags.get("service") or "").strip().lower()
+        usage = (obj.tags.get("usage") or "").strip().lower()
+        if service in EXCLUDED_RAILWAY_SERVICES or usage in EXCLUDED_RAILWAY_USAGES:
             continue
         refs = [n.ref for n in obj.nodes]
         if len(refs) < 2:
@@ -325,8 +381,8 @@ def snap_national_stations(
     collector: RailwayCollector,
     station_coords: dict[str, tuple[float, float]],
     max_snap_km: float = 2.0,
-) -> tuple[dict[str, int], dict[str, tuple[float, float]], list[str]]:
-    """Snap reconciled stations uniquely onto nearest railway track nodes."""
+) -> tuple[dict[str, int], dict[str, tuple[float, float]], list[str], dict[int, str]]:
+    """Snap reconciled stations uniquely onto nearest mainline track nodes + parallel platforms."""
 
     cell_deg = 0.02
     grid: dict[tuple[int, int], list[int]] = defaultdict(list)
@@ -360,7 +416,28 @@ def snap_national_stations(
         roots[code] = best_node
         snapped_coords[code] = collector.coordinates[best_node]
 
-    return roots, snapped_coords, unsnapped
+    # Collect parallel track nodes within 45 m of each snapped station so double/quadruple-track
+    # corridors register stops on every parallel Up/Down way during chain_walk.
+    best_extra: dict[int, tuple[float, str]] = {}
+    for code, _best_node in roots.items():
+        slon, slat = snapped_coords[code]
+        cy, cx = math.floor(slat / cell_deg), math.floor(slon / cell_deg)
+        for dy in range(-1, 2):
+            for dx in range(-1, 2):
+                for node_id in grid.get((cy + dy, cx + dx), ()):
+                    if node_id in used_nodes:
+                        continue
+                    nlon, nlat = collector.coordinates[node_id]
+                    dist = haversine_km(slat, slon, nlat, nlon)
+                    if dist <= 0.045:
+                        prev = best_extra.get(node_id)
+                        if prev is None or dist < prev[0]:
+                            best_extra[node_id] = (dist, code)
+
+    extra_station_nodes: dict[int, str] = {
+        nid: code for nid, (_d, code) in best_extra.items()
+    }
+    return roots, snapped_coords, unsnapped, extra_station_nodes
 
 
 def _connected_components(
@@ -585,11 +662,12 @@ def build_national_corridors(
         f"nodes={len(collector.coordinates)}, pass1={pass1_sec:.1f}s, pass2={pass2_sec:.1f}s",
         flush=True,
     )
-    roots, snapped_coords, unsnapped = snap_national_stations(
+    roots, snapped_coords, unsnapped, extra_station_nodes = snap_national_stations(
         collector, station_coords, max_snap_km=max_snap_km
     )
     print(
-        f"[build_national_corridors] Snapped {len(roots)} stations ({len(unsnapped)} unsnapped)",
+        f"[build_national_corridors] Snapped {len(roots)} stations ({len(unsnapped)} unsnapped, "
+        f"{len(extra_station_nodes)} parallel platform nodes)",
         flush=True,
     )
 
@@ -600,6 +678,7 @@ def build_national_corridors(
         turn_policy=TurnPolicy(max_deflection_deg=45.0),
         max_section_km=max_section_km,
         max_states_per_root=15_000,
+        extra_station_nodes=extra_station_nodes,
     )
     compress_sec = time.perf_counter() - t_comp
     print(

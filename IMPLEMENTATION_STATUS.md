@@ -199,16 +199,27 @@ approved timetable/operational feed and station master before public deployment.
     on `corridor_3d_ready`, instant user-input release + Re-lock chip, and
     synchronized SVG elevation & grade HUD).
   - Shipped fast lazy `__slots__` runtime (`app/runtime.py` supporting
-    `RAILIFY_RUNTIME_BACKEND=national_sqlite|postgres|dual_corridor`),
-    `/healthz` & `/readyz`, Alembic `0005_phase5_terrain_and_ops.py`
-    (`sweeper_leases` lock table + `RAILIFY_SWEEPER_ENABLED=false`), Prometheus
-    latency histograms, and `scripts/release_preflight.py`.
+    `RAILIFY_RUNTIME_BACKEND=national_sqlite|postgres|dual_corridor`) with
+    `sys.intern`, post-boot `gc.collect()`, bounded LRU frame/leg caches, and
+    lightweight `SlotsLegSpan` queries (`get_train_leg_spans`), `/healthz` &
+    `/readyz`, Alembic `0005_phase5_terrain_and_ops.py` (`sweeper_leases` lock
+    table + `RAILIFY_SWEEPER_ENABLED=false`), Prometheus latency histograms, and
+    `scripts/release_preflight.py`.
+  - Upgraded `scripts/build_national_schedules.py` to build a 100%
+    `real_timetable` national SQLite dataset (`9,880` snapped stations,
+    `13,577` sections, `93.55%` largest broad-gauge coverage; `5,306` real
+    trains, `384,334` stops, `379,028` legs with `96.89%` A* corridor snapping,
+    `0` synthetic trains; `data/local/india-rail.pmtiles` `4,702,149` bytes),
+    offset the 3D Chenab bridge label above the viaduct layer, and stabilized
+    mobile layout shift (`CLS 0.0978`, `Accessibility 100`).
   - Release preflight (`scripts/release_preflight.py`) passed all gates: `ruff`,
-    `mypy app` (27 files), `alembic check`, `pytest` (`116 passed`), ESLint (`0`
-    errors/warnings), Vite production build, national SQLite (`2.098 s` boot,
-    `284.9 MB` RSS, `15.16 ms` p95 radar, `30.03 ms` p95 Kanpur trackside), and
-    Playwright Chromium E2E (`2 passed`: `radar.spec.ts` + `national.spec.ts`,
-    zero console/page/404 errors).
+    `mypy app` (27 files), `alembic check`, `pytest` (`117 passed`), ESLint (`0`
+    errors/warnings), Vite production build, national SQLite (`2.206 s` boot,
+    `291.5 MB` RSS, `6.71 ms` p95 radar, `6.23 ms` p95 Kanpur trackside,
+    `data_provenance="real_timetable"`), Playwright Chromium E2E (`2 passed`:
+    `radar.spec.ts` + `national.spec.ts`, zero console/page/404 errors), and
+    `capture:screenshots` (`10/10` desktop/mobile layout checks with zero
+    overlaps or horizontal overflow).
 
 ## Open verification and release gates
 

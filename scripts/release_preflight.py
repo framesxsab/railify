@@ -48,6 +48,11 @@ with TestClient(m.app) as client:
     readyz = client.get("/readyz")
     assert readyz.status_code == 200, readyz.text
     assert readyz.json()["backend_mode"] == "national_sqlite"
+    assert readyz.json()["data_provenance"] == "real_timetable"
+    assert all(
+        t.data_provenance == "real_timetable"
+        for t in m.RADAR_ENGINE.templates.values()
+    ), "Found non-real_timetable train in national_sqlite runtime"
 
     # Warm once
     assert client.get("/api/radar/active?bbox=68,6,97,36&zoom=5").status_code == 200
