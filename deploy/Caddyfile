@@ -1,8 +1,10 @@
 {$RAILIFY_SITE_ADDRESS::80} {
 	# Block /api/metrics unconditionally on the public reverse proxy.
 	# Internal Prometheus scrapes http://railify:8000/api/metrics directly over the Docker network.
-	@metrics path /api/metrics /api/metrics/*
-	respond @metrics "Forbidden" 403
+	# Must use `handle` so it is mutually exclusive with the catch-all `handle` block in Caddy v2.
+	handle /api/metrics* {
+		respond "Forbidden" 403
+	}
 
 	header {
 		Strict-Transport-Security "max-age=31536000; includeSubDomains"
