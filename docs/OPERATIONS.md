@@ -93,8 +93,10 @@ docker compose --profile postgres config --quiet
 `X-Content-Type-Options: nosniff`, `Referrer-Policy: no-referrer`, preserves
 HTTP `Range` / `206 Partial Content` without proxy gzip on
 `/api/tiles/india-rail.pmtiles` and `/api/terrain/*`, and **blocks `/api/metrics`
-from external ingress** (internal proxy subnet / loopback only). Both Caddy and
-FastAPI (`RAILIFY_TRUSTED_PROXIES=172.29.0.0/24`) extract `X-Forwarded-For`
+unconditionally at the public edge** (internal Prometheus scrapes
+`http://railify:8000/api/metrics` directly over the Docker network, where
+FastAPI also enforces its internal-CIDR + `X-Forwarded-For` guard). Both Caddy
+and FastAPI (`RAILIFY_TRUSTED_PROXIES=172.29.0.0/24`) extract `X-Forwarded-For`
 strictly from trusted internal proxy hops.
 
 ## Live junction-board adapter configuration
