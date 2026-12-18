@@ -20,14 +20,12 @@
 	handle /api/tiles/india-rail.pmtiles {
 		reverse_proxy {$RAILIFY_UPSTREAM:railify-lite:8000} {
 			header_up Host {host}
-			header_up X-Forwarded-Proto {scheme}
 		}
 	}
 
 	handle /api/terrain/* {
 		reverse_proxy {$RAILIFY_UPSTREAM:railify-lite:8000} {
 			header_up Host {host}
-			header_up X-Forwarded-Proto {scheme}
 		}
 	}
 
@@ -35,7 +33,6 @@
 		encode zstd gzip
 		reverse_proxy {$RAILIFY_UPSTREAM:railify-lite:8000} {
 			header_up Host {host}
-			header_up X-Forwarded-Proto {scheme}
 		}
 	}
 }

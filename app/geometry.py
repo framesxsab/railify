@@ -6,7 +6,26 @@ import math
 from collections.abc import Sequence
 from dataclasses import dataclass
 
+EARTH_RADIUS_KM = 6371.0088
 KM_PER_DEG_LAT = 111.32
+
+
+def haversine_km(
+    latitude_a: float,
+    longitude_a: float,
+    latitude_b: float,
+    longitude_b: float,
+) -> float:
+    """Return great-circle distance in kilometres between two WGS84 coordinates."""
+
+    lat_a, lat_b = math.radians(latitude_a), math.radians(latitude_b)
+    delta_lat = lat_b - lat_a
+    delta_lon = math.radians(longitude_b - longitude_a)
+    value = (
+        math.sin(delta_lat / 2) ** 2
+        + math.cos(lat_a) * math.cos(lat_b) * math.sin(delta_lon / 2) ** 2
+    )
+    return EARTH_RADIUS_KM * 2 * math.atan2(math.sqrt(value), math.sqrt(max(0.0, 1 - value)))
 
 
 @dataclass(frozen=True)

@@ -28,9 +28,9 @@ from app.data_contracts import (
     Station,
     Zone,
 )
+from app.geometry import haversine_km
 from app.graph_snapshots import GraphBuildError, build_graph_snapshot
 
-EARTH_RADIUS_KM = 6371.0088
 RAILWAY_VALUES = {"rail", "narrow_gauge"}
 STATION_VALUES = {"station", "halt", "stop"}
 STATION_CODE_TAGS = ("ref", "railway:ref", "uic_ref")
@@ -348,22 +348,6 @@ def parse_gauge(raw: str | None, railway: str | None = None) -> Gauge:
     if railway == "narrow_gauge":
         return Gauge.NARROW
     return Gauge.UNKNOWN
-
-
-def haversine_km(
-    latitude_a: float,
-    longitude_a: float,
-    latitude_b: float,
-    longitude_b: float,
-) -> float:
-    lat_a, lat_b = math.radians(latitude_a), math.radians(latitude_b)
-    delta_lat = lat_b - lat_a
-    delta_lon = math.radians(longitude_b - longitude_a)
-    value = (
-        math.sin(delta_lat / 2) ** 2
-        + math.cos(lat_a) * math.cos(lat_b) * math.sin(delta_lon / 2) ** 2
-    )
-    return EARTH_RADIUS_KM * 2 * math.atan2(math.sqrt(value), math.sqrt(1 - value))
 
 
 def snap_stations(

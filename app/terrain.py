@@ -16,7 +16,7 @@ from typing import Literal
 
 from pydantic import BaseModel, Field
 
-from app.osm_import import haversine_km
+from app.geometry import haversine_km
 from app.radar_contracts import TrainRouteLeg
 
 USBRL_BBOX: tuple[float, float, float, float] = (74.70, 32.85, 75.35, 34.15)
